@@ -38,6 +38,7 @@ import {
   syncCombat,
 } from "./combat.js";
 import { setScene, scenePreview } from "./scenes.js";
+import { attackSequence, counterDamage, landHits, expectedAttack } from "./job-combat.js";
 import {
   CMAP,
   COLORS,
@@ -680,6 +681,8 @@ function openStatSheet() {
           ${row("자동 공격 속도", `${a.attackSpeed.toFixed(2)}회/초`)}
           ${row("초당 연구비 수급", `+${short(a.inc)}/s`)}
           ${row("직업", jobs[S.hero.job].name)}
+          ${row("직업 패시브", jobs[S.hero.job].perk)}
+          ${row("기대 공격 DPS", short(expectedAttack(a, dungeon().hp) * a.attackSpeed))}
         </div>
       </div>
       <div class="help-card">
@@ -787,12 +790,19 @@ function combat() {
   const a = stats(),
     d = dungeon(),
     p = activeProgress();
-  const critical = Math.random() * 100 < a.critical;
-  const damage = Math.round(
-    a.atk * (critical ? a.multiplier : 1),
-  );
-  S.enemyHP = Math.max(0, S.enemyHP - damage);
-  showHit(damage, S.enemyHP <= 0, critical, S.hero.job);
+  const attack = landHits(attackSequence(a, S.enemyHP), S.enemyHP);
+  S.enemyHP = attack.remaining;
+  let received = 0;
+  if (S.enemyHP > 0) {
+    received = incomingDamage(d, a.damageReduction);
+    S.playerHP = Math.max(0, S.playerHP - received);
+    if (received > 0 && S.playerHP > 0 && a.job === "ward") {
+      const counter = landHits([{damage:counterDamage(a), kind:"counter"}], S.enemyHP);
+      S.enemyHP = counter.remaining;
+      attack.hits.push(...counter.hits);
+    }
+  }
+  showHit(attack.hits, S.enemyHP <= 0, S.hero.job);
   const won = S.enemyHP <= 0;
   if (won) {
     let cleared = p.stage,
@@ -832,7 +842,6 @@ function combat() {
     if (currentPage === "industry") renderIndustry();
     if (currentPage === "campus") renderFacilities();
   } else {
-    S.playerHP = Math.max(0, S.playerHP - incomingDamage(d, a.damageReduction));
     if (S.playerHP <= 0) {
       resetEncounter();
       if (p.stage > 1) {

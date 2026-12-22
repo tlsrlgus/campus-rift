@@ -6,6 +6,7 @@ import {drawCost,recruit,schools} from "../src/summons.js";
 import {permanent} from "../src/progress.js";
 import {QC_BOSSES,startExpedition,autoDraft,commitDraft,advanceExpedition,nextStage} from "../src/qc.js";
 import {bonuses,changeHero,statCost} from "../src/hero.js";
+import {expectedTurns} from "../src/job-combat.js";
 import {giveWin,stats,dungeon,cardAtk,upgradeCost,upgradeShards,companyCost,facilityCost,cslotPrice,normalizeHP,grade,synergy} from "../src/rules.js";
 // Farm the last survivable floor. Active for the first hour and 15 minutes per hour thereafter.
 // Passive approximation uses the same time and payout factors as offline play. No mission rewards.
@@ -20,7 +21,7 @@ function run(){
  const a=stats();
  let d,hits,stage=1;
  for(;stage<200;stage++){
- const next=cache[stage+mode]??=dungeon(stage,mode),n=Math.ceil(next.hp/a.atk);
+ const next=cache[stage+mode]??=dungeon(stage,mode),n=expectedTurns(a,next.hp);
  const dmgTaken=Math.max(1,Math.round(next.atk*(1-a.damageReduction)));
  if((n-1)*dmgTaken>=a.hp)break;
  d=next;hits=n;

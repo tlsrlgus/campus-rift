@@ -1,3 +1,4 @@
+import { expectedAttack, counterDamage, attackSequence, landHits } from "./job-combat.js";
 import {BALANCE as B,COLORS,TIERS,maxSafe} from "./config.js";
 import {MAP,school} from "./data.js";
 import {
@@ -296,11 +297,15 @@ export function raidDraftPanel(s,exp,helpers,search=""){
  const rStats=computePickedStats(s,d.pickedIds,helpers);
  const effAtk=rStats.atk
   ? Math.max(1,Math.round(
-     (boss.abilityType==="dr"?rStats.atk*(1-0.25*(d.tacticalBanId?0.5:1))
-     :boss.abilityType==="weaken"?rStats.atk*(1-0.3*(d.tacticalBanId?0.5:1))
-     :boss.abilityType==="antiContract"?rStats.atk*(1-0.6*(d.tacticalBanId?0.5:1)*rStats.contractShare)
-     :boss.abilityType==="flat"?Math.max(1,rStats.atk-Math.round(boss.flatCut*(d.tacticalBanId?0.5:1)))
-     :rStats.atk)*(1+(rStats.critical/100)*(rStats.multiplier-1))
+     (() => {
+       const sup=d.tacticalBanId ? .5 : 1;
+       const raw=rStats.atk*rStats.attackSpeed;
+       const base=boss.abilityType==="dr"?raw*(1-.25*sup)
+         :boss.abilityType==="weaken"?raw*(1-.3*sup)
+         :boss.abilityType==="antiContract"?raw*(1-.6*sup*rStats.contractShare)
+         :boss.abilityType==="flat"?Math.max(1,raw-Math.round(boss.flatCut*sup)):raw;
+       return expectedAttack(rStats,boss.hp*.5,base)+counterDamage(rStats,base/rStats.attackSpeed);
+     })()
     ))
   : 0;
  const estSec=effAtk?Math.ceil(boss.hp/effAtk):999;
@@ -471,6 +476,7 @@ export function raidCombatPanel(exp,helpers){
   <p>원정대 체력 (유지) <b>${short(exp.hp)} / ${short(exp.maxHp)}</b> (${hpPct}%)</p>
   <progress max="${exp.maxHp}" value="${exp.hp}"></progress>
   <p>출전 공격력 ⚔ ${short(f.stats.atk)}${f.stats.alliance?" · 시너지 +"+f.stats.alliance+"%":""} · 누적 피해 ${short(f.damage)}</p>
+  <div class="qc-job-hits ${f.stats.job||""}" aria-live="off">${(f.lastHits||[]).map((h,i)=>`<span class="qc-hit ${h.kind}" style="--hit-index:${i}">${({crit:"치명타",normal:"타격",follow:"연격",magic:"별빛 폭발",counter:"성역 반격"})[h.kind]} · ${short(h.damage)}</span>`).join("")}</div>
   <h3>${f.result||"전투 진행 중…"}</h3>
   ${exp.phase==="stageClear"
    ? `<p class="footnote">이번 판 밴+사용 학과 <b>${roundBanned}장</b>이 누적 밴 목록에 추가되었습니다. (총 ${exp.bannedIds.size}장 밴 · 잔여 체력 ${hpPct}% 유지)</p>
@@ -501,13 +507,17 @@ export function advanceRaid(f,now,random=Math.random){
    case "regen": if(f.elapsed>1)f.remaining=Math.min(b.hp,f.remaining+Math.round(.008*b.hp));break;
    case "enrage": if(f.remaining<=b.hp/2)received*=2;break;
   }
-  if(random()*100<a.critical)hit*=a.multiplier;
-  hit=Math.min(f.remaining,Math.round(hit));
-  f.remaining-=hit;
-  f.damage+=hit;
+  const attack=landHits(attackSequence(a,f.remaining,hit,random),f.remaining);
+  f.remaining=attack.remaining; f.damage+=attack.damage;
+  if(f.remaining && received>0){
+    f.hp=Math.max(0,f.hp-Math.round(received));
+    if(f.hp>0 && a.job==="ward"){
+      const c=landHits([{damage:counterDamage(a,hit),kind:"counter"}],f.remaining);
+      f.remaining=c.remaining; f.damage+=c.damage;
+    }
+  }
   if(!f.remaining)f.result="토벌 성공";
   else{
-    f.hp=Math.max(0,f.hp-Math.round(received));
     if(!f.hp)f.result="패배";
     else if(f.elapsed===B.raidTime)f.result="시간 초과";
   }

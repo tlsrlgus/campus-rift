@@ -1,3 +1,4 @@
+import { attackSequence, counterDamage, landHits, expectedAttack } from "./job-combat.js";
 // 100 real world universities for the virtual QC World University Gauntlet (#100 -> #1).
 // Virtual game ranking — not an official QS or external university ranking.
 const RAW_QC_UNIVERSITIES = [
@@ -240,6 +241,7 @@ export function computePickedStats(state, pickedIds, helpers) {
     atk,
     team,
     alliance: team.percent,
+    job: bonus.job,
     critical: bonus.critical,
     multiplier: bonus.multiplier,
     attackSpeed: bonus.attackSpeed,
@@ -432,9 +434,10 @@ export function autoDraft(state, exp, mode, helpers) {
   const passiveMult = boss.abilityType === "dr" || boss.abilityType === "weaken" ? 1.45 : boss.abilityType === "regen" ? 1.35 : 1.15;
   const targetDps = (boss.hp / 16) * passiveMult;
   const asc = normals.slice().sort(byAtkAsc);
+  const dps = ids => { const st=computePickedStats(state,ids,helpers); return expectedAttack(st,boss.hp*.5)*st.attackSpeed + counterDamage(st); };
   // 1-card solo: find weakest single normal card that clears cleanly
   for (const id of asc) {
-    if (computePickedStats(state, [id], helpers).atk >= targetDps) {
+    if (dps([id]) >= targetDps) {
       d.pickedIds = [id];
       return;
     }
@@ -447,7 +450,7 @@ export function autoDraft(state, exp, mode, helpers) {
     let chosen = null;
     for (let start = 0; start <= asc.length - k; start++) {
       const slice = asc.slice(start, start + k);
-      if (computePickedStats(state, slice, helpers).atk >= targetDps) {
+      if (dps(slice) >= targetDps) {
         chosen = slice;
         break;
       }
@@ -460,7 +463,7 @@ export function autoDraft(state, exp, mode, helpers) {
   // Otherwise combine top normals + minimum contracts needed
   const strong = descNormals.slice(0, state.slots);
   for (const id of descContracts.slice(0, maxC)) {
-    if (computePickedStats(state, strong, helpers).atk >= targetDps) break;
+    if (dps(strong) >= targetDps) break;
     strong.push(id);
   }
   d.pickedIds = strong.length ? strong : pool.slice(0, 1);
@@ -490,6 +493,7 @@ export function commitDraft(state, exp, helpers, now) {
     remaining: boss.hp,
     startHp: exp.hp,
     damage: 0,
+    lastHits: [],
     result: "",
   };
   return true;
@@ -535,10 +539,20 @@ export function advanceExpedition(exp, now, raidTime = 60, random = Math.random)
         if (f.remaining <= b.hp / 2) received *= 1 + 1 * sup;
         break;
     }
-    if (random() * 100 < a.critical) hit *= a.multiplier;
-    hit = Math.min(f.remaining, Math.round(hit));
-    f.remaining -= hit;
-    f.damage += hit;
+    // Preserve the original one-second QC attack packet and boss mitigation.
+    const attack = landHits(attackSequence(a, f.remaining, hit, random), f.remaining);
+    f.remaining = attack.remaining;
+    f.damage += attack.damage;
+    f.lastHits = attack.hits;
+    if (f.remaining && received > 0) {
+      exp.hp = Math.max(0, exp.hp - Math.round(received));
+      if (exp.hp > 0 && a.job === "ward") {
+        const counter = landHits([{damage:counterDamage(a, hit / (a.attackSpeed || 1)),kind:"counter"}],f.remaining);
+        f.remaining=counter.remaining;
+        f.damage+=counter.damage;
+        f.lastHits.push(...counter.hits);
+      }
+    }
     if (!f.remaining) {
       f.result = "토벌 성공";
       // Fearless Draft rule: ALL banned cards + ALL picked/used cards become permanently banned for next rounds!
@@ -557,7 +571,6 @@ export function advanceExpedition(exp, now, raidTime = 60, random = Math.random)
       exp.cleared.push(b.id);
       exp.phase = b.rank === 1 ? "victory" : "stageClear";
     } else {
-      exp.hp = Math.max(0, exp.hp - Math.round(received));
       if (!exp.hp) {
         f.result = "체력 소진 패배";
         exp.phase = "defeat";

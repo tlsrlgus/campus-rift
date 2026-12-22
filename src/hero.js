@@ -4,15 +4,15 @@ import { short } from "./utils.js";
 export const jobs = {
   blade: {
     name: "마검사",
-    perk: "공격력 +18%",
+    perk: "삼연참 · 치명타 시 일반 공격 피해 2회 추가 (총 3타)",
   },
   arcane: {
     name: "마도사",
-    perk: "치명 지수 +15 · 치명타 피해 +25%p",
+    perk: "별빛 폭발 · 매 공격 적 현재 체력 3% 추가 마법 피해 (공격력 3배 한도) · 치명 지수 +15 · 치피 +25%p",
   },
   ward: {
     name: "수호기사",
-    perk: "체력 +40% · 방어력 +10",
+    perk: "성역 반격 · 피격 후 생존 시 공격력 150% 반격 · 체력 +40% · 방어력 +10",
   },
 };
 
@@ -141,9 +141,9 @@ export function bonuses(state) {
   const armor = percent(guard * 6 + (job === "ward" ? 10 : 0));
   const damageReduction = percent(armor / (armor + 100));
   return {
+    job,
     attack:
       (1 + might * 0.06) *
-      (job === "blade" ? 1.18 : 1) *
       (1 + power("main") / 100),
     health:
       (1 + vigor * 0.1) *

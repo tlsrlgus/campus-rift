@@ -1,5 +1,6 @@
 import {permanent} from "./progress.js";
 import { bonuses } from "./hero.js";
+import { expectedTurns } from "./job-combat.js";
 import { encounter } from "./scenes.js";
 import {
   BASEATK,
@@ -140,6 +141,7 @@ export function stats() {
   S.records.stage=Math.max(S.records.stage,S.maxStage);
   return (statCache = {
     owner:S,alliance,team,eligible,mystics,ownedCount,incomeBonus,contractShare:contracts/(a.atk+p.atk),
+    job: bonus.job,
     critRating: bonus.critRating,
     critical: bonus.critical,
     multiplier: bonus.multiplier,
@@ -298,7 +300,7 @@ export function applyOfflineProgress() {
     ) {
       const a = stats();
       let d = dungeon(pg.maxStage - 1),
-        hits = Math.ceil(d.hp / a.atk),
+        hits = expectedTurns(a, d.hp),
         dmgTaken = Math.max(1, Math.round(d.atk * (1 - a.damageReduction)));
       if ((hits - 1) * dmgTaken < a.hp) {
         won = Math.floor(

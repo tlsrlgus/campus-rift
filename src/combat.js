@@ -36,20 +36,30 @@ export function incomingDamage(enemy, dr = 0) {
   return damage;
 }
 
-export function showHit(damage, killed, critical, job) {
-  if (!active || !effects) return;
-  const number = document.createElement("span");
-  number.className = "damage" + (critical ? " critical" : "");
-  number.textContent = killed ? "격파!" : (critical ? "치명타 " : "") + "−" + short(damage);
-  number.classList.toggle("victory", killed);
-  arena.querySelector(".damage:not(.incoming)")?.remove();
-  arena.append(number);
-  setTimeout(() => number.remove(), 640);
-  if (reduced.matches || document.hidden) return;
-  playAttack(job, critical, killed);
+export function showHit(hits, killed, job) {
+  if (!active || !effects || !hits.length) return;
+  const critical = hits.some(h=>h.kind==="crit");
+  const special = hits.some(h=>["follow","magic","counter"].includes(h.kind));
+  const group = document.createElement("div");
+  group.className = "hit-stack " + job;
+  group.setAttribute("aria-hidden","true");
+  const labels={crit:"치명타",follow:"연격",magic:"별빛 폭발",counter:"성역 반격",normal:""};
+  for(const [i,h] of hits.entries()){
+    const number=document.createElement("span");
+    number.className="hit-number "+h.kind;
+    number.style.setProperty("--hit-index",i);
+    number.textContent=(labels[h.kind]?labels[h.kind]+" ":"")+"−"+short(h.damage);
+    group.append(number);
+  }
+  if(killed){const win=document.createElement("b");win.className="hit-win";win.textContent="격파!";group.append(win);}
+  arena.querySelector(".hit-stack")?.remove();
+  arena.append(group);
+  setTimeout(()=>group.remove(), 920);
+  if(reduced.matches || document.hidden) return;
+  playAttack(job, critical || special, killed, hits);
 }
 
-function playAttack(job, strong, killed) {
+function playAttack(job, strong, killed, hits) {
   const student = document.querySelector("#heroLogo");
   const mob = document.querySelector("#enemyMob");
   const source = student.getBoundingClientRect();
@@ -57,7 +67,7 @@ function playAttack(job, strong, killed) {
   const bounds = arena.getBoundingClientRect();
   const reach = target.left + target.width / 2 - source.left - source.width / 2;
   const size = target.width;
-  const duration = strong ? 400 : 300;
+  const duration = strong ? 520 : 300;
   const layer = document.createElement("div");
   layer.className = "attack-fx " + job;
   layer.setAttribute("aria-hidden", "true");
@@ -104,19 +114,24 @@ function playAttack(job, strong, killed) {
       },
       { left: "113%", transform: "rotate(-28deg) scale(1.2)", opacity: 0 },
     ]);
-    if (strong)
+    const followCount=hits.filter(h=>h.kind==="follow").length;
+    for(let i=0;i<followCount;i++)
       particle(
         "edge cross",
         [
-          { transform: "rotate(-60deg) scale(.2)", opacity: 0 },
-          { transform: "rotate(-105deg) scale(1.25)", opacity: 1 },
-          { transform: "rotate(-150deg) scale(1.55)", opacity: 0 },
+          { transform: `rotate(${i===0?-60:60}deg) scale(.2)`, opacity: 0 },
+          { transform: `rotate(${i===0?-105:105}deg) scale(1.4)`, opacity: 1 },
+          { transform: `rotate(${i===0?-150:150}deg) scale(1.65)`, opacity: 0 },
         ],
-        0.18,
-        0.8,
+        .26+i*.22,
+        .48,
       );
   } else if (job === "arcane") {
-    const count = strong ? 3 : 1;
+    const count = strong ? 5 : 1;
+    if(hits.some(h=>h.kind==="magic")){
+      particle("magic-ring",[{transform:"scale(.25) rotate(0deg)",opacity:0},{transform:"scale(1) rotate(45deg)",opacity:1,offset:.4},{transform:"scale(1.65) rotate(100deg)",opacity:0}],.16,.8);
+      particle("magic-burst",[{transform:"scale(.1)",opacity:1},{transform:"scale(1.6)",opacity:0}],.43,.53);
+    }
     for (let i = 0; i < count; i++) {
       const spread = i - (count - 1) / 2;
       particle(
@@ -150,6 +165,10 @@ function playAttack(job, strong, killed) {
       { transform: "scale(1.1)", opacity: 0.94, offset: 0.25 },
       { transform: "scale(1.22)", opacity: 0 },
     ]);
+    if(hits.some(h=>h.kind==="counter")){
+      particle("guard-ring",[{left:"0%",transform:"scale(.2)",opacity:0},{left:"5%",transform:"scale(1.15)",opacity:1},{left:"5%",transform:"scale(1.65)",opacity:0}],.05,.6);
+      particle("guard-crash",[{left:"0%",transform:"scale(.3)",opacity:0},{left:"100%",transform:"scale(1.2)",opacity:1},{left:"105%",transform:"scale(1.65)",opacity:0}],.35,.6);
+    }
     for (let i = 0; i < 1; i++)
       particle(
         "wave",

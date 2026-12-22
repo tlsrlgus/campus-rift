@@ -467,3 +467,19 @@ kbd {
   left: 25%;
   color: #fff;
 }
+
+/* Job passive feedback: staggered hits, distinct silhouettes, bounded particles. */
+.hit-stack{position:absolute;z-index:4;left:69%;top:20%;transform:translateX(-50%);pointer-events:none;display:grid;justify-items:center;gap:2px;white-space:nowrap;font-size:clamp(.8rem,2.5vw,1.15rem);font-weight:900;text-shadow:0 2px 3px #080818,0 0 8px #080818}
+.hit-number{color:#fff;animation:job-hit-pop .68s ease-out both;animation-delay:calc(var(--hit-index)*85ms)}
+.hit-number.crit,.qc-hit.crit{color:#ffe69b;font-size:1.14em}.hit-number.follow,.qc-hit.follow{color:#80eaff}
+.hit-number.magic,.qc-hit.magic{color:#e9acff}.hit-number.counter,.qc-hit.counter{color:#78ffd1}
+.hit-win{color:#ffdc82;animation:job-hit-pop .8s ease-out both}
+@keyframes job-hit-pop{0%{opacity:0;transform:translateY(10px) scale(.7)}20%{opacity:1;transform:translateY(0) scale(1.12)}75%{opacity:1}100%{opacity:0;transform:translateY(-20px) scale(.95)}}
+.attack-fx.blade .edge{border-right-width:.085em;filter:drop-shadow(0 0 .1em #62e9ff)}
+.attack-fx .magic-ring,.attack-fx .guard-ring{width:1.15em;height:1.15em;border:.045em double var(--flare);border-radius:50%;box-shadow:0 0 .12em var(--flare),inset 0 0 .11em var(--flare)}
+.attack-fx .magic-burst{width:1.25em;height:1.25em;background:radial-gradient(white,#e5a9ff 18%,#9638fc88 45%,transparent 70%)}
+.attack-fx .guard-crash{width:.65em;height:1.1em;border-radius:35%;background:linear-gradient(90deg,transparent,#78ffd1aa,white,transparent);box-shadow:0 0 .15em #78ffd1}
+.qc-job-hits{display:flex;flex-wrap:wrap;gap:6px;min-height:26px;justify-content:center;margin:8px 0}
+.qc-hit{font-size:.85rem;font-weight:800;padding:4px 8px;border-radius:6px;background:#1b2540;animation:qc-job-pop .48s ease-out both;animation-delay:calc(var(--hit-index)*60ms)}
+@keyframes qc-job-pop{0%{opacity:.1;transform:scale(.8)}35%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hit-number,.hit-win,.qc-hit{animation:none}}
