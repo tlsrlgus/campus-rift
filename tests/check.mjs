@@ -353,8 +353,8 @@ test("Raw university stats triple, first upgrade doubles, and late upgrades rema
     assert.ok(Math.abs(cardAtk(card, tier, 2) - 2 * cardAtk(card, tier, 1)) <= 1);
     assert.ok(Math.abs(cardHP(card, tier, 2) - 2 * cardHP(card, tier, 1)) <= 1);
   }
-  assert.ok(cardAtk(c, 4, 30) / cardAtk(c, 4, 29) > 1.18);
-  assert.ok(cardHP(c, 4, 30) / cardHP(c, 4, 29) > 1.16);
+  assert.ok(cardAtk(c, 4, 30) / cardAtk(c, 4, 29) > 1.39);
+  assert.ok(cardHP(c, 4, 30) / cardHP(c, 4, 29) > 1.39);
   S.cards = Object.fromEntries(POOLS[4].slice(0, 100).map(x => [x[0], {level: 29, copies: 1, promotions: 0, contract: null}]));
   S.equip = [c[0]];
   invalidateRoster();
@@ -624,6 +624,8 @@ test("QC 100 world universities (#100->#1), fearless cumulative ban/pick, HP car
 
   // Commit & fight #100
   assert.equal(commitDraft(S, exp, helpers, 0), true);
+  // Fixed multi-hit fixture for HP carry-over, independent of live card balance.
+  exp.fight.stats.atk = Math.ceil(exp.fight.boss.hp / 4);
   const noCrit = () => 0.99;
   advanceExpedition(exp, 60000, 60, noCrit);
   assert.equal(exp.phase, "stageClear", "cleared QC #100");

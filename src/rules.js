@@ -38,32 +38,27 @@ const boost = (c, t = grade(c)) =>
 function promotedCycle(c, t = grade(c)) {
   return t > 0 && t < 9 && owned(c)?.promotions > 0 && t === grade(c) && t < c[3];
 }
-function levelGrowth(f, early, lv) {
-  const earlySteps = B.upgrades.earlyEnd - 1;
+function fullGrowth(f, lv) {
   const steps = Math.max(0, Math.min(29, lv - 1));
-  const late = Math.pow(Math.pow(f, 29) / Math.pow(early, earlySteps), 1 / (29 - earlySteps));
-  return Math.pow(early, Math.min(steps, earlySteps)) * Math.pow(late, Math.max(0, steps - earlySteps));
+  return steps === 0 ? 1 : B.upgrades.firstGrowth * Math.pow(f, steps - 1);
 }
-function fullGrowth(f, early, lv) {
-  return levelGrowth(f, early, lv) * (lv >= 2 ? B.upgrades.firstGrowth / early : 1);
-}
-function scaled(c, bases, f, early, t, lv) {
-  let v = bases[t] * fullGrowth(f, early, lv);
+function scaled(c, bases, f, t, lv) {
+  let v = bases[t] * fullGrowth(f, lv);
   if (promotedCycle(c, t)) {
-    const maxGrowth = fullGrowth(f, early, 30);
+    const maxGrowth = fullGrowth(f, 30);
     const top = bases[t] * maxGrowth;
     const start = Math.min(top, bases[t + 1] * maxGrowth * B.upgrades.promotionBonus);
     // Front-load a substantial share of the remaining tier gap into the first upgrade.
-    const progress = lv <= 1 ? 0 : 0.5 + 0.5 * Math.log(levelGrowth(f, early, lv) / levelGrowth(f, early, 2)) / Math.log(levelGrowth(f, early, 30) / levelGrowth(f, early, 2));
+    const progress = lv <= 1 ? 0 : 0.5 + 0.5 * Math.max(0, Math.min(28, lv - 2)) / 28;
     v = start * Math.pow(top / start, progress);
   }
   return v * boost(c, t);
 }
 export function cardAtk(c, t = grade(c), lv = owned(c)?.level || 1) {
-  return Math.round(scaled(c, BASEATK, B.upgrades.attackGrowth, B.upgrades.earlyAttackGrowth, t, lv));
+  return Math.round(scaled(c, BASEATK, B.upgrades.attackGrowth, t, lv));
 }
 export function cardHP(c, t = grade(c), lv = owned(c)?.level || 1) {
-  return Math.round(scaled(c, BASEHP, B.upgrades.hpGrowth, B.upgrades.earlyHpGrowth, t, lv));
+  return Math.round(scaled(c, BASEHP, B.upgrades.hpGrowth, t, lv));
 }
 export function cardIncome(c, t = grade(c), lv = owned(c)?.level || 1) {
   if (promotedCycle(c, t)) {
