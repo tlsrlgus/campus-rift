@@ -206,7 +206,7 @@ export function canStartExpedition(state) {
 
 // Compute round combat stats for ONLY the picked squad (scaled by global Lab/Hero/Rebirth/Company + picked squad synergy).
 export function computePickedStats(state, pickedIds, helpers) {
-  const { MAP, owned, cardAtk, synergy, permanent, bonuses, heroLevel, companiesCfg } = helpers;
+  const { MAP, owned, cardAtk, synergy, permanent, bonuses, companiesCfg } = helpers;
   let normalAtk = 0;
   let contractAtk = 0;
   const normalIds = [];
@@ -224,9 +224,7 @@ export function computePickedStats(state, pickedIds, helpers) {
   const baseAtk = normalAtk + contractAtk;
   const team = synergy(normalIds);
   const cp = Object.values(state.companies).reduce((sum, v) => sum + v, 0);
-  const lv = heroLevel(state.xp);
   const buffs = permanent(state.rebirth.totalPoints);
-  const research = Math.log2(1 + (lv - 1) / 25);
   const bonus = bonuses(state);
   const strength = buffs.combat * (1 + team.percent / 100);
   const atk = baseAtk
@@ -235,7 +233,6 @@ export function computePickedStats(state, pickedIds, helpers) {
           strength *
           baseAtk *
           (1 + state.lab * 0.16) *
-          (1 + research * 0.24) *
           (1 + cp * companiesCfg.attack),
       )
     : 0;

@@ -5,7 +5,7 @@ import {BALANCE as B,COMPANIES} from "../src/config.js";
 import {drawCost,recruit,schools} from "../src/summons.js";
 import {permanent} from "../src/progress.js";
 import {QC_BOSSES,startExpedition,autoDraft,commitDraft,advanceExpedition,nextStage} from "../src/qc.js";
-import {bonuses,heroLevel} from "../src/hero.js";
+import {bonuses,changeHero,statCost} from "../src/hero.js";
 import {giveWin,stats,dungeon,cardAtk,upgradeCost,upgradeShards,companyCost,facilityCost,cslotPrice,normalizeHP,grade,synergy} from "../src/rules.js";
 // Farm the last survivable floor. Active for the first hour and 15 minutes per hour thereafter.
 // Passive approximation uses the same time and payout factors as offline play. No mission rewards.
@@ -29,6 +29,9 @@ function run(){
  const seconds=dt*(active?1:B.economy.offline),wins=Math.floor(seconds/(hits+(active?0:1)));
  S.coins+=a.inc*seconds;
  giveWin(d,wins,mode);t+=dt;
+ for(const k of ["might","vigor","focus"]){
+  if(statCost(k,S.hero.ranks[k])<=S.coins*0.2){changeHero(S,"talent",k);normalizeHP();}
+ }
  if(t>3600*24*120)throw Error("stalled");
  }
  function pay(cost,mode="main"){
@@ -66,11 +69,11 @@ function run(){
 const runs=Array.from({length:9},run);
 console.log("hours (min/median/max): slots, mystic, contract, eight",runs[0].map((_,i)=>runs.map(row=>row[i]).sort((a,b)=>a-b).filter((_,j)=>j%4===0)));
 const team=Array.from(schools.values()).find(cs=>new Set(cs.filter(c=>c[3]===8).map(c=>c[2])).size>=8);
-const qcHelpers={MAP,school,owned:c=>S.cards[c[0]],cardAtk,grade,synergy,permanent,bonuses,heroLevel,companiesCfg:B.companies,logo:()=>""};
-for(const [contracts,lab,xp,points,rosterSize] of [[1,10,1e6,0,40],[4,15,5e6,0,120],[8,20,3e7,0,220],[8,24,6e7,600,320],[8,25,1e8,2400,450]]){
+const qcHelpers={MAP,school,owned:c=>S.cards[c[0]],cardAtk,grade,synergy,permanent,bonuses,companiesCfg:B.companies,logo:()=>""};
+for(const [contracts,lab,rank,points,rosterSize] of [[1,10,12,0,40],[4,15,18,0,120],[8,20,24,0,220],[8,24,30,600,320],[8,25,36,2400,450]]){
  replaceSave(makeNew());
- Object.assign(S,{xp,lab,cards:{},equip:[],slots:8,cslots:contracts,contracts,maxStage:90});
- S.hero.ranks={might:15,vigor:15,focus:15};S.hero.job="blade";S.hero.relic="main";S.rebirth.totalPoints=points;
+ Object.assign(S,{lab,cards:{},equip:[],slots:8,cslots:contracts,contracts,maxStage:90});
+ S.hero.ranks={might:rank,vigor:rank,focus:Math.round(rank*0.75)};S.hero.job="blade";S.hero.relic="main";S.rebirth.totalPoints=points;
  for(let i=0;i<contracts;i++){
   let id=POOLS[1][i][0],company=COMPANIES[i].id;S.cards[id]={level:30,copies:1,promotions:0,contract:company};S.companies[company]=20;S.contractEquip.push(id);
  }

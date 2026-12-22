@@ -1,5 +1,5 @@
 import {permanent} from "./progress.js";
-import { bonuses, heroLevel } from "./hero.js";
+import { bonuses } from "./hero.js";
 import { encounter } from "./scenes.js";
 import {
   BASEATK,
@@ -29,7 +29,6 @@ export function grade(card) {
 function invalidate() {
   statCache = null;
 }
-export const level = () => heroLevel(S.xp);
 const boost = (c, t = grade(c)) =>
   t === 0 && c[9] != null
     ? 1 + (5 - c[9]) * 0.12
@@ -112,14 +111,13 @@ function rosterStats(){
 export function stats() {
   if(statCache?.owner===S)return statCache;
   const {support:p,equipped:a,team,contracts,eligible,mystics,ownedCount}=rosterStats();
-  const cp=Object.values(S.companies).reduce((sum,v)=>sum+v,0),lv=level();
+  const cp=Object.values(S.companies).reduce((sum,v)=>sum+v,0);
   const alliance=team.percent;
   const buffs=permanent(S.rebirth.totalPoints);
-  const research=Math.log2(1+(lv-1)/25);
   const bonus = bonuses(S);
   const strength=buffs.combat*(1+alliance/100);
-  const atk=Math.round(bonus.attack*strength*(a.atk+p.atk)*(1+S.lab*.16)*(1+research*.24)*(1+cp*B.companies.attack));
-  const hp=Math.round(bonus.health*strength*(a.hp+p.hp)*(1+S.lab*.08)*(1+research*.18)*(1+cp*B.companies.hp));
+  const atk=Math.round(bonus.attack*strength*(a.atk+p.atk)*(1+S.lab*.16)*(1+cp*B.companies.attack));
+  const hp=Math.round(bonus.health*strength*(a.hp+p.hp)*(1+S.lab*.08)*(1+cp*B.companies.hp));
   const incomeBonus=bonus.income+buffs.income+S.library*economy.library+cp*economy.company;
   const inc=(a.inc+p.inc)*incomeBonus+p.inc*S.archive*economy.archive;
   const power=Math.min(maxSafe,Math.round(atk+hp/15));
@@ -149,8 +147,15 @@ export function dungeon(stage = activeProgress().stage, mode = S.mode) {
     ...enemy,
     hp: Math.min(maxSafe, Math.round(z.hp * g * (boss ? 2.25 : 1))),
     atk: Math.min(maxSafe, Math.round(z.atk * g * (boss ? 1.45 : 1))),
-    coin:Math.round(z.coin*economy.rewardScale*(1+economy.rewardStep*(stage-1))*(boss?2:1)),
-    xp:Math.round(z.xp*(1+stage*.12)*(boss?3:1)),
+    coin: Math.min(
+      maxSafe,
+      Math.round(
+        z.coin *
+          economy.rewardScale *
+          (1 + economy.rewardStep * Math.pow(stage - 1, economy.rewardPower)) *
+          (boss ? 2.5 : 1),
+      ),
+    ),
     resource: z.resource,
     quantity: z.resource
       ? Math.min(8,1+Math.floor(stage/30)) * (boss?2:1)
@@ -178,13 +183,14 @@ export function addResources(reward,track=true) {
   for (let k of Object.keys(RN))
     S[k] = Math.min(maxSafe, S[k] + (reward[k] || 0));
 }
+export const dungeonCoin = (d) =>
+  Math.min(maxSafe, Math.round(d.coin * bonuses(S).income));
 export function giveWin(d, n = 1, mode = S.mode) {
   dailyCheck();
   addResources({
-    coins: d.coin * n,
+    coins: dungeonCoin(d) * n,
     ...(d.resource ? { [d.resource]: d.quantity * n } : {}),
   });
-  S.xp = Math.min(maxSafe, S.xp + d.xp * n);
   S.wins += n;
   S.daily.wins += n;
   if (mode !== "main") {
@@ -270,7 +276,7 @@ export function applyOfflineProgress() {
           elapsed,
           income,
           won,
-          bonus: d.coin * won,
+          bonus: dungeonCoin(d) * won,
           resource: d.resource,
           quantity: d.quantity * won,
         };

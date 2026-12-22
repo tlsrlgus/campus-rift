@@ -26,7 +26,7 @@ export function makeNew() {
     c = pool[Math.floor(Math.random() * pool.length)] || POOLS[6][0];
   const state={
     version: 3,
-    hero: restoreHero({ xp: 0 }),
+    hero: restoreHero({}),
     coins: 5500,
     shards:0,
     stones: 0,

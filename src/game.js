@@ -26,12 +26,10 @@ import {
 import {
   bonuses,
   changeHero,
-  heroLevel,
   heroPanel,
   jobs,
   relics,
   relicRank,
-  points,
 } from "./hero.js";
 import {
   incomingDamage,
@@ -70,6 +68,7 @@ import {
   upgradeShards,
   invalidateRoster,
   dungeon,
+  dungeonCoin,
   eligibleContracts,
   equipSet,
   facilityCost,
@@ -77,7 +76,6 @@ import {
   giveWin,
   grade,
   isEquipped,
-  level,
   normalizeHP,
   owned,
   promotePrice,
@@ -293,21 +291,19 @@ function header() {
   $("coins").textContent = short(S.coins);
   $("coins").title = fmt(S.coins);
   $("income").textContent = "+" + short(a.inc) + "/s";
-  $("level").textContent = "Lv." + level();
+  $("headerPower").textContent = short(a.power);
+  $("headerPower").title = fmt(a.power);
   $("power").textContent = short(a.power);
   $("highest").textContent = fmt(S.maxStage);
   $("owned").textContent = fmt(stats().ownedCount);
   $("wins").textContent = fmt(S.wins);
-  const lv = level();
-  const start = 70 * (lv - 1) ** 2;
-  const span = 70 * lv ** 2 - start;
-  $("xpFill").style.width = ((S.xp - start) / span) * 100 + "%";
-  $("level").title = fmt(S.xp - start) + " / " + fmt(span) + " XP";
-  document
-    .querySelector(".dock [data-action=menu]")
-    ?.classList.toggle("available", points(S) > 0);
   for (let k of ["stones", "materials", "seals","shards"])
     $(k).textContent = short(S[k]);
+  if (currentPage === "hero") {
+    for (const button of document.querySelectorAll("#studentPanel button[data-cost]")) {
+      button.disabled = S.coins < Number(button.dataset.cost);
+    }
+  }
  if(currentPage==="recruit"){
  const now=m();
  if(cycleDay!==rotation(now).day)renderRecruit();
@@ -522,9 +518,9 @@ function openInfoModal(topic) {
           <thead><tr><th>종류</th><th>비용 배율</th><th>특징</th></tr></thead>
           <tbody>
             <tr><td>일반 모집</td><td>1.0×</td><td>전국 15,291학과 · 도감·중복 수급 유리</td></tr>
-            <tr><td>프리미엄</td><td>3.5×</td><td>메디컬 0.3% · 미스틱 1.2% · 레전더리 4.5%</td></tr>
+            <tr><td>프리미엄</td><td>3.5×</td><td>메디컬 ${B.summons.premium.odds[0]}% · 미스틱 ${B.summons.premium.odds[1]}% · 레전더리 ${B.summons.premium.odds[2]}%</td></tr>
             <tr><td>대학 픽업</td><td>1.2×</td><td><b>메디컬 보유 58개 대학</b> 순환 · 가중치 ×6 · 중복 +2장</td></tr>
-            <tr><td>계열 픽업</td><td>1.2×</td><td>11개 학문 계열 순환 · 메디컬 특별 시 0.5% 확률표</td></tr>
+            <tr><td>계열 픽업</td><td>1.2×</td><td>11개 학문 계열 순환 · 메디컬 특별 시 ${B.medical[0]}% 확률표</td></tr>
           </tbody>
         </table>
       </div>
@@ -540,7 +536,7 @@ function openInfoModal(topic) {
         <ul class="help-list">
           <li>등급을 먼저 추첨한 뒤, 해당 등급 내에서 픽업 대상 가중치를 <b>×6</b>으로 높입니다. (기본 등급 확률 유지)</li>
           <li>매일 <b>한국 시간 00:00</b>에 자동 갱신되며 천장 진행도는 날짜가 바뀌어도 유지됩니다.</li>
-          <li>천장은 4종 모집마다 <b>독립 관리</b>되며 50회마다 레전더리↑ 확정, 10회마다 레어↑ 확정입니다.</li>
+          <li>천장은 4종 모집마다 <b>독립 관리</b>되며 ${B.pity}회마다 레전더리↑ 확정, 10회마다 레어↑ 확정입니다.</li>
           <li><b>계약학과</b>는 어떤 모집에서도 등장하지 않습니다.</li>
         </ul>
       </div>`,
@@ -646,11 +642,10 @@ function openMenu() {
     rebirth: "sparkles",
     settings: "settings",
   };
-  const pt = points(S);
   const entries = Object.entries(icons)
     .map(
       ([id, icon]) =>
-        `<button data-page="${id}"><i class="icon icon-${icon}"></i>${pageInfo[id][0]}${id === "hero" && pt > 0 ? `<span class="menu-badge">+${pt}</span>` : ""}</button>`,
+        `<button data-page="${id}"><i class="icon icon-${icon}"></i>${pageInfo[id][0]}</button>`,
     )
     .join("");
   showModal(
@@ -696,9 +691,7 @@ function syncBattle(full = false) {
   );
   $("dungeonDesc").textContent =
     "◈ " +
-    short(d.coin) +
-    " · XP " +
-    short(d.xp) +
+    short(dungeonCoin(d)) +
     (d.resource ? " · " + RN[d.resource] + " " + d.quantity : "");
   $("playerHpBar").style.width = clamp((S.playerHP / a.hp) * 100, 0, 100) + "%";
   $("enemyHpBar").style.width = clamp((S.enemyHP / d.hp) * 100, 0, 100) + "%";
@@ -751,12 +744,7 @@ function combat(kind) {
   if (won) {
     let cleared = p.stage,
       oldMax = p.maxStage;
-    const previousLevel = level();
     giveWin(d);
-    if (level() > previousLevel)
-      toast(
-        "연구 레벨 " + level() + " 달성" + (level() <= 45 ? " · 특성 +1" : ""),
-      );
     const previousRank = relicRank(S, S.mode);
     p.maxStage = Math.max(p.maxStage, Math.min(1000, cleared + 1));
     if (cleared === 1000) p.finalCleared = true;
@@ -772,7 +760,7 @@ function combat(kind) {
       cleared +
       "층 토벌 · " +
       rewardText({
-        coins: d.coin,
+        coins: dungeonCoin(d),
         ...(d.resource ? { [d.resource]: d.quantity } : {}),
       });
     if (grew)
@@ -786,7 +774,7 @@ function combat(kind) {
       if (unlocked) toast(unlocked.name + " 개방! · " + unlocked.desc);
     }
     if (currentPage === "missions") missionRender();
-    if (currentPage === "hero" && (level() !== previousLevel || grew))
+    if (currentPage === "hero" && grew)
       renderStudent();
     if (currentPage === "industry") renderIndustry();
     if (currentPage === "campus") renderFacilities();
@@ -1750,8 +1738,8 @@ function renderRecruit() {
   $("target").innerHTML =
     odds.summary ||
     (channel === "premium"
-      ? "<p>메디컬 <b>0.3%</b> · 미스틱 <b>1.2%</b> · 레전더리 <b>4.5%</b></p>"
-      : "<p>전국 15,291개 학과 · 10회 레어↑ · 50회 레전더리↑</p>");
+      ? `<p>메디컬 <b>${B.summons.premium.odds[0]}%</b> · 미스틱 <b>${B.summons.premium.odds[1]}%</b> · 레전더리 <b>${B.summons.premium.odds[2]}%</b></p>`
+      : `<p>전국 15,291개 학과 · 10회 레어↑ · ${B.pity}회 레전더리↑</p>`);
   $("oddsList").innerHTML = odds.rows;
   const tabSubs = {
     normal: "상시",
@@ -2257,10 +2245,11 @@ document.addEventListener("click", (e) => {
       break;
     case "job":
     case "talent":
-    case "relic":
-    case "refund": {
+    case "talent5":
+    case "relic": {
       const oldHealth = stats().hp;
       if (!changeHero(S, b.dataset.action, id)) break;
+      if (b.dataset.action === "talent" || b.dataset.action === "talent5") playUpgrade();
       const health = S.playerHP;
       normalizeHP();
       S.playerHP = Math.max(1, Math.round((health / oldHealth) * stats().hp));
@@ -2448,7 +2437,6 @@ const qcHelpers = {
   synergy,
   permanent,
   bonuses,
-  heroLevel,
   companiesCfg: B.companies,
   logo,
 };

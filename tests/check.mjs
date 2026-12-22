@@ -27,13 +27,15 @@ import {
   togglePick,
   toggleTacticalBan,
 } from "../src/qc.js";
-import { bonuses, heroLevel } from "../src/hero.js";
+import { bonuses, changeHero, relics, restoreHero, statBulkCost, statCost } from "../src/hero.js";
 import {
   applyOfflineProgress,
   canPromote,
   cardAtk,
   cardHP,
   cardIncome,
+  dungeon,
+  dungeonCoin,
   eligibleContracts,
   extraCopies,
   giveWin,
@@ -127,12 +129,12 @@ test("University pickup boosts target frequency without altering tier odds, hand
     tierCounts[c[3]]++;
     if (school(c)[0] === "서울대학교") snuHits++;
   }
-  // Tier 8 (where SNU has 0 cards) should still be near 22%
+  // Tier 8 (where SNU has 0 cards) should still be near 29%
   const t8Rate = (tierCounts[8] / N) * 100;
-  assert.ok(t8Rate > 20 && t8Rate < 24, `Tier 8 rate ${t8Rate}% drifted`);
-  // Medical tier 0 should stay near 0.1% (definitely < 0.3%)
+  assert.ok(t8Rate > 27 && t8Rate < 31, `Tier 8 rate ${t8Rate}% drifted`);
+  // Medical tier 0 should stay near 0.02% (definitely < 0.15%)
   const t0Rate = (tierCounts[0] / N) * 100;
-  assert.ok(t0Rate < 0.3, `Medical tier rate ${t0Rate}% inflated by university pickup`);
+  assert.ok(t0Rate < 0.15, `Medical tier rate ${t0Rate}% inflated by university pickup`);
   // Expected SNU hit rate vs baseline (SNU already owns a large share of Mystic, so 5x weight yields ~2x overall)
   const baseExpected = B.summons.normal.odds.reduce((acc, o, i) => acc + (o / 100) * (byTier[i].length / POOLS[i].length), 0);
   const pickupExpected = B.summons.university.odds.reduce((acc, o, i) => acc + (o / 100) * targetRate(POOLS[i], byTier[i]), 0);
@@ -161,7 +163,7 @@ test("University pickup boosts target frequency without altering tier odds, hand
   assert.ok(Math.abs(knuActual - knuPickup) < 0.01, `KNU actual ${knuActual} far from expected ${knuPickup}`);
 });
 
-test("Medical special pickup increases medical odds to 0.5% and sums to 100%", () => {
+test("Medical special pickup increases medical odds to 0.1% and sums to 100%", () => {
   const baseDay = Date.UTC(2026, 11, 22, 0, 0, 0);
   let medDay = null;
   for (let d = 0; d < FIELD_PICKUPS.length; d++) {
@@ -173,7 +175,7 @@ test("Medical special pickup increases medical odds to 0.5% and sums to 100%", (
   }
   assert.ok(medDay !== null, "Medical special pickup must appear in field rotation");
   const b = banner("field", medDay);
-  assert.equal(b.odds[0], 0.5);
+  assert.equal(b.odds[0], 0.1);
   assert.ok(Math.abs(sum(b.odds) - 100) < 1e-9);
 });
 
@@ -191,11 +193,12 @@ test("Independent pity per banner persists across date changes and never drops c
   // Next day, university pickup changes, pity stays and increments
   recruit(S, "university", 1, day1, () => 0.99);
   assert.equal(S.summons.university, 2);
-  // Trigger pity at 49 -> 50th pull guaranteed tier <= 2
+  // Trigger pity at pity-1 -> final pull guaranteed tier <= 2
   S.summons.university = B.pity - 1;
   const res = recruit(S, "university", 1, day1, () => 0.99);
-  assert.ok(res[0].t <= 2, "50th pity pull must be Legendary or higher");
+  assert.ok(res[0].t <= 2, `${B.pity}th pity pull must be Legendary or higher`);
   assert.equal(S.summons.university, 0, "pity resets after Legendary+");
+  assert.equal(B.pity, 100, "pity tightened to 100");
   // Progressive draw cost scaling (freshman 50% discount -> 1x -> 2.5x -> 6x -> 12x -> 25x)
   assert.equal(drawCost("normal", 50, 0), 11250, "freshman 50% discount");
   assert.equal(drawCost("normal", 50, 300), 22500, "standard price after 300 pulls");
@@ -501,7 +504,7 @@ test("QC 100 world universities (#100->#1), fearless cumulative ban/pick, HP car
 
   // Fearless Ban/Pick + HP carry-over test across consecutive stages (#100 -> #99 -> #98)
   replaceSave(makeNew());
-  const helpers = { MAP, school, owned: (c) => S.cards[c[0]], cardAtk, grade, synergy, permanent, bonuses, heroLevel, companiesCfg: B.companies, logo: () => "" };
+  const helpers = { MAP, school, owned: (c) => S.cards[c[0]], cardAtk, grade, synergy, permanent, bonuses, companiesCfg: B.companies, logo: () => "" };
   // Locked before 1st contract
   assert.equal(startExpedition(S, stats(), helpers), null, "QC expedition requires at least 1 contract");
 
@@ -623,6 +626,65 @@ test("QC 100 world universities (#100->#1), fearless cumulative ban/pick, HP car
   assert.equal(S.shards, 50, "clearing all 50 enemies (#100~#51) grants TOP 100 first-clear reward 50 shards");
   settleExpeditionClear(S, QC_BOSS_MAP.get("leeds"), 12e6);
   assert.equal(S.shards, 50, "second clear must not duplicate milestone reward");
+});
+
+// 8. COIN-PURCHASED UNCAPPED STATS, BUFFED RELICS, AND DUNGEON REWARDS TESTS
+test("Uncapped exponential coin stats, buffed relics, and buffed dungeon payouts with unchanged university income", () => {
+  replaceSave(makeNew());
+  // Exponential stat pricing & uncapped purchase past old limit (15)
+  assert.ok(statCost("might", 1) > statCost("might", 0));
+  assert.ok(statCost("might", 20) > statCost("might", 10) * 20);
+  assert.equal(statBulkCost("might", 0, 5), statCost("might", 0) + statCost("might", 1) + statCost("might", 2) + statCost("might", 3) + statCost("might", 4));
+  S.coins = 1e14;
+  const c0 = statCost("might", 0);
+  assert.equal(changeHero(S, "talent", "might"), true);
+  assert.equal(S.hero.ranks.might, 1);
+  assert.equal(S.coins, 1e14 - c0);
+  assert.equal(changeHero(S, "talent5", "might"), true);
+  assert.equal(S.hero.ranks.might, 6);
+  for (let i = 0; i < 14; i++) assert.equal(changeHero(S, "talent", "might"), true);
+  assert.equal(S.hero.ranks.might, 20, "must allow buying past old cap of 15");
+  // Focus caps crit at 100% while crit damage keeps scaling uncapped
+  S.hero.ranks.focus = 80;
+  const bFocus = bonuses(S);
+  assert.equal(bFocus.critical, 100);
+  assert.equal(bFocus.multiplier, 6);
+  // Save restore preserves ranks > 15 without XP budget clamping
+  const restored = restoreHero(S, { job: "blade", relic: null, ranks: { might: 42, vigor: 35, focus: 80 } });
+  assert.equal(restored.ranks.might, 42);
+  assert.equal(restored.ranks.vigor, 35);
+  assert.equal(restored.ranks.focus, 80);
+
+  // Buffed relics
+  assert.equal(relics.main.cap, 120);
+  assert.equal(relics.research.cap, 80);
+  assert.equal(relics.promotion.cap, 35);
+  assert.equal(relics.industry.cap, 160);
+  assert.equal(relics.contract.cap, 250);
+  S.maxStage = 35; // rank 30
+  S.hero.relic = "main";
+  const bMain = bonuses(S);
+  S.hero.relic = null;
+  const bNone = bonuses(S);
+  assert.ok(bMain.attack / bNone.attack > 1.5, "main relic at floor 35 should give >50% ATK");
+
+  // Buffed dungeon coin payouts + research relic bonus, while university income stays untouched
+  const cEpic = POOLS[4][0];
+  assert.equal(cardIncome(cEpic, 4, 1), INCOME[4] * 1.0);
+  assert.ok(Math.abs(cardIncome(cEpic, 4, 30) - INCOME[4] * 2.45) < 1e-9);
+  const dMain1 = dungeon(1, "main");
+  const dRes30 = dungeon(30, "research");
+  assert.equal(dMain1.xp, undefined, "dungeon must no longer award XP");
+  assert.ok(dRes30.coin > 20000, `expected buffed Stage 30 research coin > 20K, got ${dRes30.coin}`);
+  S.side.research.maxStage = 35; // rank 30 research relic
+  S.hero.relic = "research";
+  assert.ok(dungeonCoin(dRes30) > dRes30.coin * 1.35, "research relic must buff dungeon coin payout");
+  S.hero.relic = null;
+  assert.equal(dungeonCoin(dRes30), dRes30.coin);
+
+  // Old save with XP & refund shouldn't break validate()
+  const legacy = validate({ coins: 5000, xp: 999999, cards: { [cEpic[0]]: { level: 5, copies: 1, promotions: 0, contract: null } }, equip: [cEpic[0]], hero: { job: "arcane", ranks: { might: 25, vigor: 10, focus: 5 } } });
+  assert.equal(legacy.hero.ranks.might, 25, "high ranks preserved on load");
 });
 
 console.log(`\nALL ${passed} TEST SUITES PASSED!`);

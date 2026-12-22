@@ -150,7 +150,7 @@ export function oddsHTML(b){
  }).join("");
  const summary=b.target
   ? (b.target.special
-   ? `<p><b>${esc(b.target.title)}</b> · 메디컬 <b>0.1% → ${b.odds[0]}%</b> (특별 확률표)</p>`
+   ? `<p><b>${esc(b.target.title)}</b> · 메디컬 <b>${B.summons.normal.odds[0]}% → ${b.odds[0]}%</b> (특별 확률표)</p>`
    : `<p><b>${esc(b.target.title)}</b> (${fmt(b.target.totalCards)}학과) · 가중치 <b>×${B.weight}</b> · 1회 대상 <b>${overall.toFixed(2)}%</b> <small>(일반 ${baseOverall.toFixed(2)}%)</small></p>`)
   : "";
  return {rows,summary};
