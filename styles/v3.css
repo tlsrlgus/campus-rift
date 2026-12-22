@@ -1,6 +1,19 @@
 .icon-sparkles{--icon:url(../assets/icons/sparkles.svg)}
 .icon-play{--icon:url(../assets/icons/play.svg)}
 .resource.power .icon{color:#ff8e72}
+.stat-trigger{cursor:pointer;padding:4px 9px;border-radius:10px;border:1px solid rgba(255,142,114,.32);background:rgba(255,142,114,.08);transition:all .14s ease}
+.stat-trigger:hover,.stat-trigger:active{background:rgba(255,142,114,.18);border-color:rgba(255,170,145,.55);transform:scale(.98)}
+.hero-stat-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:10px;border-radius:14px;background:#161a2e;border:1px solid rgba(255,255,255,.07)}
+.hero-stat-grid{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px}
+.hero-stat-grid > div{min-width:0}
+.hero-stat-grid small{display:block;font-size:.66rem;color:#96a3c6}
+.hero-stat-grid b{display:block;font-size:.82rem;color:#f4f6ff;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-sub{font-size:.68rem;font-weight:600;color:#8c9bc2}
+.hero-stat-more{flex-shrink:0;min-height:36px;padding:6px 10px;font-size:.76rem;white-space:nowrap}
+.stat-sheet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 12px}
+.ss-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.8rem}
+.ss-row span{color:#9caad0}
+.ss-row b{color:#eef2ff;font-variant-numeric:tabular-nums;text-align:right}
 
 /* === UX/UI Hierarchy, Progressive Disclosure & Whitespace System === */
 .screen-title{margin:8px 0 12px}
@@ -430,6 +443,16 @@
 .compact-deck .equip-slot{align-items:center;padding:9px}
 .compact-deck .equip-slot .equip-body{width:100%}
 .compact-deck .equip-slot .equip-unequip{align-self:flex-end}
+.dock button{padding-inline:4px;min-width:0}
+.hero-stat-bar{flex-direction:column;align-items:stretch;gap:8px}
+.hero-stat-grid{grid-template-columns:repeat(3,1fr)}
+.hero-stat-more{width:100%}
+.stat-sheet-grid{grid-template-columns:1fr}
+@media(max-width:480px){
+.dock button{font-size:.72rem !important;gap:2px !important;padding-inline:2px}
+.dock button .icon{width:20px;height:20px}
+.stat-trigger{padding:3px 7px}
+}
 .modal{border-radius:20px 20px 0 0;padding:0 14px calc(18px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){

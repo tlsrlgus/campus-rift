@@ -644,11 +644,14 @@ test("Uncapped exponential coin stats, buffed relics, and buffed dungeon payouts
   assert.equal(S.hero.ranks.might, 6);
   for (let i = 0; i < 14; i++) assert.equal(changeHero(S, "talent", "might"), true);
   assert.equal(S.hero.ranks.might, 20, "must allow buying past old cap of 15");
-  // Focus caps crit at 100% while crit damage keeps scaling uncapped
+  // Focus (예리함) uses LoL-style R/(R+100) critRating -> critical% with no hard 100% cap, while crit damage keeps scaling uncapped
   S.hero.ranks.focus = 80;
   const bFocus = bonuses(S);
-  assert.equal(bFocus.critical, 100);
+  assert.equal(bFocus.critRating, 645);
+  assert.equal(bFocus.critical, Number(((645 / 745) * 100).toFixed(4)));
   assert.equal(bFocus.multiplier, 6);
+  S.hero.ranks.focus = 10000;
+  assert.ok(bonuses(S).critical < 100 && bonuses(S).critical > bFocus.critical, "critical must approach 100% asymptotically");
   // Save restore preserves ranks > 15 without XP budget clamping
   const restored = restoreHero(S, { job: "blade", relic: null, ranks: { might: 42, vigor: 35, focus: 80 } });
   assert.equal(restored.ranks.might, 42);
@@ -658,7 +661,7 @@ test("Uncapped exponential coin stats, buffed relics, and buffed dungeon payouts
   // Buffed relics
   assert.equal(relics.main.cap, 120);
   assert.equal(relics.research.cap, 80);
-  assert.equal(relics.promotion.cap, 35);
+  assert.equal(relics.promotion.cap, 150);
   assert.equal(relics.industry.cap, 160);
   assert.equal(relics.contract.cap, 250);
   S.maxStage = 35; // rank 30
@@ -708,11 +711,16 @@ test("Uncapped exponential coin stats, buffed relics, and buffed dungeon payouts
   assert.equal(stNew.attackSpeed, 1.4, "5 haste ranks = 1.4x attack speed");
   assert.equal(bNew.timingMult, 1.5, "5 timing ranks = 1.5x timing attack multiplier");
   assert.equal(bNew.ultimateMult, 1.75, "5 ultimate ranks = 1.75x ultimate multiplier");
-  assert.ok(bNew.damageReduction > 0.15 && bNew.damageReduction < 0.2, `5 guard ranks DR expected ~0.1667, got ${bNew.damageReduction}`);
+  assert.equal(bNew.armor, 30, "5 guard ranks = 30 armor");
+  assert.equal(bNew.damageReduction, Number((30 / 130).toFixed(4)), "damageReduction uses armor/(armor+100)");
   S.hero.ranks.guard = 10000;
   assert.ok(bonuses(S).damageReduction < 1, "damage reduction must remain asymptotically below 100%");
   assert.equal(dungeonCoin(dRes30), Math.round(baseCoin * 1.4), "5 greed ranks = 1.4x dungeon coins");
   assert.equal(stats().inc, baseInc, "greed must NOT change passive university income");
+
+  // Rebalanced shard sink for mid/high university upgrades
+  assert.equal(upgradeShards(POOLS[1][0], 10), 0);
+  assert.ok(upgradeShards(POOLS[1][0], 30) >= 1500, `Mystic Lv.30 shards should be >= 1500, got ${upgradeShards(POOLS[1][0], 30)}`);
 });
 
 console.log(`\nALL ${passed} TEST SUITES PASSED!`);

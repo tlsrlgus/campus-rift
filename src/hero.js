@@ -9,7 +9,7 @@ export const jobs = {
   },
   arcane: {
     name: "마도사",
-    perk: "치명타 확률 +5%p · 필살기 3배 피해",
+    perk: "치명 지수 +15 · 필살기 3배 피해",
     skill: "별빛 폭풍",
   },
   ward: {
@@ -23,8 +23,8 @@ export const talents = {
   might: { name: "검술", perk: "공격력 +6%", icon: "swords", base: 1200, growth: 1.42 },
   vigor: { name: "불굴", perk: "체력 +10%", icon: "shield", base: 1000, growth: 1.4 },
   focus: {
-    name: "집중",
-    perk: "치명타 +1.5%p(최대100%) · 치피 +5%p",
+    name: "예리함",
+    perk: "치명 지수 +8 · 치피 +5%p",
     icon: "star",
     base: 2000,
     growth: 1.48,
@@ -52,7 +52,7 @@ export const talents = {
   },
   guard: {
     name: "강철 방벽",
-    perk: "받는 피해 감소 (점감 누적)",
+    perk: "방어력 +6 (피해 감소)",
     icon: "gem",
     base: 1800,
     growth: 1.45,
@@ -91,7 +91,7 @@ export const relics = {
     cap: 80,
     icon: "coins",
   },
-  promotion: { name: "천상의 깃털", stat: "치명타 확률", cap: 35, icon: "gem" },
+  promotion: { name: "천상의 깃털", stat: "치명 지수", cap: 150, icon: "gem" },
   industry: { name: "강철 심장", stat: "체력", cap: 160, icon: "shield" },
   contract: { name: "흑룡의 눈", stat: "치명타 피해", cap: 250, icon: "flame" },
 };
@@ -119,7 +119,7 @@ function relicPower(mode, rank) {
 }
 
 function relicEffect(mode, rank) {
-  const unit = mode === "promotion" || mode === "contract" ? "%p" : "%";
+  const unit = mode === "promotion" ? "" : mode === "contract" ? "%p" : "%";
   return relicPower(mode, rank) + unit;
 }
 
@@ -150,6 +150,15 @@ export function bonuses(state) {
   const ultimate = ranks.ultimate || 0;
   const guard = ranks.guard || 0;
   const greed = ranks.greed || 0;
+  const critRating = percent(
+    5 +
+      (job === "arcane" ? 15 : 0) +
+      focus * 8 +
+      (relic === "promotion" ? power : 0),
+  );
+  const critical = percent((critRating / (critRating + 100)) * 100);
+  const armor = percent(guard * 6);
+  const damageReduction = percent(armor / (armor + 100));
   return {
     attack:
       (1 + might * 0.06) *
@@ -160,22 +169,16 @@ export function bonuses(state) {
       (job === "ward" ? 1.4 : 1) *
       (relic === "industry" ? 1 + power / 100 : 1),
     income: relic === "research" ? 1 + power / 100 : 1,
-    critical: Math.min(
-      100,
-      percent(
-        5 +
-          (job === "arcane" ? 5 : 0) +
-          focus * 1.5 +
-          (relic === "promotion" ? power : 0),
-      ),
-    ),
+    critRating,
+    critical,
     multiplier: percent(
       2 + focus * 0.05 + (relic === "contract" ? power / 100 : 0),
     ),
     attackSpeed: percent(1 + haste * 0.08),
     timingMult: percent(1 + timing * 0.1),
     ultimateMult: percent(1 + ultimate * 0.15),
-    damageReduction: percent(1 - 1 / (1 + guard * 0.04)),
+    armor,
+    damageReduction,
     dungeonCoin: percent(1 + greed * 0.08),
   };
 }
@@ -228,7 +231,7 @@ export function heroPanel(state, stats, tab = "stats", step = 1) {
       case "vigor":
         return `+${(r * 10).toLocaleString("ko-KR")}%`;
       case "focus":
-        return `치명 +${(r * 1.5).toFixed(1)}%p · 치피 +${(r * 5).toLocaleString("ko-KR")}%p`;
+        return `지수 ${b.critRating.toFixed(0)} (${b.critical.toFixed(1)}%) · 치피 ×${b.multiplier.toFixed(2)}`;
       case "haste":
         return `${b.attackSpeed.toFixed(2)}/s`;
       case "timing":
@@ -236,14 +239,25 @@ export function heroPanel(state, stats, tab = "stats", step = 1) {
       case "ultimate":
         return `×${((job === "arcane" ? 3 : 2) * b.ultimateMult).toFixed(2)}`;
       case "guard":
-        return `피해 -${(b.damageReduction * 100).toFixed(1)}%`;
+        return `방어 ${b.armor.toFixed(0)} (피해 -${(b.damageReduction * 100).toFixed(1)}%)`;
       case "greed":
         return `+${(r * 8).toLocaleString("ko-KR")}%`;
       default:
         return "";
     }
   };
-  const tabs = `<div class="sub-tabs" role="tablist">
+  const statBar = `<div class="hero-stat-bar">
+    <div class="hero-stat-grid">
+      <div><small>공격력</small><b>${short(stats.atk)}</b></div>
+      <div><small>체력</small><b>${short(stats.hp)}</b></div>
+      <div><small>공속</small><b>${stats.attackSpeed.toFixed(2)}/s</b></div>
+      <div><small>치명타</small><b>${stats.critical.toFixed(1)}% <span class="stat-sub">(${b.critRating.toFixed(0)})</span></b></div>
+      <div><small>치피</small><b>×${stats.multiplier.toFixed(2)}</b></div>
+      <div><small>피해감소</small><b>-${(b.damageReduction * 100).toFixed(1)}% <span class="stat-sub">(${b.armor.toFixed(0)})</span></b></div>
+    </div>
+    <button type="button" class="btn sm hero-stat-more" data-action="statSheet">전체 능력치 ›</button>
+  </div>`;
+  const tabs = `${statBar}<div class="sub-tabs" role="tablist">
     <button type="button" data-hero-tab="stats" class="${tab === "stats" ? "active" : ""}">능력치 (8)</button>
     <button type="button" data-hero-tab="jobs" class="${tab === "jobs" ? "active" : ""}">직업 (3)</button>
     <button type="button" data-hero-tab="relics" class="${tab === "relics" ? "active" : ""}">유물 (5)</button>
@@ -293,7 +307,7 @@ export function heroPanel(state, stats, tab = "stats", step = 1) {
   const bulk = step === 5;
   return `${tabs}
     <div class="section-title first">
-      <div><h2>능력치 강화</h2><small>상한 없음 · 연구비 지수 상승</small></div>
+      <div><h2>능력치 강화</h2><small>상한 없음 · 치명/방어는 R/(R+100) 공식 적용</small></div>
       <div class="step-toggle" role="group" aria-label="강화 단위">
         <button type="button" data-stat-step="1" class="${!bulk ? "active" : ""}">×1</button>
         <button type="button" data-stat-step="5" class="${bulk ? "active" : ""}">×5</button>

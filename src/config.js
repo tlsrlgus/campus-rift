@@ -184,7 +184,7 @@ export const BALANCE={
  ],
  weight:6, equipFocusWeight:0, dupeCopies:1, pickupDupeCopies:2, pity:100,
  economy:{incomeStep:.05, support:.12, supportIncome:.05, library:.04, archive:.02,company:.0015, offline:.45, rewardStep:.35, rewardPower:1.55, rewardScale:1},
- upgrades:{growth:1.245, mid:8, high:45},
+ upgrades:{growth:1.245, mid:35, high:180},
  synergy:[[8,100],[6,50],[4,25],[2,10]],
  promotions:{coins:9000, growth:2.05,stones:20,stoneGrowth:1.85},
  companies:{base:16000,growth:1.32,materials:20,step:10,attack:.002,hp:.0015},

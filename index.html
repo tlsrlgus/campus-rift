@@ -19,11 +19,17 @@
         <button data-page="battle" class="active" aria-current="page">
           <i class="icon icon-swords"></i>전투
         </button>
+        <button data-page="hero">
+          <i class="icon icon-shield"></i>육성
+        </button>
+        <button data-page="campus">
+          <i class="icon icon-trending-up"></i>대학
+        </button>
         <button data-page="recruit">
           <i class="icon icon-tickets"></i>뽑기
         </button>
         <button data-action="menu">
-          <i class="icon icon-layout-grid"></i>메뉴
+          <i class="icon icon-layout-grid"></i>그 외
         </button>
       </nav>
       <main class="main">
@@ -41,10 +47,10 @@
               <i aria-hidden="true" class="icon icon-trending-up"></i>
               <div><small>초당 수급</small><b id="income">0</b></div>
             </div>
-            <div class="resource power">
+            <button type="button" class="resource power stat-trigger" data-action="statSheet" aria-label="전체 능력치 보기" title="전체 능력치 보기">
               <i aria-hidden="true" class="icon icon-swords"></i>
               <div><small>전투력</small><b id="headerPower">0</b></div>
-            </div>
+            </button>
             <button type="button" class="sound-btn" id="soundToggle" data-action="toggleSound" aria-label="효과음 켜기/끄기" title="효과음 켜기/끄기">🔊</button>
           </div>
         </header>

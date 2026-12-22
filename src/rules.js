@@ -125,11 +125,13 @@ export function stats() {
   S.records.stage=Math.max(S.records.stage,S.maxStage);
   return (statCache = {
     owner:S,alliance,team,eligible,mystics,ownedCount,incomeBonus,contractShare:contracts/(a.atk+p.atk),
+    critRating: bonus.critRating,
     critical: bonus.critical,
     multiplier: bonus.multiplier,
     attackSpeed: bonus.attackSpeed,
     timingMult: bonus.timingMult,
     ultimateMult: bonus.ultimateMult,
+    armor: bonus.armor,
     damageReduction: bonus.damageReduction,
     dungeonCoinMult: bonus.dungeonCoin,
     atk: Math.min(maxSafe, atk),
@@ -211,10 +213,13 @@ export const getAll = () => Object.keys(S.cards).map((id) => MAP.get(id));
 export const equipSet = () => new Set([...S.equip, ...S.contractEquip]);
 export const upgradeCost = (c, lv = owned(c)?.level || 1) =>
   Math.ceil(COST[grade(c)] * Math.pow(B.upgrades.growth, lv - 1)*(1-permanent(S.rebirth.totalPoints).discount));
-export function upgradeShards(c, target = (owned(c)?.level || 1) + 1){
- if(target<=10)return 0;
- const base=target<=20?B.upgrades.mid:B.upgrades.high;
- return Math.ceil(base*(1+(8-grade(c))*.13)*(1+((target-1)%10)*.08));
+export function upgradeShards(c, target = (owned(c)?.level || 1) + 1) {
+  if (target <= 10) return 0;
+  const tierMult = 1 + (8 - grade(c)) * 0.22;
+  if (target <= 20) {
+    return Math.ceil(B.upgrades.mid * tierMult * Math.pow(1.14, target - 11));
+  }
+  return Math.ceil(B.upgrades.high * tierMult * Math.pow(1.18, target - 21));
 }
 export function extraCopies(c){
  return Math.max(0,(owned(c)?.copies||1)-1);

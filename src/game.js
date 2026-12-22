@@ -283,7 +283,7 @@ function setPage(p) {
   $("pageSubtitle").textContent = pageInfo[p][1];
   document
     .querySelector(".dock [data-action=menu]")
-    .classList.toggle("active", !["recruit", "battle"].includes(p));
+    .classList.toggle("active", !["battle", "hero", "campus", "recruit"].includes(p));
   syncSoundUI();
 render();
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -641,8 +641,6 @@ function openInfoModal(topic) {
 
 function openMenu() {
   const icons = {
-    hero: "shield",
-    campus: "trending-up",
     collection: "book-open",
     missions: "list-checks",
     industry: "building-2",
@@ -657,8 +655,71 @@ function openMenu() {
     )
     .join("");
   showModal(
-    `<div class="modal-head"><h2>대학 관리</h2><button class="close" data-action="close">×</button></div>
+    `<div class="modal-head"><h2>그 외</h2><button class="close" data-action="close">×</button></div>
     <div class="menu-grid">${entries}</div>`,
+    true,
+  );
+}
+
+function openStatSheet() {
+  const a = stats();
+  const b = bonuses(S);
+  const rb = permanent(S.rebirth.totalPoints);
+  const { name, count, percent: synPct } = a.team;
+  const relicId = S.hero.relic;
+  const relicLabel = relicId ? `${relics[relicId].name} Lv.${relicRank(S, relicId)}` : "미장착";
+  const ultMult = Number(((S.hero.job === "arcane" ? 3 : 2) * a.ultimateMult).toFixed(2));
+  const row = (label, value) => `<div class="ss-row"><span>${label}</span><b>${value}</b></div>`;
+  currentModal = { type: "statSheet" };
+  showModal(
+    `<div class="modal-head"><h2>내 전체 능력치</h2><button class="close" data-action="close">×</button></div>
+    <div class="help-body">
+      <div class="help-card">
+        <h3>전투 핵심</h3>
+        <div class="stat-sheet-grid">
+          ${row("전투력", short(a.power))}
+          ${row("공격력", fmt(a.atk))}
+          ${row("체력", fmt(a.hp))}
+          ${row("자동 공격 속도", `${a.attackSpeed.toFixed(2)}회/초`)}
+          ${row("초당 연구비 수급", `+${short(a.inc)}/s`)}
+          ${row("직업", jobs[S.hero.job].name)}
+        </div>
+      </div>
+      <div class="help-card">
+        <h3>치명 · 스킬 배율</h3>
+        <div class="stat-sheet-grid">
+          ${row("치명 지수", b.critRating.toFixed(1))}
+          ${row("치명타 확률", `${a.critical.toFixed(2)}%`)}
+          ${row("치명타 피해", `×${a.multiplier.toFixed(2)}`)}
+          ${row("타이밍 공격 배율", `×${a.timingMult.toFixed(2)}`)}
+          ${row("필살기 배율", `×${ultMult.toFixed(2)}`)}
+          ${row("직업 필살기", jobs[S.hero.job].skill)}
+        </div>
+        <p class="footnote" style="margin-top:6px">치명타 확률 = 치명 지수 ÷ (치명 지수 + 100)</p>
+      </div>
+      <div class="help-card">
+        <h3>방어 · 파밍</h3>
+        <div class="stat-sheet-grid">
+          ${row("방어력", b.armor.toFixed(1))}
+          ${row("받는 피해 감소", `-${(a.damageReduction * 100).toFixed(2)}%`)}
+          ${row("던전 연구비 보너스", `+${Math.round((a.dungeonCoinMult - 1) * 100)}%`)}
+          ${row("장착 유물", relicLabel)}
+        </div>
+        <p class="footnote" style="margin-top:6px">피해 감소 = 방어력 ÷ (방어력 + 100)</p>
+      </div>
+      <div class="help-card">
+        <h3>시너지 · 영구 보너스</h3>
+        <div class="stat-sheet-grid">
+          ${row("동일 대학 시너지", name ? `${esc(name)} ${count}학과 (+${synPct}%)` : "미발동")}
+          ${row("지원 공격 / 체력", `+${short(a.support.atk)} / +${short(a.support.hp)}`)}
+          ${row("지원 연구비", `+${short(a.support.inc)}/s`)}
+          ${row("환생 공·체", `+${((rb.combat - 1) * 100).toFixed(1)}%`)}
+          ${row("환생 수급 보너스", `+${(rb.income * 100).toFixed(1)}%`)}
+          ${row("환생 강화 할인", `-${(rb.discount * 100).toFixed(1)}%`)}
+        </div>
+      </div>
+    </div>
+    <div class="btn-row result-actions"><button class="btn primary" data-action="close">닫기</button></div>`,
     true,
   );
 }
@@ -2241,6 +2302,10 @@ document.addEventListener("click", (e) => {
     case "strike":
     case "special":
       combat(b.dataset.action);
+      break;
+    case "statSheet":
+      playTap();
+      openStatSheet();
       break;
     case "menu":
       openMenu();
