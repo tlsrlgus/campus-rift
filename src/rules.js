@@ -203,11 +203,6 @@ export function upgradeShards(c, target = (owned(c)?.level || 1) + 1){
  const base=target<=20?B.upgrades.mid:B.upgrades.high;
  return Math.ceil(base*(1+(8-grade(c))*.13)*(1+((target-1)%10)*.08));
 }
-export function upgradeCopies(c, target = (owned(c)?.level || 1) + 1){
- if(target<=1)return 0;
- const tiers=B.upgrades.copies||[2,4,6];
- return target<=10?tiers[0]:target<=20?tiers[1]:tiers[2];
-}
 export function extraCopies(c){
  return Math.max(0,(owned(c)?.copies||1)-1);
 }

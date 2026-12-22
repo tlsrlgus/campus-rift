@@ -43,7 +43,6 @@ import {
   stats,
   supportCard,
   synergy,
-  upgradeCopies,
   upgradeCost,
   upgradeShards,
 } from "../src/rules.js";
@@ -209,10 +208,10 @@ test("Independent pity per banner persists across date changes and never drops c
 });
 
 // 2. UPGRADE & PROMOTION TESTS
-test("Upgrade shards (Lv.11+/21+), per-level copy requirements (2/4/6), NO battle drops, pure-gacha duplicates & focus", () => {
+test("Upgrade shards (Lv.11+/21+), no mandatory card-copy gate, NO battle drops, optional duplicate coin-waiver", () => {
   replaceSave(makeNew());
   const normalCard = POOLS[8][0];
-  S.cards = { [normalCard[0]]: { level: 9, copies: 1, promotions: 0, contract: null } };
+  S.cards = { [normalCard[0]]: { level: 1, copies: 1, promotions: 0, contract: null } };
   S.equip = [normalCard[0]];
   invalidateRoster();
   assert.equal(upgradeShards(normalCard, 2), 0);
@@ -222,14 +221,6 @@ test("Upgrade shards (Lv.11+/21+), per-level copy requirements (2/4/6), NO battl
   const s21 = upgradeShards(normalCard, 21);
   assert.ok(s11 > 0, "Lv.10->11 must require shards");
   assert.ok(s21 > s20, "Lv.20->21 must require increased shards");
-
-  // Per-level copy requirements (2 / 4 / 6)
-  assert.equal(upgradeCopies(normalCard, 2), 2);
-  assert.equal(upgradeCopies(normalCard, 10), 2);
-  assert.equal(upgradeCopies(normalCard, 11), 4);
-  assert.equal(upgradeCopies(normalCard, 20), 4);
-  assert.equal(upgradeCopies(normalCard, 21), 6);
-  assert.equal(upgradeCopies(normalCard, 30), 6);
   assert.equal(extraCopies(normalCard), 0, "fresh card has 0 extra copies");
 
   // Battle wins must NEVER drop card copies
@@ -237,28 +228,34 @@ test("Upgrade shards (Lv.11+/21+), per-level copy requirements (2/4/6), NO battl
   giveWin({ coin: 10, xp: 5, resource: null, quantity: 0 }, 50, "main");
   assert.equal(extraCopies(normalCard), 0, "dungeon wins must drop 0 card copies");
 
-  // Pure-gacha duplicates grant +5 (normal) / +8 (pickup target) and equipped card focus boosts repeat rate
-  S.coins = 1e9;
-  const before = S.cards[normalCard[0]].copies;
-  // Use random=0.9999 so tier is Normal (8) and ticket lands inside focused section
-  const resNorm = recruit(S, "normal", 1, Date.now(), () => 0.9999);
-  assert.equal(resNorm[0].c[0], normalCard[0], "equipped card duplicate focus hits inside Normal tier");
-  assert.equal(resNorm[0].gained, B.dupeCopies, "normal duplicate grants +5 copies");
-  assert.equal(S.cards[normalCard[0]].copies, before + B.dupeCopies);
+  // Duplicate coin-waiver cannot bypass shards at Lv.11+
+  S.cards[normalCard[0]] = { level: 10, copies: 5, promotions: 0, contract: null };
+  S.shards = 0;
+  assert.ok(S.shards < upgradeShards(normalCard), "Lv.10->11 still requires shards even with duplicates");
 
-  // Verify pickup target duplicate grants +8 copies
+  // Gacha duplicates grant +1 (normal) / +2 (pickup target)
+  S.coins = 1e9;
   const day0 = Date.UTC(2026, 11, 22, 0, 0, 0);
+  const normCard2 = POOLS[8][0];
+  S.cards = { [normCard2[0]]: { level: 1, copies: 1, promotions: 0, contract: null } };
+  const nIdx = 8;
+  const nCum = B.summons.normal.odds.slice(0, nIdx).reduce((a, v) => a + v, 0) + B.summons.normal.odds[nIdx] * 0.5;
+  let seqN = [nCum / 100, 0]; // index 0 in POOLS[8]
+  const resNorm = recruit(S, "normal", 1, day0, () => seqN.shift() ?? 0);
+  assert.equal(resNorm[0].c[0], normCard2[0]);
+  assert.equal(resNorm[0].gained, 1, "normal duplicate grants +1 copy");
+  assert.equal(S.cards[normCard2[0]].copies, 2);
+
   const ub = banner("university", day0);
-  const targetCard = ub.target.byTier[ub.target.byTier.findIndex((g) => g.length > 0)][0];
+  const tIdx = ub.target.byTier.findIndex((g) => g.length > 0);
+  const targetCard = ub.target.byTier[tIdx][0];
   S.cards = { [targetCard[0]]: { level: 1, copies: 1, promotions: 0, contract: null } };
-  S.equip = [targetCard[0]];
-  const tIdx = targetCard[3];
-  const cum = ub.odds.slice(0, tIdx).reduce((a, v) => a + v, 0) + ub.odds[tIdx] * 0.5;
-  let seq = [cum / 100, 0.9999];
-  const resPick = recruit(S, "university", 1, day0, () => seq.shift() ?? 0.9999);
+  const tCum = ub.odds.slice(0, tIdx).reduce((a, v) => a + v, 0) + ub.odds[tIdx] * 0.5;
+  let seqP = [tCum / 100, 0.9999]; // lands in pickup extra ticket section
+  const resPick = recruit(S, "university", 1, day0, () => seqP.shift() ?? 0.9999);
   assert.equal(resPick[0].c[0], targetCard[0]);
   assert.equal(resPick[0].isTarget, true);
-  assert.equal(resPick[0].gained, B.pickupDupeCopies, "pickup target duplicate grants +8 copies");
+  assert.equal(resPick[0].gained, 2, "pickup target duplicate grants +2 copies");
 });
 
 test("Normal card promotes all the way to Mystic without stat decrease; Mystic/Medical cannot promote", () => {

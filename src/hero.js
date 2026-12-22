@@ -8,12 +8,12 @@ export const jobs = {
   },
   arcane: {
     name: "마도사",
-    perk: "필살기 10배 피해",
+    perk: "치명타 확률 +5%p · 필살기 3배 피해",
     skill: "별빛 폭풍",
   },
   ward: {
     name: "수호기사",
-    perk: "체력 +40% · 필살기 방어 3회",
+    perk: "체력 +40% · 필살기 방어 2회",
     skill: "성역 강림",
   },
 };
@@ -104,7 +104,7 @@ export function bonuses(state) {
       (relic === "industry" ? 1 + power / 100 : 1),
     income: relic === "research" ? 1 + power / 100 : 1,
     critical: percent(
-      5 + ranks.focus * 2 + (relic === "promotion" ? power : 0),
+      5 + (job === "arcane" ? 5 : 0) + ranks.focus * 2 + (relic === "promotion" ? power : 0),
     ),
     multiplier: relic === "contract" ? 2 + power / 100 : 2,
   };

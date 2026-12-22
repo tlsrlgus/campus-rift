@@ -9,7 +9,7 @@ const special = document.querySelector("#special");
 const combo = document.querySelector("#combo");
 const arena = document.querySelector("#arena");
 const hint = document.querySelector("#skillHint");
-const sweepMs = 1250;
+const sweepMs = 2200;
 const maxCharge = 6;
 const targetRadius = 0.13;
 
@@ -101,9 +101,9 @@ export function skillAttack(kind, job) {
   if (kind === "special") {
     if (charge !== maxCharge) return;
     charge = 0;
-    shield = job === "ward" ? 3 : 2;
+    shield = job === "ward" ? 2 : 1;
     return {
-      factor: job === "arcane" ? 10 : 6,
+      factor: job === "arcane" ? 3.0 : 2.0,
       label: jobs[job].skill,
       ultimate: true,
       burst: true,
@@ -116,12 +116,12 @@ export function skillAttack(kind, job) {
   charge = Math.min(maxCharge, charge + (perfect ? 2 : 1));
   const counter = perfect && boss && turns % 5 === 4 && !shield;
   if (counter) shield = 1;
-  const factor = perfect ? 2 + Math.min(4, chain - 1) * 0.25 : 0.6;
+  const factor = perfect ? Number((0.7 + Math.min(3, chain - 1) * 0.1).toFixed(1)) : 0.25;
   feedback = counter
     ? "반격 성공!"
     : perfect
-      ? "완벽! ×" + factor
-      : "일반 타격";
+      ? "완벽! ×" + factor.toFixed(1)
+      : "보조 타격";
   strike.disabled = true;
   return {
     factor,

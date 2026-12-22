@@ -6,7 +6,7 @@ import {drawCost,recruit,schools} from "../src/summons.js";
 import {permanent} from "../src/progress.js";
 import {QC_BOSSES,startExpedition,autoDraft,commitDraft,advanceExpedition,nextStage} from "../src/qc.js";
 import {bonuses,heroLevel} from "../src/hero.js";
-import {giveWin,stats,dungeon,cardAtk,upgradeCost,upgradeCopies,upgradeShards,companyCost,facilityCost,cslotPrice,normalizeHP,grade,synergy} from "../src/rules.js";
+import {giveWin,stats,dungeon,cardAtk,upgradeCost,upgradeShards,companyCost,facilityCost,cslotPrice,normalizeHP,grade,synergy} from "../src/rules.js";
 // Farm the last survivable floor. Active for the first hour and 15 minutes per hour thereafter.
 // Passive approximation uses the same time and payout factors as offline play. No mission rewards.
 const cache={};
@@ -51,14 +51,7 @@ function run(){
  const o=S.cards[c[0]];
  if(!S.equip.includes(c[0])){S.equip[S.equip.length-1]=c[0];normalizeHP();}
  while(o.level<30){
-  const needCopies=upgradeCopies(c);
-  while(o.copies-1<needCopies){
-   const cost=drawCost("premium",10,S.draws);
-   while(S.coins<cost)farm("main");
-   recruit(S,"premium",10);
-   if(!S.equip.includes(c[0])){S.equip[S.equip.length-1]=c[0];normalizeHP();}
-  }
-  pay({coins:upgradeCost(c),shards:upgradeShards(c)});o.copies-=needCopies;o.level++;normalizeHP();
+  pay({coins:upgradeCost(c),shards:upgradeShards(c)});o.level++;normalizeHP();
  }
  if(i===0)mark();
  const id=COMPANIES[i].id;

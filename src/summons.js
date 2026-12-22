@@ -98,38 +98,34 @@ export function targetRate(pool,group){
  if(!pool.length||!group.length)return 0;
  return group.length*B.weight/(pool.length+group.length*(B.weight-1));
 }
-export function sample(b,limit=8,random=Math.random,focusIds=null){
+export function sample(b,limit=8,random=Math.random){
  const total=b.odds.slice(0,limit+1).reduce((sum,v)=>sum+v,0);
  let roll=random()*total,t=0;
  while(t<limit && roll>=b.odds[t])roll-=b.odds[t++];
  const pool=POOLS[t], matching=b.target?.byTier[t]||[];
- const focused=focusIds&&focusIds.size?pool.filter(c=>focusIds.has(c[0])):[];
  const pickupExtra=matching.length*(B.weight-1);
- const focusExtra=focused.length*(B.equipFocusWeight||0);
- // One normal entry per card, plus pickup weight bonus and equipped-card duplicate focus inside the already-rolled tier.
- const ticket=Math.floor(random()*(pool.length+pickupExtra+focusExtra));
+ // One normal entry per card, plus pickup weight bonus inside the already-rolled tier.
+ const ticket=Math.floor(random()*(pool.length+pickupExtra));
  if(ticket<pool.length)return pool[ticket];
- if(ticket<pool.length+pickupExtra)return matching[(ticket-pool.length)%matching.length];
- return focused[(ticket-pool.length-pickupExtra)%focused.length];
+ return matching[(ticket-pool.length)%matching.length];
 }
 export function recruit(state,type,count,now=Date.now(),random=Math.random){
  const cost=drawCost(type,count,state.draws);
  if(![1,10,50].includes(count)||state.coins<cost)return [];
  const b=banner(type,now);
- const focusIds=new Set(state.equip||[]);
  const results=[];
  state.coins-=cost;
  let rare=false;
  for(let i=0;i<count;i++){
   if(i%10===0)rare=false;
   const limit=state.summons[type]>=B.pity-1?2:i%10===9&&!rare?5:8;
-  const c=sample(b,limit,random,focusIds),t=c[3],id=c[0],existing=state.cards[id];
+  const c=sample(b,limit,random),t=c[3],id=c[0],existing=state.cards[id];
   const isTarget=!!b.target?.idSet?.has(id);
   const gained=existing?(isTarget?B.pickupDupeCopies:B.dupeCopies):1;
   if(existing)existing.copies+=gained;
   else state.cards[id]={level:1,copies:1,promotions:0,contract:null};
   state.discovered.add(id);
-  if(state.equip.length<state.slots&&!state.equip.includes(id)&&!existing?.contract){state.equip.push(id);focusIds.add(id);}
+  if(state.equip.length<state.slots&&!state.equip.includes(id)&&!existing?.contract)state.equip.push(id);
   state.summons[type]=t<=2?0:state.summons[type]+1;
   state.draws++;
   state.daily.draws++;

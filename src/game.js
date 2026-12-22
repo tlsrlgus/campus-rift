@@ -67,7 +67,6 @@ import {
   companyCost,
   cslotPrice,
   extraCopies,
-  upgradeCopies,
   upgradeShards,
   invalidateRoster,
   dungeon,
@@ -489,19 +488,20 @@ function openInfoModal(topic) {
       body: `<div class="help-card">
         <h3>구간별 강화 필요 재화 (목표 레벨 기준)</h3>
         <table class="help-table">
-          <thead><tr><th>강화 목표</th><th>연구비</th><th>여분 카드</th><th>강화석</th></tr></thead>
+          <thead><tr><th>강화 목표</th><th>연구비</th><th>강화석</th><th>중복 카드</th></tr></thead>
           <tbody>
-            <tr><td>Lv.2 ~ 10</td><td>필요</td><td><b>2장</b></td><td>불필요</td></tr>
-            <tr><td>Lv.11 ~ 20</td><td>필요</td><td><b>4장</b></td><td><b>필요</b></td></tr>
-            <tr><td>Lv.21 ~ 30</td><td>필요</td><td><b>6장</b></td><td><b>증가 필요</b></td></tr>
+            <tr><td>Lv.2 ~ 10</td><td>필요</td><td>불필요</td><td>선택 (연구비 면제)</td></tr>
+            <tr><td>Lv.11 ~ 20</td><td>필요</td><td><b>필요</b></td><td>선택 (연구비 면제)</td></tr>
+            <tr><td>Lv.21 ~ 30</td><td>필요</td><td><b>증가 필요</b></td><td>선택 (연구비 면제)</td></tr>
           </tbody>
         </table>
       </div>
       <div class="help-card">
-        <h3>학과 여분 카드 획득 방법</h3>
+        <h3>중복 카드 활용 (선택)</h3>
         <ul class="help-list">
-          <li><b>뽑기 중복 전용</b>: 일반/프리미엄 중복 <b>+5장</b>, <b>픽업 대상 중복 +8장</b> (전투 카드 드랍 없음)</li>
-          <li><b>장착 중복 보정</b>: 일반 덱에 장착한 학과는 해당 등급 내 중복 등장 확률이 크게 상승합니다.</li>
+          <li>일반 강화는 <b>연구비 + 강화석(Lv.11+)</b>만으로 진행되며 학과 카드가 필수로 소모되지 않습니다.</li>
+          <li>중복 카드 보유 시 <b>중복 강화</b>를 눌러 <b>연구비를 면제</b>할 수 있습니다. (단, Lv.11+ 강화석은 정상 소모)</li>
+          <li>뽑기 중복 획득: 일반/프리미엄 <b>+1장</b>, 픽업 대상 <b>+2장</b></li>
         </ul>
       </div>
       <div class="help-card">
@@ -523,7 +523,7 @@ function openInfoModal(topic) {
           <tbody>
             <tr><td>일반 모집</td><td>1.0×</td><td>전국 15,291학과 · 도감·중복 수급 유리</td></tr>
             <tr><td>프리미엄</td><td>3.5×</td><td>메디컬 0.3% · 미스틱 1.2% · 레전더리 4.5%</td></tr>
-            <tr><td>대학 픽업</td><td>1.2×</td><td><b>메디컬 보유 58개 대학</b> 순환 · 가중치 ×8 · 중복 +8장</td></tr>
+            <tr><td>대학 픽업</td><td>1.2×</td><td><b>메디컬 보유 58개 대학</b> 순환 · 가중치 ×6 · 중복 +2장</td></tr>
             <tr><td>계열 픽업</td><td>1.2×</td><td>11개 학문 계열 순환 · 메디컬 특별 시 0.5% 확률표</td></tr>
           </tbody>
         </table>
@@ -538,7 +538,7 @@ function openInfoModal(topic) {
       <div class="help-card">
         <h3>픽업 확률 & 천장 규칙</h3>
         <ul class="help-list">
-          <li>등급을 먼저 추첨한 뒤, 해당 등급 내에서 픽업 대상 가중치 <b>×8</b>과 장착 학과 중복 보정이 적용됩니다. (기본 등급 확률 유지)</li>
+          <li>등급을 먼저 추첨한 뒤, 해당 등급 내에서 픽업 대상 가중치를 <b>×6</b>으로 높입니다. (기본 등급 확률 유지)</li>
           <li>매일 <b>한국 시간 00:00</b>에 자동 갱신되며 천장 진행도는 날짜가 바뀌어도 유지됩니다.</li>
           <li>천장은 4종 모집마다 <b>독립 관리</b>되며 50회마다 레전더리↑ 확정, 10회마다 레어↑ 확정입니다.</li>
           <li><b>계약학과</b>는 어떤 모집에서도 등장하지 않습니다.</li>
@@ -808,7 +808,7 @@ function combat(kind) {
   syncBattle();
   header();
 }
-function upgrade(id, count = 1) {
+function upgrade(id, count = 1, dup = false) {
   let c = MAP.get(id),
     o = c && owned(c);
   if (!o || o.contract || o.level >= 30) return;
@@ -816,23 +816,26 @@ function upgrade(id, count = 1) {
   let done = 0;
   while (done < count && o.level < 30) {
     const needShards = upgradeShards(c);
-    const needCopies = upgradeCopies(c);
-    const cost = upgradeCost(c);
-    if (S.shards < needShards || o.copies - 1 < needCopies || S.coins < cost) break;
-    S.coins -= cost;
+    if (S.shards < needShards) break;
+    if (dup) {
+      if (o.copies < 2) break;
+      o.copies--;
+    } else {
+      const cost = upgradeCost(c);
+      if (S.coins < cost) break;
+      S.coins -= cost;
+    }
     S.shards -= needShards;
-    o.copies -= needCopies;
     o.level++;
     done++;
   }
   if (!done) {
-    const needCopies = upgradeCopies(c);
     const needShards = upgradeShards(c);
     toast(
-      o.copies - 1 < needCopies
-        ? "해당 학과 여분 카드가 부족합니다. (필요 " + needCopies + "장 / 보유 " + Math.max(0, o.copies - 1) + "장)"
-        : S.shards < needShards
-          ? "강화석이 부족합니다."
+      S.shards < needShards
+        ? "강화석이 부족합니다."
+        : dup
+          ? "중복 카드가 부족합니다."
           : "연구비가 부족합니다.",
       true,
     );
@@ -1906,22 +1909,18 @@ function detail(c) {
       (o.contract
         ? ""
         : (() => {
-            const needC = upgradeCopies(c);
             const haveC = extraCopies(c);
             const needS = upgradeShards(c);
             const cant =
               o.level === 30 ||
-              haveC < needC ||
               S.shards < needS ||
               S.coins < upgradeCost(c);
+            const cantDup = o.level === 30 || S.shards < needS || haveC < 1;
             return (
               btn(
                 "upgrade",
                 "+1 · ◈ " +
                   fmt(upgradeCost(c)) +
-                  " · 카드 " +
-                  needC +
-                  "장" +
                   (needS ? " · ✦ " + fmt(needS) : ""),
                 cant,
                 c[0],
@@ -1929,11 +1928,12 @@ function detail(c) {
                 "gold",
               ) +
               btn("upgrade5", "+5", cant, c[0]) +
-              btn("upgradeMax", "가능한 만큼 강화", cant, c[0])
+              btn("upgradeMax", "가능한 만큼 강화", cant, c[0]) +
+              btn("duplicate", "중복 강화 (연구비 면제)", cantDup, c[0])
             );
           })()) +
       "</div>";
-    if(!o.contract&&o.level<30)actions+='<div class="upgrade-req-strip"><span>여분 카드 <b>'+fmt(extraCopies(c))+'/'+upgradeCopies(c)+'장</b></span><span>강화석 <b>'+fmt(S.shards)+'/'+fmt(upgradeShards(c))+'</b></span><small>뽑기 중복(+5/+8장)</small></div>';
+    if(!o.contract&&o.level<30)actions+='<div class="upgrade-req-strip"><span>강화석 <b>'+fmt(S.shards)+'/'+fmt(upgradeShards(c))+'</b></span><span>중복 카드 <b>'+fmt(extraCopies(c))+'장</b></span><small>중복=연구비 면제(선택)</small></div>';
     if (t > 1 && t < 9) {
       let r = promotePrice(c);
       actions +=
