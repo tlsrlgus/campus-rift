@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101324" />
+    <title>대학 키우기 : CAMPUS RIFT</title>
+    <link rel="stylesheet" href="./styles/game.css" />
+    <link rel="stylesheet" href="./styles/combat.css" />
+    <link rel="stylesheet" href="./styles/rift.css" />
+  <link rel="stylesheet" href="./styles/v3.css" /></head>
+  <body>
+    <p id="startupError" role="alert" hidden></p>
+    <div class="app">
+      <nav class="dock" aria-label="게임 메뉴">
+        <button data-page="battle" class="active" aria-current="page">
+          <i class="icon icon-swords"></i>전투
+        </button>
+        <button data-page="recruit">
+          <i class="icon icon-tickets"></i>뽑기
+        </button>
+        <button data-action="menu">
+          <i class="icon icon-layout-grid"></i>메뉴
+        </button>
+      </nav>
+      <main class="main">
+        <header class="top">
+          <div class="game-brand">
+            <i class="icon icon-graduation-cap"></i
+            ><strong>대학 키우기 <em>CAMPUS RIFT</em></strong>
+          </div>
+          <div class="resources">
+            <div class="resource">
+              <i aria-hidden="true" class="icon icon-coins"></i>
+              <div><small>연구비</small><b id="coins">0</b></div>
+            </div>
+            <div class="resource">
+              <i aria-hidden="true" class="icon icon-trending-up"></i>
+              <div><small>초당 수급</small><b id="income">0</b></div>
+            </div>
+            <div class="resource lv">
+              <i aria-hidden="true" class="icon icon-star"></i>
+              <div>
+                <small>연구 레벨</small><b id="level">Lv.1</b
+                ><span class="xp-track"><i id="xpFill"></i></span>
+              </div>
+            </div>
+            <button type="button" class="sound-btn" id="soundToggle" data-action="toggleSound" aria-label="효과음 켜기/끄기" title="효과음 켜기/끄기">🔊</button>
+          </div>
+        </header>
+        <div class="content">
+          <div class="screen-title">
+            <h1 id="pageTitle">전투</h1>
+            <div id="pageSubtitle" class="topsub"></div>
+          </div>
+          <div class="resource-strip">
+            <span class="resource-chip"><span class="rc-label"><i aria-hidden="true" class="icon icon-sparkles"></i>강화석</span><b id="shards">0</b></span>
+            <span class="resource-chip"><span class="rc-label"><i aria-hidden="true" class="icon icon-gem"></i>승급석</span><b id="stones">0</b></span>
+            <span class="resource-chip"><span class="rc-label"><i aria-hidden="true" class="icon icon-layers"></i>기업 소재</span><b id="materials">0</b></span>
+            <span class="resource-chip"><span class="rc-label"><i aria-hidden="true" class="icon icon-stamp"></i>계약 인장</span><b id="seals">0</b></span>
+          </div>
+          <section id="page-battle" class="page active">
+            <div class="battle">
+              <div class="team-strip" id="battleTeam"></div>
+              <div class="arena" id="arena">
+                <div class="landscape" aria-hidden="true"></div>
+                <div class="arena-heading">
+                  <button
+                    data-action="dungeons"
+                    id="chooseDungeon"
+                    aria-label="던전 선택"
+                  >
+                    <i class="icon icon-map"></i><span id="dungeonName"></span
+                    ><i class="icon icon-chevron-down"></i>
+                  </button>
+                  <div class="stagebig">
+                    <span id="stageLabel"></span
+                    ><span id="floorTrack" aria-hidden="true"></span>
+                  </div>
+                  <p id="dungeonDesc"></p>
+                </div>
+                <div id="battleCue" role="status"></div>
+                <div class="combatants">
+                  <div class="fighter">
+                    <div class="student">
+                      <div
+                        class="avatar blade"
+                        id="heroLogo"
+                        aria-hidden="true"
+                      ></div>
+                      <div id="crest"></div>
+                    </div>
+                    <div class="fighter-label" id="playerName">연구팀</div>
+                    <div class="hpbar">
+                      <i id="playerHpBar" style="width: 100%"></i>
+                    </div>
+                    <div class="fighternum" id="playerHp">0 / 0</div>
+                  </div>
+                  <div class="vs" aria-hidden="true">✦</div>
+                  <div class="fighter enemy">
+                    <div class="mob" id="enemyMob" aria-hidden="true"></div>
+                    <div class="fighter-label" id="enemyName">과제 골렘</div>
+                    <div class="hpbar">
+                      <i id="enemyHpBar" style="width: 100%"></i>
+                    </div>
+                    <div class="fighternum" id="enemyHp">0 / 0</div>
+                  </div>
+                </div>
+              </div>
+              <div class="skills">
+                <button
+                  type="button"
+                  data-action="strike"
+                  id="strike"
+                  aria-keyshortcuts="Space"
+                  disabled
+                >
+                  <span class="skill-label"
+                    ><b id="combo">타이밍 공격</b
+                    ><span id="skillHint">전투 정지</span><kbd>Space</kbd></span
+                  >
+                  <span id="timing"><i id="marker"></i></span>
+                </button>
+                <button
+                  type="button"
+                  data-action="special"
+                  id="special"
+                  aria-keyshortcuts="Q"
+                  disabled
+                >
+                  <b><span id="ultimate">필살기</span> <kbd>Q</kbd></b
+                  ><span id="charge">0 / 6</span>
+                </button>
+              </div>
+              <div class="battle-log" id="battleLog">
+                중앙에 맞춰 타격하면 필살기가 더 빨리 충전됩니다.
+              </div>
+            </div>
+          </section>
+          <section class="page" id="page-hero">
+            <div class="team-strip" id="studentTeam"></div>
+            <div id="heroPanel"></div>
+          </section>
+          <section id="page-rebirth" class="page"></section><section id="page-raid" class="page"></section>
+<section id="page-recruit" class="page">
+            <div id="bannerTabs" class="banner-tabs"></div>
+            <div class="panel recruit-hero" id="recruitHero" data-channel="normal">
+              <div class="hero-top">
+                <div class="hero-copy">
+                  <div class="banner-head-row">
+                    <span class="eyebrow" id="bannerEyebrow">상시 모집</span>
+                    <span class="pill" id="bannerCostBadge">기본 비용</span>
+                  </div>
+                  <h2 id="bannerTitle"></h2>
+                  <div id="target" class="target-summary"></div>
+                </div>
+                <button type="button" class="pickup-emblem" id="pickupEmblem" data-banner="university" title="오늘의 대학 픽업 보기">
+                  <div class="emblem-ring" id="packLogo">◆</div>
+                  <span class="emblem-tag" id="emblemTag">오늘의 픽업</span>
+                  <b class="emblem-name" id="emblemName">대학 픽업</b>
+                </button>
+              </div>
+              <div class="rotation-strip">
+                <div class="rotation-targets" id="pickup"></div>
+                <div class="rotation-clock">
+                  <span id="nextRefresh"></span>
+                  <span class="clock-pill" id="countdown">00:00:00</span>
+                </div>
+              </div>
+              <div class="pity-box">
+                <div class="pity-top">
+                  <small id="pityText">레전더리 이상 확정까지 50회</small>
+                  <small>10연차 레어↑ 확정</small>
+                </div>
+                <div class="progress">
+                  <div id="pityBar" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="draw-actions">
+                <button class="btn draw-btn" data-action="draw1" id="drawOne">
+                  <b>1회 모집</b><span>◈ 500</span>
+                </button>
+                <button class="btn primary draw-btn featured" data-action="draw10" id="drawTen">
+                  <em>레어↑ 확정</em><b>10회 모집</b><span>◈ 4,500</span>
+                </button>
+                <button class="btn gold draw-btn" data-action="draw50" id="drawFifty">
+                  <b>50회 모집</b><span>◈ 22,500</span>
+                </button>
+              </div>
+            </div>
+            <div class="recruit-grid">
+              <div class="panel padded">
+                <div class="section-title first">
+                  <h2 class="title-with-info">등급별 등장 확률 <button type="button" class="info-btn" data-info="recruit" aria-label="뽑기·픽업 상세 설명">i</button></h2>
+                  <span class="pill">합계 100%</span>
+                </div>
+                <div id="oddsList" class="odds-grid"></div>
+                <p class="footnote" style="margin-top: 8px">
+                  초회 300회 50% 할인 · 이후 단계 인상(환생 초기화) · 중복 전용(+5/+8장) · 천장 독립 유지
+                </p>
+              </div>
+              <div class="panel padded">
+                <div class="section-title first">
+                  <h2>최근 모집 기록</h2>
+                  <small id="totalDraws">0회</small>
+                </div>
+                <div id="recentList" class="last-list"></div>
+              </div>
+            </div>
+          </section>
+          <section id="page-collection" class="page">
+            <div class="section-title first">
+              <div>
+                <h2>대학 학과 도감</h2>
+                <small id="collectionSub">실제 공시 대학·학과</small>
+              </div>
+              <button class="btn sm" data-action="autoEquip">자동 장착</button>
+            </div>
+            <div id="collectionInfo" class="panel legacy"></div><div class="toolbar">
+              <div class="tabs">
+                <button data-mode="owned" class="active">보유</button
+                ><button data-mode="all">전체</button><button data-mode="known">역대 발견</button><button data-mode="unknown">미발견</button>
+              </div>
+              <input
+                id="search"
+                aria-label="대학명, 학과명 검색"
+                placeholder="대학명, 학과명 검색…"
+                autocomplete="off"
+              /><select id="fieldFilter" aria-label="계열"><option value="">전체 계열</option></select><select id="tierFilter" aria-label="티어 선택">
+                <option value="all">전체 티어</option></select
+              ><select id="sort" aria-label="정렬 방식">
+                <option value="tier">희귀도순</option>
+                <option value="power">전투력순</option>
+                <option value="name">대학 이름순</option>
+                <option value="level">강화순</option>
+              </select>
+            </div>
+            <div id="cardGrid" class="collection-grid"></div>
+            <div id="pagination" class="pagination"></div>
+          </section>
+          <section id="page-campus" class="page">
+            <div class="sub-tabs" id="campusTabs">
+              <button type="button" data-campus-tab="deck" class="active">장착 덱</button>
+              <button type="button" data-campus-tab="upgrade">대학 강화</button>
+              <button type="button" data-campus-tab="facility">캠퍼스 시설</button>
+            </div>
+            <div class="campus-pane active" data-campus-pane="deck">
+              <div class="section-title first">
+                <div>
+                  <h2 class="title-with-info">일반 장착 덱 <button type="button" class="info-btn" data-info="synergy" aria-label="동일 대학 시너지 상세 설명">i</button></h2>
+                  <small id="synergyStatus">시너지</small>
+                </div>
+                <button class="btn primary sm" data-action="autoEquip">
+                  자동 장착
+                </button>
+              </div>
+              <div id="campusEquip" class="equip-grid compact-deck"></div>
+              <div class="section-title">
+                <h2 class="contract-heading">
+                  계약학과 덱 <span id="campusCCount" class="muted"></span>
+                </h2>
+                <button class="btn sm contract-btn" data-action="goIndustry">
+                  산학협력
+                </button>
+              </div>
+              <div id="campusContract" class="equip-grid compact-deck"></div>
+              <div class="support-strip" id="supportStats"></div>
+            </div>
+            <div class="campus-pane" data-campus-pane="upgrade">
+              <div class="section-title first">
+                <div>
+                  <h2 class="title-with-info">보유 대학 강화 <button type="button" class="info-btn" data-info="upgrade" aria-label="강화·승급 상세 설명">i</button></h2>
+                  <small>Lv.2~10 카드 2장 · Lv.11+ 4장+강화석 · Lv.21+ 6장</small>
+                </div>
+                <button class="btn sm" data-action="goCollection">
+                  전체 도감
+                </button>
+              </div>
+              <div id="upgradeCards" class="collection-grid"></div>
+            </div>
+            <div class="campus-pane" data-campus-pane="facility">
+              <div class="section-title first">
+                <div>
+                  <h2>캠퍼스 시설</h2>
+                  <small>연구팀 전체 능력치 · 미장착 지원 강화</small>
+                </div>
+              </div>
+              <div id="facilities" class="upgrade-grid"></div>
+            </div>
+          </section>
+          <section id="page-industry" class="page">
+            <div class="panel padded compact-panel">
+              <div class="section-title first">
+                <div>
+                  <h2 class="contract-heading title-with-info">산학협력 · 계약학과 <button type="button" class="info-btn" data-info="contract" aria-label="계약학과 상세 설명">i</button></h2>
+                  <small id="industryGate"></small>
+                </div>
+                <span class="pill">최종 장비</span>
+              </div>
+              <div id="industrySummary" class="support-grid industry-kpis"></div>
+              <details class="compact-help">
+                <summary>계약학과 설립 조건 보기</summary>
+                <div class="industry-explainer">
+                  <div class="industry-step"><b>1. 기업 Lv.20</b><small>메인 15층 · 산업 소재</small></div>
+                  <div class="industry-step"><b>2. 미스틱 Lv.30</b><small>원본·승급 동일 자격</small></div>
+                  <div class="industry-step"><b>3. 계약 전환</b><small>메인 30층 · 계약 인장</small></div>
+                  <div class="industry-step"><b>4. 전용 슬롯</b><small>메디컬급 최대 8칸</small></div>
+                </div>
+                <small class="footnote">가상 산학 설정 · 기업당 1개 계약학과 설립 가능</small>
+              </details>
+            </div>
+            <div class="sub-tabs two" id="industryTabs">
+              <button type="button" data-industry-tab="companies" class="active">기업 육성</button>
+              <button type="button" data-industry-tab="contracts">계약학과 덱 <span id="contractCount" class="muted"></span></button>
+            </div>
+            <div class="industry-pane active" data-industry-pane="companies">
+              <div class="company-grid" id="companyGrid"></div>
+            </div>
+            <div class="industry-pane" data-industry-pane="contracts">
+              <div class="section-title first">
+                <h2 class="contract-heading">계약학과 전용 덱</h2>
+                <div id="slotExpand"></div>
+              </div>
+              <div class="equip-grid compact-deck" id="contractEquip"></div>
+            </div>
+          </section>
+          <section id="page-missions" class="page">
+            <div class="section-title first">
+              <div>
+                <h2>연구 임무</h2>
+                <small id="missionSummary"></small>
+              </div>
+              <button class="btn primary" data-action="claimAll" id="claimAll">
+                모든 보상 받기
+              </button>
+            </div>
+            <div class="toolbar">
+              <div class="tabs">
+                <button class="active" data-mission-tab="growth">
+                  성장 임무</button
+                ><button data-mission-tab="daily">일일 임무</button
+                ><button data-mission-tab="repeat">반복 의뢰</button>
+              </div>
+              <small>일일 임무는 한국 시간 자정 갱신</small>
+            </div>
+            <div id="missionGrid" class="mission-grid"></div>
+          </section>
+          <section id="page-settings" class="page">
+            <div id="saveStatus" class="savetext"></div>
+            <div class="kpis">
+              <div class="kpi">
+                <i aria-hidden="true" class="icon icon-swords"></i>
+                <small>전투력</small><strong id="power" class="mint">0</strong>
+              </div>
+              <div class="kpi">
+                <i aria-hidden="true" class="icon icon-flag"></i>
+                <small>최고 층수</small><strong id="highest">1</strong>
+              </div>
+              <div class="kpi">
+                <i aria-hidden="true" class="icon icon-graduation-cap"></i>
+                <small>보유 학과</small><strong id="owned">0</strong>
+              </div>
+              <div class="kpi">
+                <i aria-hidden="true" class="icon icon-trophy"></i>
+                <small>전투 승리</small><strong id="wins">0</strong>
+              </div>
+            </div>
+            <div class="settings-grid">
+              <div class="panel setting">
+                <h3>저장 데이터</h3>
+                <p>자동 저장 · 미접속 보상 최대 8시간</p>
+                <div class="btn-row">
+                  <button class="btn primary" data-action="exportSave">
+                    내보내기</button
+                  ><button class="btn" data-action="importSave">
+                    불러오기</button
+                  ><input
+                    id="saveFile"
+                    type="file"
+                    accept=".json,application/json"
+                    hidden
+                  />
+                </div>
+              </div>
+              <div class="panel setting">
+                <h3>게임 설정</h3>
+                <label class="toggle"
+                  ><input id="effects" type="checkbox" checked /> 전투·뽑기
+                  연출 효과</label
+                >
+                <label class="toggle" style="margin-top: 8px"
+                  ><input id="soundOpt" type="checkbox" checked /> 게임 효과음
+                  (사운드)</label
+                >
+                <div class="btn-row" style="margin-top: 12px">
+                  <button class="btn danger" data-action="reset">
+                    게임 초기화
+                  </button>
+                </div>
+              </div>
+              <div class="panel setting">
+                <details class="compact-help">
+                  <summary>데이터·로고 출처 보기</summary>
+                  <p id="logoCoverage">실제 공시 15,291개 학과 · 공개 대학 로고</p>
+                  <p>
+                    <a href="https://www.academyinfo.go.kr/" target="_blank" rel="noopener">대학알리미</a> ·
+                    <a href="https://www.adiga.kr/" target="_blank" rel="noopener">어디가</a> ·
+                    <a href="https://github.com/feel5ny/univ_Logo" target="_blank" rel="noopener">대학 로고</a>
+                  </p>
+                  <small>비공식 개인용 게임이며 각 대학과 무관합니다.</small>
+                </details>
+              </div>
+              <div class="panel setting">
+                <details class="compact-help">
+                  <summary>게임 방법 · 단축키 보기</summary>
+                  <p>자동 전투 중 타이밍 공격(Space)으로 2~3배 피해 · 6칸 충전 후 필살기(Q).</p>
+                  <p>강화는 연구비 + 학과 여분 카드(2/4/6장) + 강화석(Lv.11+) 필요. 카드는 뽑기 중복(+5/+8장)으로만 획득.</p>
+                  <p>미스틱 미만 Lv.30 승급 가능 · 기업 Lv.20 + 미스틱 Lv.30으로 계약학과 설립 · QC 레이드 #100→#1 피어리스 밴픽 연속 도전.</p>
+                </details>
+              </div>
+            </div>
+          </section>
+          <p class="footnote">
+            대학 키우기 · 비공식 게임 · 모든 재화는 가상 재화입니다.
+          </p>
+        </div>
+      </main>
+    </div>
+    <div id="modalBack" class="modal-back">
+      <div
+        id="modal"
+        class="modal"
+        role="dialog"
+        aria-label="게임 상세"
+        aria-modal="true"
+      ></div>
+    </div>
+    <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

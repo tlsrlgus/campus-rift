@@ -1,0 +1,2660 @@
+{
+  "map": {
+    "가야대학교(김해)": "named_1",
+    "가천대학교": "named_2",
+    "가톨릭관동대학교": "named_3",
+    "가톨릭꽃동네대학교": "named_74",
+    "가톨릭대학교": "named_4",
+    "가톨릭상지대학교": "named_5",
+    "감리교신학대학교": "named_6",
+    "강남대학교": "named_7",
+    "강동대학교": "named_8",
+    "강릉영동대학교": "named_9",
+    "강서대학교": "named_65",
+    "강원대학교": "named_12",
+    "강원도립대학교": "named_13",
+    "거제대학교": "named_14",
+    "건국대학교": "named_15",
+    "건국대학교(글로컬)": "named_15",
+    "건양대학교": "named_16",
+    "건양사이버대학교": "named_343",
+    "경기과학기술대학교": "named_17",
+    "경기대학교": "named_18",
+    "경남대학교": "named_20",
+    "경남정보대학교": "named_23",
+    "경동대학교": "named_24",
+    "경민대학교": "named_25",
+    "경복대학교": "named_26",
+    "경북과학대학교": "named_27",
+    "경북대학교": "named_28",
+    "경북도립대학교": "named_29",
+    "경북보건대학교": "named_70",
+    "경북전문대학교": "named_30",
+    "경상국립대학교": "named_31",
+    "경성대학교": "named_32",
+    "경운대학교": "named_33",
+    "경인교육대학교": "named_34",
+    "경인여자대학교": "named_35",
+    "경일대학교": "named_36",
+    "경희대학교": "named_39",
+    "경희사이버대학교": "named_344",
+    "계명대학교": "named_40",
+    "계명문화대학교": "named_41",
+    "계원예술대학교": "named_42",
+    "고려대학교": "named_44",
+    "고려대학교(세종)": "named_44",
+    "고려사이버대학교": "named_345",
+    "고신대학교": "named_45",
+    "공주교육대학교": "named_47",
+    "광신대학교": "named_49",
+    "광운대학교": "named_51",
+    "광주가톨릭대학교": "named_52",
+    "광주과학기술원": "named_53",
+    "광주교육대학교": "named_54",
+    "광주대학교": "named_55",
+    "광주보건대학교": "named_56",
+    "광주여자대학교": "named_57",
+    "구미대학교": "named_58",
+    "국립경국대학교": "official_국립경국대학교",
+    "국립공주대학교": "named_48",
+    "국립군산대학교": "named_63",
+    "국립금오공과대학교": "named_68",
+    "국립목포대학교": "named_129",
+    "국립목포대학교(담양캠퍼스)": "named_129",
+    "국립목포해양대학교": "named_130",
+    "국립부경대학교": "named_137",
+    "국립순천대학교": "named_192",
+    "국립창원대학교": "named_274",
+    "국립창원대학교(거창캠퍼스)": "named_274",
+    "국립창원대학교(남해캠퍼스)": "named_274",
+    "국립한국교통대학교": "named_303",
+    "국립한국해양대학교": "named_315",
+    "국립한밭대학교": "named_322",
+    "국민대학교": "named_60",
+    "국제대학교": "named_61",
+    "국제사이버대학교": "named_346",
+    "군산간호대학교": "named_62",
+    "군장대학교": "named_64",
+    "극동대학교": "named_66",
+    "글로벌사이버대학교": "named_347",
+    "금강대학교": "named_67",
+    "기독간호대학교": "named_69",
+    "김천대학교": "named_71",
+    "김포대학교": "named_72",
+    "김해대학교": "named_73",
+    "나사렛대학교": "named_75",
+    "남부대학교": "named_76",
+    "남서울대학교": "named_77",
+    "농협대학교": "named_78",
+    "단국대학교": "named_79",
+    "대경대학교": "named_80",
+    "대구가톨릭대학교": "named_81",
+    "대구경북과학기술원": "named_82",
+    "대구공업대학교": "named_83",
+    "대구과학대학교": "named_84",
+    "대구교육대학교": "named_85",
+    "대구대학교": "named_86",
+    "대구보건대학교": "named_88",
+    "대구사이버대학교": "named_348",
+    "대구예술대학교": "named_89",
+    "대구한의대학교": "named_91",
+    "대덕대학교": "named_92",
+    "대동대학교": "named_93",
+    "대림대학교": "named_94",
+    "대신대학교": "named_95",
+    "대원대학교": "named_96",
+    "대전가톨릭대학교": "named_97",
+    "대전과학기술대학교": "named_336",
+    "대전대학교": "named_98",
+    "대전보건대학교": "named_99",
+    "대전신학대학교": "named_100",
+    "대진대학교": "named_101",
+    "덕성여자대학교": "named_102",
+    "동강대학교": "named_103",
+    "동국대학교": "named_104",
+    "동국대학교(WISE)": "named_104",
+    "동남보건대학교": "named_105",
+    "동덕여자대학교": "named_106",
+    "동명대학교": "named_107",
+    "동서대학교": "named_109",
+    "동서울대학교": "named_110",
+    "동신대학교": "named_111",
+    "동아대학교": "named_112",
+    "동아방송예술대학교": "named_113",
+    "동아보건대학교": "named_114",
+    "동양대학교": "named_115",
+    "동양미래대학교": "named_116",
+    "동원과학기술대학교": "named_117",
+    "동원대학교": "named_118",
+    "동의과학대학교": "named_119",
+    "동의대학교": "named_120",
+    "두원공과대학교": "named_122",
+    "디지털서울문화예술대학교": "named_349",
+    "루터대학교": "named_123",
+    "마산대학교": "named_124",
+    "명지대학교": "named_125",
+    "명지전문대학": "extra_명지전문대학",
+    "목원대학교": "named_126",
+    "목포가톨릭대학교": "named_127",
+    "목포과학대학교": "named_128",
+    "문경대학교": "named_131",
+    "배재대학교": "named_132",
+    "배화여자대학교": "named_133",
+    "백석대학교": "named_134",
+    "백석문화대학교": "named_135",
+    "백제예술대학교": "named_136",
+    "부산가톨릭대학교": "named_138",
+    "부산경상대학교": "named_139",
+    "부산과학기술대학교": "named_140",
+    "부산교육대학교": "named_141",
+    "부산대학교": "named_142",
+    "부산디지털대학교": "named_350",
+    "부산보건대학교": "official_부산보건대학교",
+    "부산여자대학교": "named_143",
+    "부산외국어대학교": "named_145",
+    "부산장신대학교": "named_146",
+    "부천대학교": "named_147",
+    "사이버한국외국어대학교": "named_351",
+    "삼육대학교": "named_148",
+    "삼육보건대학교": "named_149",
+    "상명대학교": "named_150",
+    "상지대학교": "named_151",
+    "서강대학교": "named_153",
+    "서경대학교": "named_154",
+    "서영대학교": "named_157",
+    "서울과학기술대학교": "named_158",
+    "서울교육대학교": "named_159",
+    "서울대학교": "named_161",
+    "서울디지털대학교": "named_352",
+    "서울사이버대학교": "named_353",
+    "서울시립대학교": "named_162",
+    "서울신학대학교": "named_163",
+    "서울여자간호대학교": "named_165",
+    "서울여자대학교": "named_164",
+    "서울예술대학교": "named_166",
+    "서울장신대학교": "named_167",
+    "서울한영대학교": "named_330",
+    "서원대학교": "named_168",
+    "서일대학교": "named_169",
+    "서정대학교": "named_170",
+    "선린대학교": "named_172",
+    "선문대학교": "named_173",
+    "성결대학교": "named_174",
+    "성공회대학교": "named_175",
+    "성균관대학교": "named_176",
+    "성신여자대학교": "extra_성신여자대학교",
+    "성운대학교": "official_성운대학교",
+    "세경대학교": "named_179",
+    "세명대학교": "named_180",
+    "세종대학교": "named_181",
+    "세종사이버대학교": "named_354",
+    "세한대학교": "named_182",
+    "송곡대학교": "named_183",
+    "송원대학교": "named_184",
+    "송호대학교": "named_185",
+    "수성대학교": "named_186",
+    "수원가톨릭대학교": "named_187",
+    "수원과학대학교": "named_188",
+    "수원대학교": "named_189",
+    "수원여자대학교": "named_190",
+    "숙명여자대학교": "named_191",
+    "순천제일대학교": "named_193",
+    "순천향대학교": "named_194",
+    "숭실대학교": "named_195",
+    "숭실사이버대학교": "named_355",
+    "숭의여자대학교": "named_196",
+    "신경주대학교": "official_신경주대학교",
+    "신구대학교": "named_198",
+    "신라대학교": "named_199",
+    "신성대학교": "named_200",
+    "신안산대학교": "named_201",
+    "신한대학교": "named_202",
+    "아신대학교": "named_203",
+    "아주대학교": "named_204",
+    "아주자동차대학교": "named_205",
+    "안동과학대학교": "named_206",
+    "안산대학교": "named_208",
+    "안양대학교": "named_209",
+    "여주대학교": "named_210",
+    "연성대학교": "named_211",
+    "연세대학교": "named_212",
+    "연세대학교(미래)": "named_212",
+    "연암공과대학교": "named_213",
+    "연암대학교": "named_276",
+    "영남대학교": "named_214",
+    "영남신학대학교": "named_215",
+    "영남이공대학교": "named_217",
+    "영산대학교(양산)": "named_219",
+    "영산대학교(해운대)": "named_219",
+    "영산선학대학교": "named_220",
+    "영진사이버대학교": "named_360",
+    "영진전문대학교": "named_221",
+    "예수대학교": "named_222",
+    "예원예술대학교": "named_223",
+    "오산대학교": "named_224",
+    "용인대학교": "named_225",
+    "용인예술과학대학교": "named_226",
+    "우석대학교": "named_227",
+    "우송대학교": "named_228",
+    "우송정보대학": "named_229",
+    "울산과학기술원": "named_230",
+    "울산과학대학교": "named_231",
+    "울산대학교": "named_232",
+    "웅지세무대학교": "named_233",
+    "원광대학교": "named_234",
+    "원광디지털대학교": "named_357",
+    "위덕대학교": "named_236",
+    "유원대학교": "named_218",
+    "유한대학교": "named_237",
+    "을지대학교": "named_239",
+    "이화여자대학교": "named_240",
+    "인덕대학교": "named_241",
+    "인제대학교": "named_242",
+    "인천가톨릭대학교": "named_243",
+    "인천대학교": "named_244",
+    "인하공업전문대학": "named_246",
+    "인하대학교": "named_247",
+    "장로회신학대학교": "named_248",
+    "장안대학교": "named_249",
+    "재능대학교": "named_245",
+    "전남과학대학교": "named_250",
+    "전남대학교": "named_251",
+    "전남도립대학교": "named_252",
+    "전북과학대학교": "named_253",
+    "전북대학교": "named_254",
+    "전주교육대학교": "named_255",
+    "전주기전대학": "named_256",
+    "전주대학교": "named_257",
+    "전주비전대학교": "named_258",
+    "제주관광대학교": "named_259",
+    "제주국제대학교": "named_260",
+    "제주대학교": "named_261",
+    "제주한라대학교": "named_262",
+    "조선간호대학교": "named_263",
+    "조선대학교": "named_264",
+    "조선이공대학교": "named_265",
+    "중부대학교": "named_266",
+    "중앙대학교": "named_267",
+    "중앙승가대학교": "named_268",
+    "중원대학교": "named_269",
+    "진주교육대학교": "named_270",
+    "진주보건대학교": "named_271",
+    "차의과학대학교": "named_272",
+    "창신대학교": "named_273",
+    "청강문화산업대학교": "named_277",
+    "청암대학교": "named_278",
+    "청운대학교": "named_279",
+    "청주교육대학교": "named_280",
+    "청주대학교": "named_281",
+    "초당대학교": "official_초당대학교",
+    "총신대학교": "named_283",
+    "추계예술대학교": "named_284",
+    "춘천교육대학교": "named_285",
+    "춘해보건대학교": "named_286",
+    "충남대학교": "named_287",
+    "충남도립대학교": "named_288",
+    "충북대학교": "named_289",
+    "충북도립대학교": "named_290",
+    "충북보건과학대학교": "named_291",
+    "충청대학교": "named_292",
+    "칼빈대학교": "named_294",
+    "평택대학교": "named_295",
+    "포항공과대학교": "named_296",
+    "포항대학교": "named_297",
+    "한경국립대학교": "named_298",
+    "한국골프과학기술대학교": "named_299",
+    "한국공학대학교": "extra_한국공학대학교",
+    "한국과학기술원": "named_300",
+    "한국관광대학교": "named_301",
+    "한국교원대학교": "named_302",
+    "한국기술교육대학교": "named_305",
+    "한국방송통신대학교": "named_365",
+    "한국복지사이버대학교": "named_361",
+    "한국성서대학교": "named_309",
+    "한국승강기대학교": "named_310",
+    "한국에너지공과대학교": "extra_한국에너지공과대학교",
+    "한국열린사이버대학교": "named_356",
+    "한국영상대학교": "named_311",
+    "한국예술종합학교": "named_363",
+    "한국외국어대학교": "named_312",
+    "한국전통문화대학교": "extra_한국전통문화대학교",
+    "한국체육대학교": "named_313",
+    "한국침례신학대학교": "named_293",
+    "한국폴리텍 I 대학 서울강서캠퍼스": "named_362",
+    "한국폴리텍 I 대학 서울정수캠퍼스": "named_362",
+    "한국폴리텍 I 대학 성남캠퍼스": "named_362",
+    "한국폴리텍 I 대학 제주캠퍼스": "named_362",
+    "한국폴리텍 II 대학 남인천캠퍼스": "named_362",
+    "한국폴리텍 II 대학 인천캠퍼스": "named_362",
+    "한국폴리텍 II 대학 화성캠퍼스": "named_362",
+    "한국폴리텍 III 대학 강릉캠퍼스": "named_362",
+    "한국폴리텍 III 대학 원주캠퍼스": "named_362",
+    "한국폴리텍 III 대학 춘천캠퍼스": "named_362",
+    "한국폴리텍 IV 대학 대전캠퍼스": "named_362",
+    "한국폴리텍 IV 대학 아산캠퍼스": "named_362",
+    "한국폴리텍 IV 대학 청주캠퍼스": "named_362",
+    "한국폴리텍 IV 대학 충남캠퍼스": "named_362",
+    "한국폴리텍 V 대학 광주캠퍼스": "named_362",
+    "한국폴리텍 V 대학 익산캠퍼스": "named_362",
+    "한국폴리텍 V 대학 전남캠퍼스": "named_362",
+    "한국폴리텍 V 대학 전북캠퍼스": "named_362",
+    "한국폴리텍 VI 대학 구미캠퍼스": "named_362",
+    "한국폴리텍 VI 대학 대구캠퍼스": "named_362",
+    "한국폴리텍 VI 대학 영남융합기술캠퍼스": "named_362",
+    "한국폴리텍 VI 대학 영주캠퍼스": "named_362",
+    "한국폴리텍 VII 대학 동부산캠퍼스": "named_362",
+    "한국폴리텍 VII 대학 부산캠퍼스": "named_362",
+    "한국폴리텍 VII 대학 울산캠퍼스": "named_362",
+    "한국폴리텍 VII 대학 창원캠퍼스": "named_362",
+    "한국폴리텍 특성화대학 로봇캠퍼스": "named_362",
+    "한국폴리텍 특성화대학 바이오캠퍼스": "named_362",
+    "한국폴리텍 특성화대학 반도체융합캠퍼스": "named_362",
+    "한국폴리텍 특성화대학 항공캠퍼스": "named_362",
+    "한국항공대학교": "named_314",
+    "한남대학교": "named_316",
+    "한동대학교": "named_317",
+    "한라대학교": "named_318",
+    "한림대학교": "named_320",
+    "한림성심대학교": "named_321",
+    "한서대학교": "named_323",
+    "한성대학교": "named_324",
+    "한세대학교": "named_325",
+    "한신대학교": "named_326",
+    "한양대학교": "named_327",
+    "한양대학교(ERICA)": "named_327",
+    "한양사이버대학교": "named_358",
+    "한양여자대학교": "named_328",
+    "한영대학교": "named_329",
+    "한일장신대학교": "named_331",
+    "협성대학교": "named_334",
+    "혜전대학교": "named_335",
+    "호남대학교": "named_337",
+    "호남신학대학교": "named_338",
+    "호산대학교": "named_339",
+    "호서대학교": "named_340",
+    "호원대학교": "named_341",
+    "홍익대학교": "named_342",
+    "화성의과학대학교": "official_화성의과학대학교",
+    "화신사이버대학교": "named_359",
+    "서울기독대학교": "named_160",
+    "영남외국어대학": "named_216",
+    "창원문성대학교": "named_275",
+    "나주대학교": "named_43",
+    "ICT폴리텍대학": "official_ICT폴리텍대학",
+    "순복음총회신학교": "official_순복음총회신학교",
+    "태재대학교": "official_태재대학교",
+    "한국농수산대학교": "official_한국농수산대학교"
+  },
+  "images": {
+    "named_1": "named_1.png",
+    "named_2": "named_2.png",
+    "named_3": "named_3.png",
+    "named_74": "named_74.png",
+    "named_4": "named_4.png",
+    "named_5": "named_5.png",
+    "named_6": "named_6.png",
+    "named_7": "named_7.png",
+    "named_8": "named_8.png",
+    "named_9": "named_9.png",
+    "named_65": "named_65.png",
+    "named_12": "named_12.png",
+    "named_13": "named_13.png",
+    "named_14": "named_14.png",
+    "named_15": "named_15.png",
+    "named_16": "named_16.png",
+    "named_343": "named_343.png",
+    "named_17": "named_17.png",
+    "named_18": "named_18.png",
+    "named_20": "named_20.png",
+    "named_23": "named_23.png",
+    "named_24": "named_24.png",
+    "named_25": "named_25.png",
+    "named_26": "named_26.png",
+    "named_27": "named_27.png",
+    "named_28": "named_28.png",
+    "named_29": "named_29.png",
+    "named_70": "named_70.png",
+    "named_30": "named_30.png",
+    "named_31": "named_31.png",
+    "named_32": "named_32.png",
+    "named_33": "named_33.png",
+    "named_34": "named_34.png",
+    "named_35": "named_35.png",
+    "named_36": "named_36.png",
+    "named_39": "named_39.png",
+    "named_344": "named_344.png",
+    "named_40": "named_40.png",
+    "named_41": "named_41.png",
+    "named_42": "named_42.png",
+    "named_44": "named_44.png",
+    "named_345": "named_345.png",
+    "named_45": "named_45.png",
+    "named_47": "named_47.png",
+    "named_49": "named_49.png",
+    "named_51": "named_51.png",
+    "named_52": "named_52.png",
+    "named_53": "named_53.png",
+    "named_54": "named_54.png",
+    "named_55": "named_55.png",
+    "named_56": "named_56.png",
+    "named_57": "named_57.png",
+    "named_58": "named_58.png",
+    "named_48": "named_48.png",
+    "named_63": "named_63.png",
+    "named_68": "named_68.png",
+    "named_129": "named_129.png",
+    "named_130": "named_130.png",
+    "named_137": "named_137.png",
+    "named_192": "named_192.png",
+    "named_274": "named_274.png",
+    "named_303": "named_303.png",
+    "named_315": "named_315.png",
+    "named_322": "named_322.png",
+    "named_60": "named_60.png",
+    "named_61": "named_61.png",
+    "named_346": "named_346.png",
+    "named_62": "named_62.png",
+    "named_64": "named_64.png",
+    "named_66": "named_66.png",
+    "named_347": "named_347.png",
+    "named_67": "named_67.png",
+    "named_69": "named_69.png",
+    "named_71": "named_71.png",
+    "named_72": "named_72.png",
+    "named_73": "named_73.png",
+    "named_75": "named_75.png",
+    "named_76": "named_76.png",
+    "named_77": "named_77.png",
+    "named_78": "named_78.png",
+    "named_79": "named_79.png",
+    "named_80": "named_80.png",
+    "named_81": "named_81.png",
+    "named_82": "named_82.png",
+    "named_83": "named_83.png",
+    "named_84": "named_84.png",
+    "named_85": "named_85.png",
+    "named_86": "named_86.png",
+    "named_88": "named_88.png",
+    "named_348": "named_348.png",
+    "named_89": "named_89.png",
+    "named_91": "named_91.png",
+    "named_92": "named_92.png",
+    "named_93": "named_93.png",
+    "named_94": "named_94.png",
+    "named_95": "named_95.png",
+    "named_96": "named_96.png",
+    "named_97": "named_97.png",
+    "named_336": "named_336.png",
+    "named_98": "named_98.png",
+    "named_99": "named_99.png",
+    "named_100": "named_100.png",
+    "named_101": "named_101.png",
+    "named_102": "named_102.png",
+    "named_103": "named_103.png",
+    "named_104": "named_104.png",
+    "named_105": "named_105.png",
+    "named_106": "named_106.png",
+    "named_107": "named_107.png",
+    "named_109": "named_109.png",
+    "named_110": "named_110.png",
+    "named_111": "named_111.png",
+    "named_112": "named_112.png",
+    "named_113": "named_113.png",
+    "named_114": "named_114.png",
+    "named_115": "named_115.png",
+    "named_116": "named_116.png",
+    "named_117": "named_117.png",
+    "named_118": "named_118.png",
+    "named_119": "named_119.png",
+    "named_120": "named_120.png",
+    "named_122": "named_122.png",
+    "named_349": "named_349.png",
+    "named_123": "named_123.png",
+    "named_124": "named_124.png",
+    "named_125": "named_125.png",
+    "extra_명지전문대학": "extra_명지전문대학.gif",
+    "named_126": "named_126.png",
+    "named_127": "named_127.png",
+    "named_128": "named_128.png",
+    "named_131": "named_131.png",
+    "named_132": "named_132.png",
+    "named_133": "named_133.png",
+    "named_134": "named_134.png",
+    "named_135": "named_135.png",
+    "named_136": "named_136.png",
+    "named_138": "named_138.png",
+    "named_139": "named_139.png",
+    "named_140": "named_140.png",
+    "named_141": "named_141.png",
+    "named_142": "named_142.png",
+    "named_350": "named_350.png",
+    "named_143": "named_143.png",
+    "named_145": "named_145.png",
+    "named_146": "named_146.png",
+    "named_147": "named_147.png",
+    "named_351": "named_351.png",
+    "named_148": "named_148.png",
+    "named_149": "named_149.png",
+    "named_150": "named_150.png",
+    "named_151": "named_151.png",
+    "named_153": "named_153.png",
+    "named_154": "named_154.png",
+    "named_157": "named_157.png",
+    "named_158": "named_158.png",
+    "named_159": "named_159.png",
+    "named_161": "named_161.png",
+    "named_352": "named_352.png",
+    "named_353": "named_353.png",
+    "named_162": "named_162.png",
+    "named_163": "named_163.png",
+    "named_165": "named_165.png",
+    "named_164": "named_164.png",
+    "named_166": "named_166.png",
+    "named_167": "named_167.png",
+    "named_330": "named_330.png",
+    "named_168": "named_168.png",
+    "named_169": "named_169.png",
+    "named_170": "named_170.png",
+    "named_172": "named_172.png",
+    "named_173": "named_173.png",
+    "named_174": "named_174.png",
+    "named_175": "named_175.png",
+    "named_176": "named_176.png",
+    "extra_성신여자대학교": "extra_성신여자대학교.png",
+    "named_179": "named_179.png",
+    "named_180": "named_180.png",
+    "named_181": "named_181.png",
+    "named_354": "named_354.png",
+    "named_182": "named_182.png",
+    "named_183": "named_183.png",
+    "named_184": "named_184.png",
+    "named_185": "named_185.png",
+    "named_186": "named_186.png",
+    "named_187": "named_187.png",
+    "named_188": "named_188.png",
+    "named_189": "named_189.png",
+    "named_190": "named_190.png",
+    "named_191": "named_191.png",
+    "named_193": "named_193.png",
+    "named_194": "named_194.png",
+    "named_195": "named_195.png",
+    "named_355": "named_355.png",
+    "named_196": "named_196.png",
+    "named_198": "named_198.png",
+    "named_199": "named_199.png",
+    "named_200": "named_200.png",
+    "named_201": "named_201.png",
+    "named_202": "named_202.png",
+    "named_203": "named_203.png",
+    "named_204": "named_204.png",
+    "named_205": "named_205.png",
+    "named_206": "named_206.png",
+    "named_208": "named_208.png",
+    "named_209": "named_209.png",
+    "named_210": "named_210.png",
+    "named_211": "named_211.png",
+    "named_212": "named_212.png",
+    "named_213": "named_213.png",
+    "named_276": "named_276.png",
+    "named_214": "named_214.png",
+    "named_215": "named_215.png",
+    "named_217": "named_217.png",
+    "named_219": "named_219.png",
+    "named_220": "named_220.png",
+    "named_360": "named_360.png",
+    "named_221": "named_221.png",
+    "named_222": "named_222.png",
+    "named_223": "named_223.png",
+    "named_224": "named_224.png",
+    "named_225": "named_225.png",
+    "named_226": "named_226.png",
+    "named_227": "named_227.png",
+    "named_228": "named_228.png",
+    "named_229": "named_229.png",
+    "named_230": "named_230.png",
+    "named_231": "named_231.png",
+    "named_232": "named_232.png",
+    "named_233": "named_233.png",
+    "named_234": "named_234.png",
+    "named_357": "named_357.png",
+    "named_236": "named_236.png",
+    "named_218": "named_218.png",
+    "named_237": "named_237.png",
+    "named_239": "named_239.png",
+    "named_240": "named_240.png",
+    "named_241": "named_241.png",
+    "named_242": "named_242.png",
+    "named_243": "named_243.png",
+    "named_244": "named_244.png",
+    "named_246": "named_246.png",
+    "named_247": "named_247.png",
+    "named_248": "named_248.png",
+    "named_249": "named_249.png",
+    "named_245": "named_245.png",
+    "named_250": "named_250.png",
+    "named_251": "named_251.png",
+    "named_252": "named_252.png",
+    "named_253": "named_253.png",
+    "named_254": "named_254.png",
+    "named_255": "named_255.png",
+    "named_256": "named_256.png",
+    "named_257": "named_257.png",
+    "named_258": "named_258.png",
+    "named_259": "named_259.png",
+    "named_260": "named_260.png",
+    "named_261": "named_261.png",
+    "named_262": "named_262.png",
+    "named_263": "named_263.png",
+    "named_264": "named_264.png",
+    "named_265": "named_265.png",
+    "named_266": "named_266.png",
+    "named_267": "named_267.png",
+    "named_268": "named_268.png",
+    "named_269": "named_269.png",
+    "named_270": "named_270.png",
+    "named_271": "named_271.png",
+    "named_272": "named_272.png",
+    "named_273": "named_273.png",
+    "named_277": "named_277.png",
+    "named_278": "named_278.png",
+    "named_279": "named_279.png",
+    "named_280": "named_280.png",
+    "named_281": "named_281.png",
+    "named_283": "named_283.png",
+    "named_284": "named_284.png",
+    "named_285": "named_285.png",
+    "named_286": "named_286.png",
+    "named_287": "named_287.png",
+    "named_288": "named_288.png",
+    "named_289": "named_289.png",
+    "named_290": "named_290.png",
+    "named_291": "named_291.png",
+    "named_292": "named_292.png",
+    "named_294": "named_294.png",
+    "named_295": "named_295.png",
+    "named_296": "named_296.png",
+    "named_297": "named_297.png",
+    "named_298": "named_298.png",
+    "named_299": "named_299.png",
+    "extra_한국공학대학교": "extra_한국공학대학교.png",
+    "named_300": "named_300.png",
+    "named_301": "named_301.png",
+    "named_302": "named_302.png",
+    "named_305": "named_305.png",
+    "named_365": "named_365.png",
+    "named_361": "named_361.png",
+    "named_309": "named_309.png",
+    "named_310": "named_310.png",
+    "extra_한국에너지공과대학교": "extra_한국에너지공과대학교.png",
+    "named_356": "named_356.png",
+    "named_311": "named_311.png",
+    "named_363": "named_363.png",
+    "named_312": "named_312.png",
+    "extra_한국전통문화대학교": "extra_한국전통문화대학교.jpg",
+    "named_313": "named_313.png",
+    "named_293": "named_293.png",
+    "named_362": "named_362.png",
+    "named_314": "named_314.png",
+    "named_316": "named_316.png",
+    "named_317": "named_317.png",
+    "named_318": "named_318.png",
+    "named_320": "named_320.png",
+    "named_321": "named_321.png",
+    "named_323": "named_323.png",
+    "named_324": "named_324.png",
+    "named_325": "named_325.png",
+    "named_326": "named_326.png",
+    "named_327": "named_327.png",
+    "named_358": "named_358.png",
+    "named_328": "named_328.png",
+    "named_329": "named_329.png",
+    "named_331": "named_331.png",
+    "named_334": "named_334.png",
+    "named_335": "named_335.png",
+    "named_337": "named_337.png",
+    "named_338": "named_338.png",
+    "named_339": "named_339.png",
+    "named_340": "named_340.png",
+    "named_341": "named_341.png",
+    "named_342": "named_342.png",
+    "named_359": "named_359.png",
+    "named_160": "named_160.png",
+    "named_216": "named_216.png",
+    "named_275": "named_275.png",
+    "named_43": "named_43.png",
+    "official_ICT폴리텍대학": "official_ICT폴리텍대학.png",
+    "official_순복음총회신학교": "official_순복음총회신학교.png",
+    "official_태재대학교": "official_태재대학교.png",
+    "official_초당대학교": "official_초당대학교.jpg",
+    "official_신경주대학교": "official_신경주대학교.webp",
+    "official_화성의과학대학교": "official_화성의과학대학교.jpg",
+    "official_성운대학교": "official_성운대학교.png",
+    "official_한국농수산대학교": "official_한국농수산대학교.png",
+    "official_부산보건대학교": "official_부산보건대학교.png",
+    "official_국립경국대학교": "official_국립경국대학교.png"
+  },
+  "sources": {
+    "가야대학교(김해)": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "가천대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "가톨릭관동대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "가톨릭꽃동네대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "가톨릭대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "가톨릭상지대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "감리교신학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "강남대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "강동대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "강릉영동대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "강서대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "강원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "강원도립대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "거제대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "건국대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "건국대학교(글로컬)": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "건양대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "건양사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경기과학기술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경기대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경남대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경남정보대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경동대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경민대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경복대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경북과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경북대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경북도립대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경북보건대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경북전문대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경상국립대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경성대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경운대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경인교육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경인여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경일대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경희대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "경희사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "계명대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "계명문화대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "계원예술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "고려대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "고려대학교(세종)": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "고려사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "고신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "공주교육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "광신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "광운대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "광주가톨릭대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "광주과학기술원": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "광주교육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "광주대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "광주보건대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "광주여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "구미대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립경국대학교": "https://www.gknu.ac.kr/resources/homepage/main/img/logo.svg",
+    "국립공주대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립군산대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립금오공과대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립목포대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립목포대학교(담양캠퍼스)": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립목포해양대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립부경대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립순천대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립창원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립창원대학교(거창캠퍼스)": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립창원대학교(남해캠퍼스)": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립한국교통대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립한국해양대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국립한밭대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국민대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국제대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "국제사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "군산간호대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "군장대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "극동대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "글로벌사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "금강대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "기독간호대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "김천대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "김포대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "김해대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "나사렛대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "남부대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "남서울대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "농협대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "단국대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대경대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대구가톨릭대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대구경북과학기술원": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대구공업대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대구과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대구교육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대구대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대구보건대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대구사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대구예술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대구한의대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대덕대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대동대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대림대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대전가톨릭대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대전과학기술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대전대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대전보건대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대전신학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "대진대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "덕성여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동강대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동국대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동국대학교(WISE)": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동남보건대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동덕여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동명대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동서대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동서울대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동아대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동아방송예술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동아보건대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동양대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동양미래대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동원과학기술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동의과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "동의대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "두원공과대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "디지털서울문화예술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "루터대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "마산대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "명지대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "명지전문대학": "https://eng.mjc.ac.kr/resource/site_theme/ST0000000047/images/contents/img_simbol.gif",
+    "목원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "목포가톨릭대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "목포과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "문경대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "배재대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "배화여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "백석대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "백석문화대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "백제예술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "부산가톨릭대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "부산경상대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "부산과학기술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "부산교육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "부산대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "부산디지털대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "부산보건대학교": "https://www.bhu.ac.kr/upload/dongju/www/logoimg/2023/0223142728310.svg",
+    "부산여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "부산외국어대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "부산장신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "부천대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "사이버한국외국어대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "삼육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "삼육보건대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "상명대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "상지대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서강대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서경대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서영대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울과학기술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울교육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울디지털대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울시립대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울신학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울여자간호대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울예술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울장신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울한영대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서일대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서정대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "선린대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "선문대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "성결대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "성공회대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "성균관대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "성신여자대학교": "https://sungshin.ac.kr/sites/main_kor/images/contents/ui-sym-ico01.png",
+    "성운대학교": "https://sw.ac.kr/_res/sw/sw/img/content/SW_logo-pink_2025.png",
+    "세경대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "세명대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "세종대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "세종사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "세한대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "송곡대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "송원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "송호대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "수성대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "수원가톨릭대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "수원과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "수원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "수원여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "숙명여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "순천제일대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "순천향대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "숭실대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "숭실사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "숭의여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "신경주대학교": "https://sgu.ac.kr/images/common/sgu-logo.webp",
+    "신구대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "신라대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "신성대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "신안산대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "신한대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "아신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "아주대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "아주자동차대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "안동과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "안산대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "안양대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "여주대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "연성대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "연세대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "연세대학교(미래)": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "연암공과대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "연암대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "영남대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "영남신학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "영남이공대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "영산대학교(양산)": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "영산대학교(해운대)": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "영산선학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "영진사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "영진전문대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "예수대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "예원예술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "오산대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "용인대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "용인예술과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "우석대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "우송대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "우송정보대학": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "울산과학기술원": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "울산과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "울산대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "웅지세무대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "원광대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "원광디지털대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "위덕대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "유원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "유한대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "을지대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "이화여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "인덕대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "인제대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "인천가톨릭대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "인천대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "인하공업전문대학": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "인하대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "장로회신학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "장안대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "재능대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "전남과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "전남대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "전남도립대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "전북과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "전북대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "전주교육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "전주기전대학": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "전주대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "전주비전대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "제주관광대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "제주국제대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "제주대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "제주한라대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "조선간호대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "조선대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "조선이공대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "중부대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "중앙대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "중앙승가대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "중원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "진주교육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "진주보건대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "차의과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "창신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "청강문화산업대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "청암대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "청운대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "청주교육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "청주대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "초당대학교": "https://www.cdu.ac.kr/layouts/cdu/images/logo_64.jpg",
+    "총신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "추계예술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "춘천교육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "춘해보건대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "충남대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "충남도립대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "충북대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "충북도립대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "충북보건과학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "충청대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "칼빈대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "평택대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "포항공과대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "포항대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한경국립대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국골프과학기술대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국공학대학교": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Logo_of_TECH_UNIVERSITY_OF_KOREA.svg/250px-Logo_of_TECH_UNIVERSITY_OF_KOREA.svg.png?utm_source=ko.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "한국과학기술원": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국관광대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국교원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국기술교육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국방송통신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국복지사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국성서대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국승강기대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국에너지공과대학교": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Logo_of_KOREA_INSTITUTE_OF_ENERGY_TECHNOLOGY.svg/250px-Logo_of_KOREA_INSTITUTE_OF_ENERGY_TECHNOLOGY.svg.png?utm_source=ko.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "한국열린사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국영상대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국예술종합학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국외국어대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국전통문화대학교": "https://www.knuh.ac.kr/img/kr/sub1/ui_img09.jpg",
+    "한국체육대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국침례신학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 I 대학 서울강서캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 I 대학 서울정수캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 I 대학 성남캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 I 대학 제주캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 II 대학 남인천캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 II 대학 인천캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 II 대학 화성캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 III 대학 강릉캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 III 대학 원주캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 III 대학 춘천캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 IV 대학 대전캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 IV 대학 아산캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 IV 대학 청주캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 IV 대학 충남캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 V 대학 광주캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 V 대학 익산캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 V 대학 전남캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 V 대학 전북캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 VI 대학 구미캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 VI 대학 대구캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 VI 대학 영남융합기술캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 VI 대학 영주캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 VII 대학 동부산캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 VII 대학 부산캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 VII 대학 울산캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 VII 대학 창원캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 특성화대학 로봇캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 특성화대학 바이오캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 특성화대학 반도체융합캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국폴리텍 특성화대학 항공캠퍼스": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한국항공대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한남대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한동대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한라대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한림대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한림성심대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한서대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한성대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한세대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한양대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한양대학교(ERICA)": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한양사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한양여자대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한영대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "한일장신대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "협성대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "혜전대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "호남대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "호남신학대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "호산대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "호서대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "호원대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "홍익대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "화성의과학대학교": "https://www.hsmu.ac.kr/cubersc/templete/hsmu/src/img/sub/m_img_emblem.jpg",
+    "화신사이버대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "서울기독대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "영남외국어대학": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "창원문성대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "나주대학교": "https://github.com/feel5ny/univ_Logo/tree/master/public/img/png%20%EB%B3%B5%EC%82%AC%EB%B3%B8",
+    "ICT폴리텍대학": "https://ict.ac.kr/resources/custom/images/main/sub/univ_symbol.png",
+    "순복음총회신학교": "https://kcc.ac.kr/core/anyboard/download.php?boardID=www39&fileNum=4590",
+    "태재대학교": "https://www.taejae.ac.kr/assets/b631e38d49b991923416c998800f93648b12aa01.png",
+    "한국농수산대학교": "https://www.af.ac.kr/resource/www/images/common/logo.svg"
+  },
+  "audit": {
+    "가야대학교(김해)": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "가야대학교"
+    },
+    "가천대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "가천대학교"
+    },
+    "가톨릭관동대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "가톨릭관동대"
+    },
+    "가톨릭꽃동네대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "꽃동네대"
+    },
+    "가톨릭대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "가톨릭대"
+    },
+    "가톨릭상지대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "가톨릭상지대학교"
+    },
+    "감리교신학대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "감리신학대학교"
+    },
+    "강남대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "강남대학교"
+    },
+    "강동대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "강동대학교"
+    },
+    "강릉영동대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "강릉영동대학"
+    },
+    "강서대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "케이씨 로고"
+    },
+    "강원대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "강원대"
+    },
+    "강원도립대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "강원도립대학"
+    },
+    "거제대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "거제대학교"
+    },
+    "건국대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "건국대"
+    },
+    "건국대학교(글로컬)": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "건국대"
+    },
+    "건양대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "건양대학교"
+    },
+    "건양사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "건양사이버대학교"
+    },
+    "경기과학기술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경기과학기술대학교"
+    },
+    "경기대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경기대"
+    },
+    "경남대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경남대학교"
+    },
+    "경남정보대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경남정보대학"
+    },
+    "경동대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경동대학교"
+    },
+    "경민대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경민대학교"
+    },
+    "경복대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경복대학교"
+    },
+    "경북과학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경북과학대학"
+    },
+    "경북대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경북대학교"
+    },
+    "경북도립대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경북도립대학"
+    },
+    "경북보건대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경북보건대학"
+    },
+    "경북전문대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경북전문대학"
+    },
+    "경상국립대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경상대학교"
+    },
+    "경성대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경성대학교"
+    },
+    "경운대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경운대학교"
+    },
+    "경인교육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경인교대"
+    },
+    "경인여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경인여자대학교"
+    },
+    "경일대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경일대학교"
+    },
+    "경희대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경희대학교"
+    },
+    "경희사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "경희사이버대학"
+    },
+    "계명대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "계명대학교"
+    },
+    "계명문화대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "계명문화대학"
+    },
+    "계원예술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "계원예술대"
+    },
+    "고려대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "고려대학교"
+    },
+    "고려대학교(세종)": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "고려대학교"
+    },
+    "고려사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "고려사이버대학"
+    },
+    "고신대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "고신대학교"
+    },
+    "공주교육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "공주교육대학교"
+    },
+    "광신대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "광신대학교"
+    },
+    "광운대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "광운대학교"
+    },
+    "광주가톨릭대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "광주가톨릭대"
+    },
+    "광주과학기술원": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "광주과학기술원"
+    },
+    "광주교육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "광주교대"
+    },
+    "광주대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "광주대"
+    },
+    "광주보건대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "광주보건대학교"
+    },
+    "광주여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "광주여대"
+    },
+    "구미대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "구미대"
+    },
+    "국립경국대학교": {
+      "method": "대학 공식 홈페이지 이미지",
+      "original": "https://www.gknu.ac.kr/resources/homepage/main/img/logo.svg"
+    },
+    "국립공주대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "공주대학교"
+    },
+    "국립군산대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "군산대학교"
+    },
+    "국립금오공과대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "금오공과대"
+    },
+    "국립목포대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "국립목포대학교"
+    },
+    "국립목포대학교(담양캠퍼스)": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "국립목포대학교"
+    },
+    "국립목포해양대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "목포해양대학교"
+    },
+    "국립부경대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "부경대학교"
+    },
+    "국립순천대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "국립순천대학교"
+    },
+    "국립창원대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "창원대"
+    },
+    "국립창원대학교(거창캠퍼스)": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "창원대"
+    },
+    "국립창원대학교(남해캠퍼스)": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "창원대"
+    },
+    "국립한국교통대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "국립한국교통대학"
+    },
+    "국립한국해양대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국해양대"
+    },
+    "국립한밭대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한밭대"
+    },
+    "국민대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "국민대학교"
+    },
+    "국제대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "국제대학교"
+    },
+    "국제사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "국제사이버대학교"
+    },
+    "군산간호대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "군산간호대학"
+    },
+    "군장대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "군장대학교"
+    },
+    "극동대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "극동대학교"
+    },
+    "글로벌사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "글로벌사이버대학"
+    },
+    "금강대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "금강대"
+    },
+    "기독간호대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "기독간호대학"
+    },
+    "김천대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "김천대학교"
+    },
+    "김포대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "김포대학교"
+    },
+    "김해대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "김해대학"
+    },
+    "나사렛대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "나사렛로고"
+    },
+    "남부대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "남부대학"
+    },
+    "남서울대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "남서울대학교"
+    },
+    "농협대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "농협대학교"
+    },
+    "단국대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "단국대"
+    },
+    "대경대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대경대학교"
+    },
+    "대구가톨릭대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대구가톨릭대"
+    },
+    "대구경북과학기술원": {
+      "method": "약칭 또는 교명 변경",
+      "original": "대국경북과학기술원"
+    },
+    "대구공업대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대구공업대학"
+    },
+    "대구과학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대구과학대학"
+    },
+    "대구교육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대구교육대학"
+    },
+    "대구대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대구대학교"
+    },
+    "대구보건대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대구보건대학"
+    },
+    "대구사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대구사이버대학"
+    },
+    "대구예술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대구예술대"
+    },
+    "대구한의대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대구한의대학교"
+    },
+    "대덕대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대덕대학교"
+    },
+    "대동대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대동대학교"
+    },
+    "대림대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대림대학교"
+    },
+    "대신대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대신대학교"
+    },
+    "대원대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대원대학교"
+    },
+    "대전가톨릭대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대전가톨릭대학"
+    },
+    "대전과학기술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대전과학기술대학교"
+    },
+    "대전대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대전대학교"
+    },
+    "대전보건대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대전보건대학교"
+    },
+    "대전신학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대전신학대학교"
+    },
+    "대진대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "대진대학교"
+    },
+    "덕성여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "덕성여대"
+    },
+    "동강대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동강대학교"
+    },
+    "동국대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동국대학교"
+    },
+    "동국대학교(WISE)": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동국대학교"
+    },
+    "동남보건대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동남보건대학교"
+    },
+    "동덕여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동덕여대"
+    },
+    "동명대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동명대학교"
+    },
+    "동서대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동서대학교"
+    },
+    "동서울대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동서울대학"
+    },
+    "동신대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동신대학교"
+    },
+    "동아대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동아대학교"
+    },
+    "동아방송예술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동아방송예술대학"
+    },
+    "동아보건대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동아보건대학교"
+    },
+    "동양대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동양대학교"
+    },
+    "동양미래대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동양미래대학"
+    },
+    "동원과학기술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동원과학기술대학"
+    },
+    "동원대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동원대학교"
+    },
+    "동의과학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동의과학대학"
+    },
+    "동의대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "동의대학교"
+    },
+    "두원공과대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "두원공과대학교"
+    },
+    "디지털서울문화예술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "디지털서울문화예술대학교"
+    },
+    "루터대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "루터대학교"
+    },
+    "마산대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "마산대학교"
+    },
+    "명지대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "명지대학교"
+    },
+    "명지전문대학": {
+      "method": "외부 학교별 자료",
+      "original": "external"
+    },
+    "목원대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "목원대학교"
+    },
+    "목포가톨릭대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "목포가톨릭대"
+    },
+    "목포과학대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "목표과학대학"
+    },
+    "문경대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "문경대학교"
+    },
+    "배재대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "배재대학교"
+    },
+    "배화여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "배화여자대학교"
+    },
+    "백석대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "백석대학교"
+    },
+    "백석문화대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "백석문화대학교"
+    },
+    "백제예술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "백제예술대학"
+    },
+    "부산가톨릭대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "부산가톨릭대학교"
+    },
+    "부산경상대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "부산경상대학교"
+    },
+    "부산과학기술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "부산과학기술대학교"
+    },
+    "부산교육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "부산교육대학"
+    },
+    "부산대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "부산대학교"
+    },
+    "부산디지털대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "부산디지털대학교"
+    },
+    "부산보건대학교": {
+      "method": "대학 공식 홈페이지 이미지",
+      "original": "https://www.bhu.ac.kr/upload/dongju/www/logoimg/2023/0223142728310.svg"
+    },
+    "부산여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "부산여자대학교"
+    },
+    "부산외국어대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "부산외대"
+    },
+    "부산장신대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "부산장신대"
+    },
+    "부천대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "부천대학교"
+    },
+    "사이버한국외국어대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "사이버한국외국어대학"
+    },
+    "삼육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "삼육대학교"
+    },
+    "삼육보건대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "삼육보건대학"
+    },
+    "상명대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "상명대학교"
+    },
+    "상지대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "상지대학교"
+    },
+    "서강대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서강대학교"
+    },
+    "서경대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서경대학교"
+    },
+    "서영대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서영대학교"
+    },
+    "서울과학기술대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "서울과기대"
+    },
+    "서울교육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서울교대"
+    },
+    "서울대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서울대"
+    },
+    "서울디지털대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서울디지털대학교"
+    },
+    "서울사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서울사이버대학"
+    },
+    "서울시립대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서울시립대학교"
+    },
+    "서울신학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서울신학대학교"
+    },
+    "서울여자간호대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서울여자간호대학"
+    },
+    "서울여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서울여대"
+    },
+    "서울예술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서울예술대학교"
+    },
+    "서울장신대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "서울장신"
+    },
+    "서울한영대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "한영신학대학"
+    },
+    "서원대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서원대학교"
+    },
+    "서일대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서일대학교"
+    },
+    "서정대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "서정대학교"
+    },
+    "선린대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "선린대학교"
+    },
+    "선문대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "선문대학교"
+    },
+    "성결대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "성결대학교"
+    },
+    "성공회대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "성공회대"
+    },
+    "성균관대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "성균관대"
+    },
+    "성신여자대학교": {
+      "method": "외부 학교별 자료",
+      "original": "external"
+    },
+    "성운대학교": {
+      "method": "대학 공식 홈페이지 이미지",
+      "original": "https://sw.ac.kr/_res/sw/sw/img/content/SW_logo-pink_2025.png"
+    },
+    "세경대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "세경대학교"
+    },
+    "세명대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "세명대학교"
+    },
+    "세종대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "세종대학교"
+    },
+    "세종사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "세종사이버대학"
+    },
+    "세한대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "세한대학교"
+    },
+    "송곡대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "송곡대학교"
+    },
+    "송원대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "송원대학교"
+    },
+    "송호대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "송호대학교"
+    },
+    "수성대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "수성대학"
+    },
+    "수원가톨릭대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "수원가톨릭대"
+    },
+    "수원과학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "수원과학대"
+    },
+    "수원대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "수원대학교"
+    },
+    "수원여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "수원여대"
+    },
+    "숙명여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "숙명여대"
+    },
+    "순천제일대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "순천제일대학교"
+    },
+    "순천향대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "순천항대학교"
+    },
+    "숭실대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "숭실대"
+    },
+    "숭실사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "숭실사이버대학교"
+    },
+    "숭의여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "숭의여대"
+    },
+    "신경주대학교": {
+      "method": "대학 공식 홈페이지 이미지",
+      "original": "https://sgu.ac.kr/images/common/sgu-logo.webp"
+    },
+    "신구대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "신구대학"
+    },
+    "신라대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "신라대학교"
+    },
+    "신성대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "신성대학교"
+    },
+    "신안산대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "신안산대"
+    },
+    "신한대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "신한대학교"
+    },
+    "아신대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "아세아연합신학대학교"
+    },
+    "아주대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "아주대학교"
+    },
+    "아주자동차대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "아주자동차대학"
+    },
+    "안동과학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "안동과학대학"
+    },
+    "안산대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "안산대학교"
+    },
+    "안양대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "안양대"
+    },
+    "여주대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "여주대학"
+    },
+    "연성대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "연성대"
+    },
+    "연세대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "연세대"
+    },
+    "연세대학교(미래)": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "연세대"
+    },
+    "연암공과대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "연암공과대학"
+    },
+    "연암대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "연암대"
+    },
+    "영남대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "영남대"
+    },
+    "영남신학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "영남신학대"
+    },
+    "영남이공대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "영남이공대학"
+    },
+    "영산대학교(양산)": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "영산대"
+    },
+    "영산대학교(해운대)": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "영산대"
+    },
+    "영산선학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "영산선학대"
+    },
+    "영진사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "영진사이버대학"
+    },
+    "영진전문대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "영진전문대학"
+    },
+    "예수대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "예수대학교"
+    },
+    "예원예술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "예원예술대"
+    },
+    "오산대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "오산대"
+    },
+    "용인대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "용인대"
+    },
+    "용인예술과학대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "용인송담대학"
+    },
+    "우석대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "우석대"
+    },
+    "우송대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "우송대학교"
+    },
+    "우송정보대학": {
+      "method": "약칭 또는 교명 변경",
+      "original": "우성정보대학"
+    },
+    "울산과학기술원": {
+      "method": "약칭 또는 교명 변경",
+      "original": "unist"
+    },
+    "울산과학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "울산과학대학교"
+    },
+    "울산대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "울산대"
+    },
+    "웅지세무대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "웅지세무대학교"
+    },
+    "원광대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "원광대학교"
+    },
+    "원광디지털대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "원광디지털대학"
+    },
+    "위덕대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "위덕대"
+    },
+    "유원대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "영동대(유원대)"
+    },
+    "유한대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "유한대학교"
+    },
+    "을지대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "을지대"
+    },
+    "이화여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "이화여대"
+    },
+    "인덕대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "인덕대"
+    },
+    "인제대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "인제대"
+    },
+    "인천가톨릭대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "인천가대"
+    },
+    "인천대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "인천대학교"
+    },
+    "인하공업전문대학": {
+      "method": "약칭 또는 교명 변경",
+      "original": "인하공전"
+    },
+    "인하대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "인하대학교"
+    },
+    "장로회신학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "장로회신학대학"
+    },
+    "장안대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "장안대"
+    },
+    "재능대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "인천재능대학"
+    },
+    "전남과학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "전남과학대"
+    },
+    "전남대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "전남대"
+    },
+    "전남도립대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "전남도립대"
+    },
+    "전북과학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "전북과학대"
+    },
+    "전북대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "전북대"
+    },
+    "전주교육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "전주교대"
+    },
+    "전주기전대학": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "전주기전대학"
+    },
+    "전주대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "전주대"
+    },
+    "전주비전대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "전주비전대학"
+    },
+    "제주관광대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "제주관광대학"
+    },
+    "제주국제대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "제주국제대"
+    },
+    "제주대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "제주대"
+    },
+    "제주한라대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "제주한라대"
+    },
+    "조선간호대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "조선간호대학"
+    },
+    "조선대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "조선대"
+    },
+    "조선이공대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "조선이공대"
+    },
+    "중부대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "중부대"
+    },
+    "중앙대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "중앙대"
+    },
+    "중앙승가대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "승가대"
+    },
+    "중원대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "중원대"
+    },
+    "진주교육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "진주교대"
+    },
+    "진주보건대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "진주보건대"
+    },
+    "차의과학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "차의과학대"
+    },
+    "창신대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "창신대"
+    },
+    "청강문화산업대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "청강문화사업대학"
+    },
+    "청암대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "청암대학"
+    },
+    "청운대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "청운대"
+    },
+    "청주교육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "청주교대"
+    },
+    "청주대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "청주대"
+    },
+    "초당대학교": {
+      "method": "대학 공식 홈페이지 이미지",
+      "original": "https://www.cdu.ac.kr/layouts/cdu/images/logo_64.jpg"
+    },
+    "총신대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "총신대"
+    },
+    "추계예술대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "추계예술대"
+    },
+    "춘천교육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "춘천교대"
+    },
+    "춘해보건대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "춘해보건대학"
+    },
+    "충남대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "충남대"
+    },
+    "충남도립대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "충남도립대"
+    },
+    "충북대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "충북대"
+    },
+    "충북도립대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "충북도립대학"
+    },
+    "충북보건과학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "충북보건과학대학"
+    },
+    "충청대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "충청대"
+    },
+    "칼빈대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "칼빈대"
+    },
+    "평택대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "평택대"
+    },
+    "포항공과대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "포항공대"
+    },
+    "포항대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "포항대"
+    },
+    "한경국립대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한경대"
+    },
+    "한국골프과학기술대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "한국골프대"
+    },
+    "한국공학대학교": {
+      "method": "외부 학교별 자료",
+      "original": "external"
+    },
+    "한국과학기술원": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국과학기술원"
+    },
+    "한국관광대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국관광대"
+    },
+    "한국교원대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국교원대"
+    },
+    "한국기술교육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국기술교육대학"
+    },
+    "한국방송통신대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국방송통신대학교"
+    },
+    "한국복지사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국복지사이버대학"
+    },
+    "한국성서대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국성서대"
+    },
+    "한국승강기대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국승강기대"
+    },
+    "한국에너지공과대학교": {
+      "method": "외부 학교별 자료",
+      "original": "external"
+    },
+    "한국열린사이버대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "열린사이버대학"
+    },
+    "한국영상대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국영상대학"
+    },
+    "한국예술종합학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국예술종합학교"
+    },
+    "한국외국어대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "한국외대"
+    },
+    "한국전통문화대학교": {
+      "method": "외부 학교별 자료",
+      "original": "external"
+    },
+    "한국체육대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국체육대"
+    },
+    "한국침례신학대학교": {
+      "method": "약칭 또는 교명 변경",
+      "original": "침례신학대학"
+    },
+    "한국폴리텍 I 대학 서울강서캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 I 대학 서울정수캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 I 대학 성남캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 I 대학 제주캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 II 대학 남인천캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 II 대학 인천캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 II 대학 화성캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 III 대학 강릉캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 III 대학 원주캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 III 대학 춘천캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 IV 대학 대전캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 IV 대학 아산캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 IV 대학 청주캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 IV 대학 충남캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 V 대학 광주캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 V 대학 익산캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 V 대학 전남캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 V 대학 전북캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 VI 대학 구미캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 VI 대학 대구캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 VI 대학 영남융합기술캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 VI 대학 영주캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 VII 대학 동부산캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 VII 대학 부산캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 VII 대학 울산캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 VII 대학 창원캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 특성화대학 로봇캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 특성화대학 바이오캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 특성화대학 반도체융합캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국폴리텍 특성화대학 항공캠퍼스": {
+      "method": "한국폴리텍대학 공통 UI",
+      "original": "한국폴리텍대학"
+    },
+    "한국항공대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한국항공대"
+    },
+    "한남대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한남대"
+    },
+    "한동대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한동대"
+    },
+    "한라대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한라대"
+    },
+    "한림대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한림대"
+    },
+    "한림성심대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한림성심대학"
+    },
+    "한서대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한서대"
+    },
+    "한성대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한성대"
+    },
+    "한세대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한세대"
+    },
+    "한신대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한신대"
+    },
+    "한양대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한양대"
+    },
+    "한양대학교(ERICA)": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한양대"
+    },
+    "한양사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한양사이버대학"
+    },
+    "한양여자대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한양여대"
+    },
+    "한영대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한영대"
+    },
+    "한일장신대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "한일장신대학교"
+    },
+    "협성대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "협성대"
+    },
+    "혜전대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "혜전대학"
+    },
+    "호남대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "호남대학교"
+    },
+    "호남신학대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "호남신학대학"
+    },
+    "호산대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "호산대학교"
+    },
+    "호서대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "호서대학교"
+    },
+    "호원대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "호원대학교"
+    },
+    "홍익대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "홍익대학교"
+    },
+    "화성의과학대학교": {
+      "method": "대학 공식 홈페이지 이미지",
+      "original": "https://www.hsmu.ac.kr/cubersc/templete/hsmu/src/img/sub/m_img_emblem.jpg"
+    },
+    "화신사이버대학교": {
+      "method": "학교명 원본 파일명 일치",
+      "original": "화신사이버대학"
+    },
+    "서울기독대학교": {
+      "method": "원본 약칭 또는 개명 전 UI",
+      "original": "160 201. 서울기독교대학교_C.png"
+    },
+    "영남외국어대학": {
+      "method": "원본 약칭 또는 개명 전 UI",
+      "original": "216 266. 영남외대_C.png"
+    },
+    "창원문성대학교": {
+      "method": "원본 약칭 또는 개명 전 UI",
+      "original": "275 338. 창원문성_C.png"
+    },
+    "나주대학교": {
+      "method": "원본 약칭 또는 개명 전 UI",
+      "original": "43 064. 고구려대학교_C.png"
+    },
+    "ICT폴리텍대학": {
+      "method": "대학 공식 홈페이지 이미지",
+      "original": "https://ict.ac.kr/resources/custom/images/main/sub/univ_symbol.png"
+    },
+    "순복음총회신학교": {
+      "method": "대학 공식 홈페이지 이미지",
+      "original": "https://kcc.ac.kr/core/anyboard/download.php?boardID=www39&fileNum=4590"
+    },
+    "태재대학교": {
+      "method": "대학 공식 홈페이지 이미지",
+      "original": "https://www.taejae.ac.kr/assets/b631e38d49b991923416c998800f93648b12aa01.png"
+    },
+    "한국농수산대학교": {
+      "method": "대학 공식 홈페이지 이미지",
+      "original": "https://www.af.ac.kr/resource/www/images/common/logo.svg"
+    }
+  }
+}

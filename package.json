@@ -1,0 +1,6 @@
+{
+"type":"module","private":true,"scripts":{"build":"node build.mjs","build:web":"node build-web.mjs","test":"node tests/check.mjs","simulate":"node tests/simulate.mjs"},
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
