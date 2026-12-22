@@ -44,12 +44,18 @@ function levelGrowth(f, early, lv) {
   const late = Math.pow(Math.pow(f, 29) / Math.pow(early, earlySteps), 1 / (29 - earlySteps));
   return Math.pow(early, Math.min(steps, earlySteps)) * Math.pow(late, Math.max(0, steps - earlySteps));
 }
+function fullGrowth(f, early, lv) {
+  return levelGrowth(f, early, lv) * (lv >= 2 ? B.upgrades.firstGrowth / early : 1);
+}
 function scaled(c, bases, f, early, t, lv) {
-  let v = bases[t] * levelGrowth(f, early, lv);
+  let v = bases[t] * fullGrowth(f, early, lv);
   if (promotedCycle(c, t)) {
-    const top = bases[t] * Math.pow(f, 29);
-    const start = Math.min(top, bases[t + 1] * Math.pow(f, 29) * B.upgrades.promotionBonus);
-    v = start * Math.pow(top / start, Math.log(levelGrowth(f, early, lv)) / Math.log(Math.pow(f, 29)));
+    const maxGrowth = fullGrowth(f, early, 30);
+    const top = bases[t] * maxGrowth;
+    const start = Math.min(top, bases[t + 1] * maxGrowth * B.upgrades.promotionBonus);
+    // Front-load a substantial share of the remaining tier gap into the first upgrade.
+    const progress = lv <= 1 ? 0 : 0.5 + 0.5 * Math.log(levelGrowth(f, early, lv) / levelGrowth(f, early, 2)) / Math.log(levelGrowth(f, early, 30) / levelGrowth(f, early, 2));
+    v = start * Math.pow(top / start, progress);
   }
   return v * boost(c, t);
 }

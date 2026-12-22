@@ -24,8 +24,8 @@ export const TIERS = [
     "#076565",
   ],
   ODDS = [0.02, 0.08, 0.4, 1.5, 5, 12, 22, 30, 29];
-export const BASEATK = [240, 160, 100, 64, 42, 27, 17, 11, 7, 240],
-  BASEHP = [2300, 1500, 1000, 650, 425, 280, 190, 120, 80, 2300],
+export const BASEATK = [720, 480, 300, 192, 126, 81, 51, 33, 21, 720],
+  BASEHP = [6900, 4500, 3000, 1950, 1275, 840, 570, 360, 240, 6900],
   INCOME = [70, 45, 28, 18, 12, 8, 5, 3, 2, 85],
   COST = [1800, 1400, 1000, 750, 550, 400, 300, 220, 160, 1800];
 export const COMPANIES = [
@@ -183,8 +183,8 @@ export const BALANCE={
   {until:Infinity,mult:25,label:"초격차 모집 25×"},
  ],
  weight:6, equipFocusWeight:0, dupeCopies:1, pickupDupeCopies:2, pity:100,
- economy:{incomeStep:.05, support:.12, supportIncome:.05, library:.04, archive:.02,company:.0015, offline:.45, rewardStep:.35, rewardPower:1.55, rewardScale:1},
- upgrades:{growth:1.19, mid:24, high:100, attackGrowth:1.21, hpGrowth:1.19, earlyAttackGrowth:1.30, earlyHpGrowth:1.28, earlyEnd:15, earlyCost:.60, promotedCost:.25, promotionBonus:1.1},
+ economy:{incomeStep:.05, support:.06, supportIncome:.05, library:.04, archive:.02,company:.0015, offline:.45, rewardStep:.35, rewardPower:1.55, rewardScale:1},
+ upgrades:{growth:1.19, mid:24, high:100, attackGrowth:1.24, hpGrowth:1.22, firstGrowth:2, earlyAttackGrowth:1.30, earlyHpGrowth:1.28, earlyEnd:15, earlyCost:.60, promotedCost:.25, promotionBonus:1.1},
  synergy:[[8,100],[6,50],[4,25],[2,10]],
  promotions:{coins:9000, growth:1.8,stones:20,stoneGrowth:1.65},
  companies:{base:16000,growth:1.32,materials:20,step:10,attack:.002,hp:.0015},

@@ -341,6 +341,33 @@ test("University growth is stronger and cheaper; promoted cycles remain affordab
   assert.ok(upgradeCost(natural, 1) <= Math.ceil(750 * 0.6));
 });
 
+test("Raw university stats triple, first upgrade doubles, and late upgrades remain impactful", () => {
+  replaceSave(makeNew());
+  const c = POOLS[4][0];
+  const oldAtk = 42 * (c[4] === "이과" ? 1.06 : 1);
+  const oldHP = 425 * (c[4] === "이과" ? 1.06 : 1);
+  assert.equal(cardAtk(c, 4, 1), Math.round(oldAtk * 3));
+  assert.equal(cardHP(c, 4, 1), Math.round(oldHP * 3));
+  for (let tier = 0; tier < 9; tier++) {
+    const card = POOLS[tier][0];
+    assert.ok(Math.abs(cardAtk(card, tier, 2) - 2 * cardAtk(card, tier, 1)) <= 1);
+    assert.ok(Math.abs(cardHP(card, tier, 2) - 2 * cardHP(card, tier, 1)) <= 1);
+  }
+  assert.ok(cardAtk(c, 4, 30) / cardAtk(c, 4, 29) > 1.18);
+  assert.ok(cardHP(c, 4, 30) / cardHP(c, 4, 29) > 1.16);
+  S.cards = Object.fromEntries(POOLS[4].slice(0, 100).map(x => [x[0], {level: 29, copies: 1, promotions: 0, contract: null}]));
+  S.equip = [c[0]];
+  invalidateRoster();
+  const before = stats().power;
+  S.cards[c[0]].level++;
+  invalidateRoster();
+  assert.ok(stats().power > before * 1.02, "equipped upgrades should matter even with a large support roster");
+  S.cards[c[0]].promotions = 1;
+  S.cards[c[0]].level = 1;
+  const low = cardAtk(c, 3, 1), high = cardAtk(c, 3, 30), first = cardAtk(c, 3, 2);
+  assert.ok(Math.abs(first - Math.sqrt(low * high)) <= 1);
+});
+
 // 3. CONTRACT DEPT TESTS
 test("Contract eligibility: natural & promoted Mystic Lv.30 equal; Medical & Lv.29 blocked; no double slot counting; max 8", () => {
   replaceSave(makeNew());
@@ -375,7 +402,7 @@ test("Contract eligibility: natural & promoted Mystic Lv.30 equal; Medical & Lv.
 });
 
 // 4. ECONOMY TESTS
-test("Economy: linear income scaling, exact support ratios (12%/12%/5%), additive facility bonuses, 8h offline cap", () => {
+test("Economy: linear income scaling, exact support ratios (6%/6%/5%), additive facility bonuses, 8h offline cap", () => {
   replaceSave(makeNew());
   const c = POOLS[4][0]; // Epic
   assert.equal(cardIncome(c, 4, 1), INCOME[4] * 1.0);
@@ -386,8 +413,8 @@ test("Economy: linear income scaling, exact support ratios (12%/12%/5%), additiv
   S.equip = [];
   invalidateRoster();
   const sup = supportCard(c);
-  assert.ok(Math.abs(sup.atk - cardAtk(c) * 0.12) < 1e-6);
-  assert.ok(Math.abs(sup.hp - cardHP(c) * 0.12) < 1e-6);
+  assert.ok(Math.abs(sup.atk - cardAtk(c) * 0.06) < 1e-6);
+  assert.ok(Math.abs(sup.hp - cardHP(c) * 0.06) < 1e-6);
   assert.ok(Math.abs(sup.inc - cardIncome(c) * 0.05) < 1e-6);
 
   // Additive income bonuses (Library + Company + Rebirth)
