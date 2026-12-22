@@ -35,23 +35,31 @@ const boost = (c, t = grade(c)) =>
     : c[4] === "이과" && t !== 9
       ? 1.06
       : 1;
+function promotedCycle(c, t = grade(c)) {
+  return t > 0 && t < 9 && owned(c)?.promotions > 0 && t === grade(c) && t < c[3];
+}
 function scaled(c, bases, f, t, lv) {
-  let o = owned(c),
-    v = bases[t] * Math.pow(f, lv - 1);
-  if (t > 0 && t < 9 && o?.promotions > 0 && t === grade(c) && t < c[3]) {
-    let prev = bases[t + 1] * Math.pow(f, 29),
-      top = bases[t] * Math.pow(f, 29);
-    v = prev * Math.pow(top / prev, (lv - 1) / 29);
+  let v = bases[t] * Math.pow(f, lv - 1);
+  if (promotedCycle(c, t)) {
+    const top = bases[t] * Math.pow(f, 29);
+    const start = Math.min(top, bases[t + 1] * Math.pow(f, 29) * B.upgrades.promotionBonus);
+    v = start * Math.pow(top / start, (lv - 1) / 29);
   }
   return v * boost(c, t);
 }
 export function cardAtk(c, t = grade(c), lv = owned(c)?.level || 1) {
-  return Math.round(scaled(c, BASEATK, 1.17, t, lv));
+  return Math.round(scaled(c, BASEATK, B.upgrades.attackGrowth, t, lv));
 }
 export function cardHP(c, t = grade(c), lv = owned(c)?.level || 1) {
-  return Math.round(scaled(c, BASEHP, 1.15, t, lv));
+  return Math.round(scaled(c, BASEHP, B.upgrades.hpGrowth, t, lv));
 }
 export function cardIncome(c, t = grade(c), lv = owned(c)?.level || 1) {
+  if (promotedCycle(c, t)) {
+    const maxLevelMult = 1 + B.economy.incomeStep * 29;
+    const start = INCOME[t + 1] * maxLevelMult;
+    const end = INCOME[t] * maxLevelMult;
+    return start + (end - start) * (lv - 1) / 29;
+  }
   return INCOME[t]*(1+B.economy.incomeStep*(lv-1));
 }
 const economy=B.economy;
@@ -213,11 +221,12 @@ export function giveWin(d, n = 1, mode = S.mode) {
 }
 export const getAll = () => Object.keys(S.cards).map((id) => MAP.get(id));
 export const equipSet = () => new Set([...S.equip, ...S.contractEquip]);
+const cycleCostMult = (c) => promotedCycle(c) ? B.upgrades.promotedCost : 1;
 export const upgradeCost = (c, lv = owned(c)?.level || 1) =>
-  Math.ceil(COST[grade(c)] * Math.pow(B.upgrades.growth, lv - 1)*(1-permanent(S.rebirth.totalPoints).discount));
+  Math.ceil(COST[grade(c)] * Math.pow(B.upgrades.growth, lv - 1) * cycleCostMult(c) * (1-permanent(S.rebirth.totalPoints).discount));
 export function upgradeShards(c, target = (owned(c)?.level || 1) + 1) {
   if (target <= 10) return 0;
-  const tierMult = 1 + (8 - grade(c)) * 0.22;
+  const tierMult = (1 + (8 - grade(c)) * 0.22) * cycleCostMult(c);
   if (target <= 20) {
     return Math.ceil(B.upgrades.mid * tierMult * Math.pow(1.14, target - 11));
   }

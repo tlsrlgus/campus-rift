@@ -295,13 +295,16 @@ test("Normal card promotes all the way to Mystic without stat decrease; Mystic/M
   for (let step = 0; step < 7; step++) {
     const atkBefore = cardAtk(normalCard);
     const hpBefore = cardHP(normalCard);
+    const incomeBefore = cardIncome(normalCard);
     S.cards[normalCard[0]].promotions++;
     S.cards[normalCard[0]].level = 1;
     invalidateRoster();
     const atkAfter = cardAtk(normalCard);
     const hpAfter = cardHP(normalCard);
     assert.ok(atkAfter >= atkBefore, `ATK dropped on promotion step ${step}: ${atkBefore} -> ${atkAfter}`);
-    assert.ok(hpAfter >= hpBefore, `HP dropped on promotion step ${step}: ${hpBefore} -> ${hpAfter}`);
+    assert.ok(hpAfter >= hpBefore * 1.09, `HP must increase on promotion step ${step}`);
+    assert.ok(atkAfter >= atkBefore * 1.09, `ATK must increase on promotion step ${step}`);
+    assert.ok(cardIncome(normalCard) >= incomeBefore - 1e-9, "promotion must preserve passive income");
     S.cards[normalCard[0]].level = 30;
     invalidateRoster();
   }
@@ -312,6 +315,27 @@ test("Normal card promotes all the way to Mystic without stat decrease; Mystic/M
   S.cards[medCard[0]] = { level: 30, copies: 1, promotions: 0, contract: null };
   invalidateRoster();
   assert.equal(canPromote(medCard), false, "Medical cannot promote");
+});
+
+test("University growth is stronger and cheaper; promoted cycles remain affordable and converge", () => {
+  replaceSave(makeNew());
+  const c = POOLS[4][0];
+  S.cards = { [c[0]]: { level: 1, copies: 1, promotions: 0, contract: null } };
+  S.equip = [c[0]];
+  invalidateRoster();
+  assert.ok(cardAtk(c, 4, 30) > cardAtk(c, 4, 1) * Math.pow(1.17, 29) * 2.5);
+  assert.ok(cardHP(c, 4, 30) > cardHP(c, 4, 1) * Math.pow(1.15, 29) * 2.5);
+  assert.ok(upgradeCost(c, 29) < upgradeCost(c, 1) * Math.pow(1.245, 28) * 0.29);
+  const initialAtk = stats().atk;
+  S.cards[c[0]].level = 10;
+  invalidateRoster();
+  assert.ok(stats().atk > initialAtk * 4, "equipped university levels must meaningfully boost actual team combat");
+  S.cards[c[0]].promotions = 1;
+  S.cards[c[0]].level = 1;
+  const natural = POOLS[3][0];
+  assert.ok(Math.abs(upgradeCost(c, 29) - upgradeCost(natural, 29) * 0.25) <= 1);
+  assert.ok(Math.abs(upgradeShards(c, 30) - upgradeShards(natural, 30) * 0.25) <= 1);
+  assert.equal(cardIncome(c, 3, 30), cardIncome(natural, 3, 30));
 });
 
 // 3. CONTRACT DEPT TESTS
@@ -743,7 +767,7 @@ test("Uncapped exponential coin stats, buffed relics, and buffed dungeon payouts
 
   // Rebalanced shard sink for mid/high university upgrades
   assert.equal(upgradeShards(POOLS[1][0], 10), 0);
-  assert.ok(upgradeShards(POOLS[1][0], 30) >= 1500, `Mystic Lv.30 shards should be >= 1500, got ${upgradeShards(POOLS[1][0], 30)}`);
+  assert.equal(upgradeShards(POOLS[1][0], 30), Math.ceil(100 * (1 + 7 * 0.22) * Math.pow(1.18, 9)));
 });
 
 console.log(`\nALL ${passed} TEST SUITES PASSED!`);

@@ -491,6 +491,7 @@ function openInfoModal(topic) {
       title: "대학 강화 · 승급 가이드",
       body: `<div class="help-card">
         <h3>구간별 강화 필요 재화 (목표 레벨 기준)</h3>
+        <p>일반 학과는 레벨당 공격력 <b>+21%</b> · 체력 <b>+19%</b> 성장. 승급한 학과는 이전 최대 능력치를 계승하고, 다음 티어 최대치까지 <b>연구비·강화석 75% 할인</b>으로 강화합니다.</p>
         <table class="help-table">
           <thead><tr><th>강화 목표</th><th>연구비</th><th>강화석</th><th>중복 카드</th></tr></thead>
           <tbody>
@@ -513,7 +514,7 @@ function openInfoModal(topic) {
         <p><b>노멀 → 커먼 → 언커먼 → 레어 → 에픽 → 유니크 → 레전더리 → 미스틱</b></p>
         <ul class="help-list">
           <li>해당 학과 <b>Lv.30</b> 달성 후 연구비 + 승급석으로 다음 등급 Lv.1 승급</li>
-          <li>승급 직후 전투력(공격·체력)은 <b>절대 하락하지 않고 유지</b>됩니다.</li>
+          <li>승급 직후 공격력·체력은 <b>약 10% 상승</b>하고 연구비 생산량은 유지됩니다. 이후 강화하면 새 티어의 최대 능력치에 도달합니다.</li>
           <li><b>메디컬·계약학과</b>는 일반 승급으로 도달할 수 없습니다.</li>
         </ul>
       </div>`,
@@ -1979,7 +1980,7 @@ function detail(c) {
             );
           })()) +
       "</div>";
-    if(!o.contract&&o.level<30)actions+='<div class="upgrade-req-strip"><span>강화석 <b>'+fmt(S.shards)+'/'+fmt(upgradeShards(c))+'</b></span><span>중복 카드 <b>'+fmt(extraCopies(c))+'장</b></span><small>중복=연구비 면제(선택)</small></div>';
+    if(!o.contract&&o.level<30)actions+='<div class="upgrade-req-strip"><span>강화석 <b>'+fmt(S.shards)+'/'+fmt(upgradeShards(c))+'</b></span><span>중복 카드 <b>'+fmt(extraCopies(c))+'장</b></span><small>중복=연구비 면제(선택)</small><span>다음 강화: ⚔ +<b>'+fmt(cardAtk(c,t,o.level+1)-cardAtk(c,t,o.level))+'</b> · ♥ +<b>'+fmt(cardHP(c,t,o.level+1)-cardHP(c,t,o.level))+'</b></span></div>';
     if (t > 1 && t < 9) {
       let r = promotePrice(c);
       actions +=
@@ -1987,7 +1988,7 @@ function detail(c) {
         TIERS[t] +
         " → " +
         TIERS[t - 1] +
-        "</h3><p>Lv.30 → 다음 티어 Lv.1 (능력치 유지)</p>" +
+        "</h3><p>Lv.30 → 다음 티어 Lv.1 (공격·체력 약 +10%, 강화 비용 75% 할인)</p>" +
         btn(
           "promote",
           "승급 · " + rewardText(r),
