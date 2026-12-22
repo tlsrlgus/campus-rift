@@ -242,6 +242,8 @@ export function computePickedStats(state, pickedIds, helpers) {
     alliance: team.percent,
     critical: bonus.critical,
     multiplier: bonus.multiplier,
+    attackSpeed: bonus.attackSpeed,
+    damageReduction: bonus.damageReduction,
     contractShare: baseAtk ? contractAtk / baseAtk : 0,
     normalCount: normalIds.length,
     contractCount: pickedIds.length - normalIds.length,
@@ -503,8 +505,8 @@ export function advanceExpedition(exp, now, raidTime = 60, random = Math.random)
   const sup = f.suppressed ? 0.5 : 1; // Player tactical ban halves boss passive!
   while (f.elapsed < targetSec && !f.result) {
     f.elapsed++;
-    let hit = a.atk;
-    let received = b.atk;
+    let hit = a.atk * (a.attackSpeed || 1);
+    let received = b.atk * (1 - (a.damageReduction || 0));
     switch (b.abilityType) {
       case "heavy":
         if (f.elapsed % 5 === 0) received *= 1 + 1 * sup; // 2x (or 1.5x suppressed)

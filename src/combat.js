@@ -9,9 +9,9 @@ const special = document.querySelector("#special");
 const combo = document.querySelector("#combo");
 const arena = document.querySelector("#arena");
 const hint = document.querySelector("#skillHint");
-const sweepMs = 2200;
+const sweepMs = 1050;
 const maxCharge = 6;
-const targetRadius = 0.13;
+const targetRadius = 0.14;
 
 let charge = 0;
 let chain = 0;
@@ -96,15 +96,20 @@ export function resetEncounter(keepCharge = false) {
   }
 }
 
-export function skillAttack(kind, job) {
+export function skillAttack(kind, job, bonus = {}) {
   if (!active) return;
+  const timingMult = bonus.timingMult || 1;
+  const ultimateMult = bonus.ultimateMult || 1;
   if (kind === "special") {
     if (charge !== maxCharge) return;
     charge = 0;
     shield = job === "ward" ? 2 : 1;
+    const factor = Number(
+      ((job === "arcane" ? 3.0 : 2.0) * ultimateMult).toFixed(2),
+    );
     return {
-      factor: job === "arcane" ? 3.0 : 2.0,
-      label: jobs[job].skill,
+      factor,
+      label: jobs[job].skill + " ×" + factor.toFixed(1),
       ultimate: true,
       burst: true,
     };
@@ -116,12 +121,13 @@ export function skillAttack(kind, job) {
   charge = Math.min(maxCharge, charge + (perfect ? 2 : 1));
   const counter = perfect && boss && turns % 5 === 4 && !shield;
   if (counter) shield = 1;
-  const factor = perfect ? Number((0.7 + Math.min(3, chain - 1) * 0.1).toFixed(1)) : 0.25;
+  const base = perfect ? 0.8 + Math.min(3, chain - 1) * 0.15 : 0.3;
+  const factor = Number((base * timingMult).toFixed(2));
   feedback = counter
-    ? "반격 성공!"
+    ? "반격 성공! ×" + factor.toFixed(2)
     : perfect
-      ? "완벽! ×" + factor.toFixed(1)
-      : "보조 타격";
+      ? "완벽! ×" + factor.toFixed(2)
+      : "보조 타격 ×" + factor.toFixed(2);
   strike.disabled = true;
   return {
     factor,
@@ -131,11 +137,12 @@ export function skillAttack(kind, job) {
 }
 
 // A boss banks its fourth hit for the fifth, keeping idle damage over five turns equal.
-export function incomingDamage(enemy) {
+export function incomingDamage(enemy, dr = 0) {
   turns++;
   if (enemy.boss && turns % 5 === 4) return 0;
   const heavy = enemy.boss && turns % 5 === 0;
-  const damage = shield ? 0 : enemy.atk * (heavy ? 2 : 1);
+  const raw = shield ? 0 : enemy.atk * (heavy ? 2 : 1);
+  const damage = raw ? Math.max(1, Math.round(raw * (1 - dr))) : 0;
   if (shield) shield--;
   if (active && (heavy || !damage)) {
     const notice = document.createElement("span");

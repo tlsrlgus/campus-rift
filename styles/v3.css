@@ -1,6 +1,7 @@
 .icon-sparkles{--icon:url(../assets/icons/sparkles.svg)}
+.icon-play{--icon:url(../assets/icons/play.svg)}
 .resource.power .icon{color:#ff8e72}
-.talents{display:grid;gap:8px}
+.talents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
 .talent{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .talent > div{flex:1;min-width:150px}
 .talent-actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}

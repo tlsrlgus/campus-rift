@@ -127,6 +127,11 @@ export function stats() {
     owner:S,alliance,team,eligible,mystics,ownedCount,incomeBonus,contractShare:contracts/(a.atk+p.atk),
     critical: bonus.critical,
     multiplier: bonus.multiplier,
+    attackSpeed: bonus.attackSpeed,
+    timingMult: bonus.timingMult,
+    ultimateMult: bonus.ultimateMult,
+    damageReduction: bonus.damageReduction,
+    dungeonCoinMult: bonus.dungeonCoin,
     atk: Math.min(maxSafe, atk),
     hp: Math.min(maxSafe, hp),
     inc: Math.min(maxSafe, inc),
@@ -183,8 +188,10 @@ export function addResources(reward,track=true) {
   for (let k of Object.keys(RN))
     S[k] = Math.min(maxSafe, S[k] + (reward[k] || 0));
 }
-export const dungeonCoin = (d) =>
-  Math.min(maxSafe, Math.round(d.coin * bonuses(S).income));
+export const dungeonCoin = (d) => {
+  const b = bonuses(S);
+  return Math.min(maxSafe, Math.round(d.coin * b.income * b.dungeonCoin));
+};
 export function giveWin(d, n = 1, mode = S.mode) {
   dailyCheck();
   addResources({
@@ -267,10 +274,14 @@ export function applyOfflineProgress() {
       pg.maxStage > 1 &&
       S.equip.length + S.contractEquip.length
     ) {
+      const a = stats();
       let d = dungeon(pg.maxStage - 1),
-        time = Math.ceil(d.hp / stats().atk);
-      if ((time - 1) * d.atk < stats().hp) {
-        won = Math.floor(elapsed * economy.offline / (time + 1));
+        hits = Math.ceil(d.hp / a.atk),
+        dmgTaken = Math.max(1, Math.round(d.atk * (1 - a.damageReduction)));
+      if ((hits - 1) * dmgTaken < a.hp) {
+        won = Math.floor(
+          (elapsed * economy.offline) / (hits / a.attackSpeed + 0.5),
+        );
         giveWin(d, won);
         offline = {
           elapsed,

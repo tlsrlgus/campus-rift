@@ -29,6 +29,41 @@ export const talents = {
     base: 2000,
     growth: 1.48,
   },
+  haste: {
+    name: "신속",
+    perk: "자동 공격 속도 +8%",
+    icon: "play",
+    base: 2500,
+    growth: 1.52,
+  },
+  timing: {
+    name: "정밀 타격",
+    perk: "타이밍 공격 배율 +10%",
+    icon: "sparkles",
+    base: 1600,
+    growth: 1.44,
+  },
+  ultimate: {
+    name: "필살 연마",
+    perk: "필살기 배율 +15%",
+    icon: "flame",
+    base: 2200,
+    growth: 1.46,
+  },
+  guard: {
+    name: "강철 방벽",
+    perk: "받는 피해 감소 (점감 누적)",
+    icon: "gem",
+    base: 1800,
+    growth: 1.45,
+  },
+  greed: {
+    name: "전리품 탐사",
+    perk: "던전 연구비 보상 +8%",
+    icon: "coins",
+    base: 3000,
+    growth: 1.55,
+  },
 };
 
 export function statCost(id, rank = 0) {
@@ -107,13 +142,21 @@ export function restoreHero(state, raw) {
 export function bonuses(state) {
   const { job, ranks, relic } = state.hero;
   const power = relicPower(relic, relicRank(state, relic));
+  const might = ranks.might || 0;
+  const vigor = ranks.vigor || 0;
+  const focus = ranks.focus || 0;
+  const haste = ranks.haste || 0;
+  const timing = ranks.timing || 0;
+  const ultimate = ranks.ultimate || 0;
+  const guard = ranks.guard || 0;
+  const greed = ranks.greed || 0;
   return {
     attack:
-      (1 + ranks.might * 0.06) *
+      (1 + might * 0.06) *
       (job === "blade" ? 1.18 : 1) *
       (relic === "main" ? 1 + power / 100 : 1),
     health:
-      (1 + ranks.vigor * 0.1) *
+      (1 + vigor * 0.1) *
       (job === "ward" ? 1.4 : 1) *
       (relic === "industry" ? 1 + power / 100 : 1),
     income: relic === "research" ? 1 + power / 100 : 1,
@@ -122,13 +165,18 @@ export function bonuses(state) {
       percent(
         5 +
           (job === "arcane" ? 5 : 0) +
-          ranks.focus * 1.5 +
+          focus * 1.5 +
           (relic === "promotion" ? power : 0),
       ),
     ),
     multiplier: percent(
-      2 + ranks.focus * 0.05 + (relic === "contract" ? power / 100 : 0),
+      2 + focus * 0.05 + (relic === "contract" ? power / 100 : 0),
     ),
+    attackSpeed: percent(1 + haste * 0.08),
+    timingMult: percent(1 + timing * 0.1),
+    ultimateMult: percent(1 + ultimate * 0.15),
+    damageReduction: percent(1 - 1 / (1 + guard * 0.04)),
+    dungeonCoin: percent(1 + greed * 0.08),
   };
 }
 
@@ -167,17 +215,35 @@ export function changeHero(state, action, id) {
 
 export function heroPanel(state, stats) {
   const { job, ranks, relic } = state.hero;
+  const b = bonuses(state);
   const choice = (action, id, label, desc, art, selected, disabled = false) =>
     `<button class="choice" data-action="${action}" data-id="${id}" aria-pressed="${selected}" ${disabled ? "disabled" : ""}>
        ${art}<b>${label}</b><small>${desc}</small></button>`;
   const icon = (name) => `<i class="icon icon-${name}" aria-hidden="true"></i>`;
-  const effectText = (id) =>
-    id === "might"
-      ? `현재 +${(ranks.might * 6).toLocaleString("ko-KR")}%`
-      : id === "vigor"
-        ? `현재 +${(ranks.vigor * 10).toLocaleString("ko-KR")}%`
-        : `현재 치명 +${(ranks.focus * 1.5).toFixed(1)}%p · 치피 +${(ranks.focus * 5).toLocaleString("ko-KR")}%p`;
-  return `<div class="section-title first"><h2>대표 학생 직업</h2><small>공격력 ${stats.atk.toLocaleString("ko-KR")} · 체력 ${stats.hp.toLocaleString("ko-KR")} · 치명타 ${stats.critical}%</small></div>
+  const effectText = (id) => {
+    const r = ranks[id] || 0;
+    switch (id) {
+      case "might":
+        return `현재 +${(r * 6).toLocaleString("ko-KR")}%`;
+      case "vigor":
+        return `현재 +${(r * 10).toLocaleString("ko-KR")}%`;
+      case "focus":
+        return `현재 치명 +${(r * 1.5).toFixed(1)}%p · 치피 +${(r * 5).toLocaleString("ko-KR")}%p`;
+      case "haste":
+        return `현재 ${b.attackSpeed.toFixed(2)}회/초 (+${(r * 8).toLocaleString("ko-KR")}%)`;
+      case "timing":
+        return `현재 ×${b.timingMult.toFixed(2)} (+${(r * 10).toLocaleString("ko-KR")}%)`;
+      case "ultimate":
+        return `현재 ×${((job === "arcane" ? 3 : 2) * b.ultimateMult).toFixed(2)} (+${(r * 15).toLocaleString("ko-KR")}%)`;
+      case "guard":
+        return `현재 피해 -${(b.damageReduction * 100).toFixed(1)}%`;
+      case "greed":
+        return `현재 던전 코인 +${(r * 8).toLocaleString("ko-KR")}%`;
+      default:
+        return "";
+    }
+  };
+  return `<div class="section-title first"><h2>대표 학생 직업</h2><small>공격력 ${stats.atk.toLocaleString("ko-KR")} · 체력 ${stats.hp.toLocaleString("ko-KR")} · 공속 ${stats.attackSpeed.toFixed(2)}/s · 치명 ${stats.critical}%</small></div>
     <div class="job-list">${Object.entries(jobs)
       .map(([id, j]) =>
         choice(

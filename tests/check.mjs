@@ -682,9 +682,37 @@ test("Uncapped exponential coin stats, buffed relics, and buffed dungeon payouts
   S.hero.relic = null;
   assert.equal(dungeonCoin(dRes30), dRes30.coin);
 
-  // Old save with XP & refund shouldn't break validate()
+  // Old save with XP & refund (and only legacy 3 stats) shouldn't break validate()
   const legacy = validate({ coins: 5000, xp: 999999, cards: { [cEpic[0]]: { level: 5, copies: 1, promotions: 0, contract: null } }, equip: [cEpic[0]], hero: { job: "arcane", ranks: { might: 25, vigor: 10, focus: 5 } } });
   assert.equal(legacy.hero.ranks.might, 25, "high ranks preserved on load");
+  assert.equal(legacy.hero.ranks.haste, 0, "new stats default to 0 on legacy load");
+  assert.equal(legacy.hero.ranks.timing, 0);
+  assert.equal(legacy.hero.ranks.ultimate, 0);
+  assert.equal(legacy.hero.ranks.guard, 0);
+  assert.equal(legacy.hero.ranks.greed, 0);
+
+  // Verify all 5 new stats (haste, timing, ultimate, guard, greed)
+  replaceSave(makeNew());
+  S.coins = 1e14;
+  S.cards = { [cEpic[0]]: { level: 10, copies: 1, promotions: 0, contract: null } };
+  S.equip = [cEpic[0]];
+  invalidateRoster();
+  const baseInc = stats().inc;
+  const baseCoin = dungeonCoin(dRes30);
+  for (const key of ["haste", "timing", "ultimate", "guard", "greed"]) {
+    assert.equal(changeHero(S, "talent5", key), true, `buy 5 ranks of ${key}`);
+  }
+  invalidateRoster();
+  const bNew = bonuses(S);
+  const stNew = stats();
+  assert.equal(stNew.attackSpeed, 1.4, "5 haste ranks = 1.4x attack speed");
+  assert.equal(bNew.timingMult, 1.5, "5 timing ranks = 1.5x timing attack multiplier");
+  assert.equal(bNew.ultimateMult, 1.75, "5 ultimate ranks = 1.75x ultimate multiplier");
+  assert.ok(bNew.damageReduction > 0.15 && bNew.damageReduction < 0.2, `5 guard ranks DR expected ~0.1667, got ${bNew.damageReduction}`);
+  S.hero.ranks.guard = 10000;
+  assert.ok(bonuses(S).damageReduction < 1, "damage reduction must remain asymptotically below 100%");
+  assert.equal(dungeonCoin(dRes30), Math.round(baseCoin * 1.4), "5 greed ranks = 1.4x dungeon coins");
+  assert.equal(stats().inc, baseInc, "greed must NOT change passive university income");
 });
 
 console.log(`\nALL ${passed} TEST SUITES PASSED!`);

@@ -698,7 +698,12 @@ function syncBattle(full = false) {
   $("playerHp").textContent = short(S.playerHP) + " / " + short(a.hp);
   $("enemyHp").textContent = short(S.enemyHP) + " / " + short(d.hp);
   $("playerName").textContent =
-    jobs[S.hero.job].name + " · ATK " + short(a.atk);
+    jobs[S.hero.job].name +
+    " · ATK " +
+    short(a.atk) +
+    " · " +
+    a.attackSpeed.toFixed(2) +
+    "/s";
   if(!full && currentPage==="battle"){
  const value=$("battleTeam").querySelector(".team-power b");if(value)value.textContent="⚔ "+short(a.power);
  }
@@ -731,7 +736,7 @@ function combat(kind) {
   const a = stats(),
     d = dungeon(),
     p = activeProgress();
-  const attack = kind ? skillAttack(kind, S.hero.job) : null;
+  const attack = kind ? skillAttack(kind, S.hero.job, a) : null;
   if (kind && !attack) return;
   if (attack) playCombat(kind, attack.burst);
   const critical = Math.random() * 100 < a.critical;
@@ -779,7 +784,7 @@ function combat(kind) {
     if (currentPage === "industry") renderIndustry();
     if (currentPage === "campus") renderFacilities();
   } else if (!attack) {
-    S.playerHP = Math.max(0, S.playerHP - incomingDamage(d));
+    S.playerHP = Math.max(0, S.playerHP - incomingDamage(d, a.damageReduction));
     if (S.playerHP <= 0) {
       resetEncounter();
       if (p.stage > 1) {
@@ -2498,13 +2503,13 @@ setInterval(() => {
  }
 
   if (S.equip.length || S.contractEquip.length) {
-    combatClock += dt;
+    combatClock += dt * stats().attackSpeed;
     let n = 0;
-    while (combatClock >= 1 && n++ < 10) {
+    while (combatClock >= 1 && n++ < 20) {
       combatClock--;
       combat();
     }
-    if (combatClock > 10) combatClock = 0;
+    if (combatClock > 20) combatClock = 0;
   } else combatClock = 0;
   header();
   if (now - lastRefresh > 2000) {
@@ -2516,7 +2521,7 @@ setInterval(() => {
     lastRefresh = now;
   }
   if (now - savedAt >= 3000) persist();
-}, 250);
+}, 100);
 window.addEventListener("pagehide", persist);
 window.addEventListener("beforeunload", persist);
 syncSoundUI();
