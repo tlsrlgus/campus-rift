@@ -5,17 +5,14 @@ export const jobs = {
   blade: {
     name: "마검사",
     perk: "공격력 +18%",
-    skill: "유성 참격",
   },
   arcane: {
     name: "마도사",
-    perk: "치명 지수 +15 · 필살기 3배 피해",
-    skill: "별빛 폭풍",
+    perk: "치명 지수 +15 · 치명타 피해 +25%p",
   },
   ward: {
     name: "수호기사",
-    perk: "체력 +40% · 필살기 방어 2회",
-    skill: "성역 강림",
+    perk: "체력 +40% · 방어력 +10",
   },
 };
 
@@ -35,20 +32,6 @@ export const talents = {
     icon: "play",
     base: 2500,
     growth: 1.52,
-  },
-  timing: {
-    name: "정밀 타격",
-    perk: "타이밍 공격 배율 +10%",
-    icon: "sparkles",
-    base: 1600,
-    growth: 1.44,
-  },
-  ultimate: {
-    name: "필살 연마",
-    perk: "필살기 배율 +15%",
-    icon: "flame",
-    base: 2200,
-    growth: 1.46,
   },
   guard: {
     name: "강철 방벽",
@@ -104,9 +87,10 @@ const percent = (value) => Number(value.toFixed(4));
 
 export function relicRank(state, mode) {
   if (typeof mode !== "string" || !Object.hasOwn(relics, mode)) return 0;
-  const progress = mode === "main" ? state : state.side[mode];
+  const progress = mode === "main" ? state : state.side?.[mode];
+  if (!progress) return 0;
   // maxStage tracks the highest accessible floor, including the current fight.
-  const cleared = progress.finalCleared ? lastFloor : progress.maxStage - 1;
+  const cleared = progress.finalCleared ? lastFloor : (progress.maxStage || 1) - 1;
   return Math.max(0, cleared - firstBoss + 1);
 }
 
@@ -128,7 +112,6 @@ export function restoreHero(state, raw) {
     typeof raw?.job === "string" && Object.hasOwn(jobs, raw.job)
       ? raw.job
       : "blade";
-  const relic = relicRank(state, raw?.relic) ? raw.relic : null;
   const ranks = {};
   for (const id of Object.keys(talents)) {
     const value = raw?.ranks?.[id];
@@ -136,47 +119,43 @@ export function restoreHero(state, raw) {
       ? Math.max(0, Math.min(value, 1000000))
       : 0;
   }
-  return { job, relic, ranks };
+  return { job, ranks };
 }
 
 export function bonuses(state) {
-  const { job, ranks, relic } = state.hero;
-  const power = relicPower(relic, relicRank(state, relic));
+  const { job, ranks } = state.hero;
+  const power = (mode) => relicPower(mode, relicRank(state, mode));
   const might = ranks.might || 0;
   const vigor = ranks.vigor || 0;
   const focus = ranks.focus || 0;
   const haste = ranks.haste || 0;
-  const timing = ranks.timing || 0;
-  const ultimate = ranks.ultimate || 0;
   const guard = ranks.guard || 0;
   const greed = ranks.greed || 0;
   const critRating = percent(
     5 +
       (job === "arcane" ? 15 : 0) +
       focus * 8 +
-      (relic === "promotion" ? power : 0),
+      power("promotion"),
   );
   const critical = percent((critRating / (critRating + 100)) * 100);
-  const armor = percent(guard * 6);
+  const armor = percent(guard * 6 + (job === "ward" ? 10 : 0));
   const damageReduction = percent(armor / (armor + 100));
   return {
     attack:
       (1 + might * 0.06) *
       (job === "blade" ? 1.18 : 1) *
-      (relic === "main" ? 1 + power / 100 : 1),
+      (1 + power("main") / 100),
     health:
       (1 + vigor * 0.1) *
       (job === "ward" ? 1.4 : 1) *
-      (relic === "industry" ? 1 + power / 100 : 1),
-    income: relic === "research" ? 1 + power / 100 : 1,
+      (1 + power("industry") / 100),
+    income: 1 + power("research") / 100,
     critRating,
     critical,
     multiplier: percent(
-      2 + focus * 0.05 + (relic === "contract" ? power / 100 : 0),
+      2 + focus * 0.05 + (job === "arcane" ? 0.25 : 0) + power("contract") / 100,
     ),
     attackSpeed: percent(1 + haste * 0.08),
-    timingMult: percent(1 + timing * 0.1),
-    ultimateMult: percent(1 + ultimate * 0.15),
     armor,
     damageReduction,
     dungeonCoin: percent(1 + greed * 0.08),
@@ -206,10 +185,6 @@ export function changeHero(state, action, id) {
       hero.ranks[id] += 5;
       break;
     }
-    case "relic":
-      if (!relicRank(state, id)) return false;
-      hero.relic = hero.relic === id ? null : id;
-      break;
     default:
       return false;
   }
@@ -217,7 +192,7 @@ export function changeHero(state, action, id) {
 }
 
 export function heroPanel(state, stats, tab = "stats", step = 1) {
-  const { job, ranks, relic } = state.hero;
+  const { job, ranks } = state.hero;
   const b = bonuses(state);
   const choice = (action, id, label, desc, art, selected, disabled = false) =>
     `<button class="choice" data-action="${action}" data-id="${id}" aria-pressed="${selected}" ${disabled ? "disabled" : ""}>
@@ -234,10 +209,6 @@ export function heroPanel(state, stats, tab = "stats", step = 1) {
         return `지수 ${b.critRating.toFixed(0)} (${b.critical.toFixed(1)}%) · 치피 ×${b.multiplier.toFixed(2)}`;
       case "haste":
         return `${b.attackSpeed.toFixed(2)}/s`;
-      case "timing":
-        return `×${b.timingMult.toFixed(2)}`;
-      case "ultimate":
-        return `×${((job === "arcane" ? 3 : 2) * b.ultimateMult).toFixed(2)}`;
       case "guard":
         return `방어 ${b.armor.toFixed(0)} (피해 -${(b.damageReduction * 100).toFixed(1)}%)`;
       case "greed":
@@ -258,7 +229,7 @@ export function heroPanel(state, stats, tab = "stats", step = 1) {
     <button type="button" class="btn sm hero-stat-more" data-action="statSheet">전체 능력치 ›</button>
   </div>`;
   const tabs = `${statBar}<div class="sub-tabs" role="tablist">
-    <button type="button" data-hero-tab="stats" class="${tab === "stats" ? "active" : ""}">능력치 (8)</button>
+    <button type="button" data-hero-tab="stats" class="${tab === "stats" ? "active" : ""}">능력치 (6)</button>
     <button type="button" data-hero-tab="jobs" class="${tab === "jobs" ? "active" : ""}">직업 (3)</button>
     <button type="button" data-hero-tab="relics" class="${tab === "relics" ? "active" : ""}">유물 (5)</button>
   </div>`;
@@ -285,7 +256,7 @@ export function heroPanel(state, stats, tab = "stats", step = 1) {
   }
   if (tab === "relics") {
     return `${tabs}
-    <div class="section-title first"><div><h2>보스 유물</h2><small>5층 보스 획득 · 돌파마다 자동 성장 (1개 장착)</small></div></div>
+    <div class="section-title first"><div><h2>보스 유물</h2><small>5층 보스 획득 · 돌파마다 자동 성장 · 모든 유물 효과 동시 적용</small></div></div>
     <div class="relics">${MODES.map(({ id, name }) => {
       const item = relics[id];
       const rank = relicRank(state, id);
@@ -293,15 +264,7 @@ export function heroPanel(state, stats, tab = "stats", step = 1) {
         rank === maxRank
           ? "최고 레벨"
           : rank + firstBoss + "층 돌파 시 +" + relicEffect(id, rank + 1);
-      return choice(
-        "relic",
-        id,
-        item.name,
-        `${item.stat} ${rank ? "+" + relicEffect(id, rank) : ""}<span class="next-rank">${next}</span>`,
-        `${icon(item.icon)}<small>${name}</small><span class="relic-rank">${rank ? "Lv." + rank : "미획득"}${relic === id ? " · 장착" : ""}</span>`,
-        relic === id,
-        !rank,
-      );
+      return `<div class="choice relic-passive ${rank ? "unlocked" : "locked"}">${icon(item.icon)}<small>${name}</small><span class="relic-rank">${rank ? "Lv." + rank + " · 적용 중" : "미획득"}</span><b>${item.name}</b><small>${item.stat} ${rank ? "+" + relicEffect(id, rank) : ""}<span class="next-rank">${next}</span></small></div>`;
     }).join("")}</div>`;
   }
   const bulk = step === 5;

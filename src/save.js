@@ -25,7 +25,7 @@ export function makeNew() {
   let pool = POOLS[6].filter((c) => getLogo(c)),
     c = pool[Math.floor(Math.random() * pool.length)] || POOLS[6][0];
   const state={
-    version: 3,
+    version: 4,
     hero: restoreHero({}),
     coins: 5500,
     shards:0,
@@ -197,6 +197,16 @@ export function validate(raw) {
       : [];
   }
   n.hero = restoreHero(n, raw.hero);
+  // Removed manual talents: refund their original per-rank prices once on migration.
+  // Their keys are omitted from the new save, so subsequent loads cannot refund again.
+  if (Number(raw.version || 0) < 4) {
+    for (const [id, base, growth] of [["timing", 1600, 1.44], ["ultimate", 2200, 1.46]]) {
+      const rank = number(raw.hero?.ranks?.[id], 0, 0, 1000000);
+      for (let i = 0; i < rank && n.coins < maxSafe; i++) {
+        n.coins = Math.min(maxSafe, n.coins + Math.min(maxSafe, Math.round(base * Math.pow(growth, i))));
+      }
+    }
+  }
   n.recovery = number(raw.recovery, 0, 0, 3);
   for (let k of ["running", "effects", "sound"])
     if (typeof raw[k] === "boolean") n[k] = raw[k];

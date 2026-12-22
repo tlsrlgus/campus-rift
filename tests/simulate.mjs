@@ -74,7 +74,7 @@ const qcHelpers={MAP,school,owned:c=>S.cards[c[0]],cardAtk,grade,synergy,permane
 for(const [contracts,lab,rank,points,rosterSize] of [[1,10,12,0,40],[4,15,18,0,120],[8,20,24,0,220],[8,24,30,600,320],[8,25,36,2400,450]]){
  replaceSave(makeNew());
  Object.assign(S,{lab,cards:{},equip:[],slots:8,cslots:contracts,contracts,maxStage:90});
- S.hero.ranks={might:rank,vigor:rank,focus:Math.round(rank*0.75),haste:Math.round(rank*0.4),timing:0,ultimate:0,guard:Math.round(rank*0.5),greed:0};S.hero.job="blade";S.hero.relic="main";S.rebirth.totalPoints=points;
+ S.hero.ranks={might:rank,vigor:rank,focus:Math.round(rank*0.75),haste:Math.round(rank*0.4),guard:Math.round(rank*0.5),greed:0};S.hero.job="blade";S.rebirth.totalPoints=points;
  for(let i=0;i<contracts;i++){
   let id=POOLS[1][i][0],company=COMPANIES[i].id;S.cards[id]={level:30,copies:1,promotions:0,contract:company};S.companies[company]=20;S.contractEquip.push(id);
  }

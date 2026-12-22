@@ -193,17 +193,10 @@ export function playPromote() {
   });
 }
 
-export function playCombat(kind, strong = false) {
+export function playRaidStart() {
   const c = getCtx();
   if (!c) return;
-  if (kind === "special") {
-    tone(c, { freq: 180, endFreq: 55, type: "sawtooth", start: 0, dur: 0.28, gain: 0.11, filterFreq: 900 });
-    tone(c, { freq: 440, endFreq: 880, type: "sine", start: 0.04, dur: 0.32, gain: 0.09, filterFreq: 4000 });
-    noise(c, { start: 0, dur: 0.16, gain: 0.08, filterFreq: 2000 });
-  } else if (strong) {
-    tone(c, { freq: 620, endFreq: 920, type: "triangle", start: 0, dur: 0.12, gain: 0.09, filterFreq: 3600 });
-    noise(c, { start: 0, dur: 0.06, gain: 0.06, filterFreq: 2400 });
-  } else {
-    tone(c, { freq: 260, endFreq: 140, type: "triangle", start: 0, dur: 0.07, gain: 0.06, filterFreq: 1400 });
-  }
+  tone(c, { freq: 180, endFreq: 55, type: "sawtooth", start: 0, dur: 0.28, gain: 0.11, filterFreq: 900 });
+  tone(c, { freq: 440, endFreq: 880, type: "sine", start: 0.04, dur: 0.32, gain: 0.09, filterFreq: 4000 });
+  noise(c, { start: 0, dur: 0.16, gain: 0.08, filterFreq: 2000 });
 }

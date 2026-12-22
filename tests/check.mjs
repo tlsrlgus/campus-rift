@@ -325,7 +325,7 @@ test("University growth is stronger and cheaper; promoted cycles remain affordab
   invalidateRoster();
   assert.ok(cardAtk(c, 4, 30) > cardAtk(c, 4, 1) * Math.pow(1.17, 29) * 2.5);
   assert.ok(cardHP(c, 4, 30) > cardHP(c, 4, 1) * Math.pow(1.15, 29) * 2.5);
-  assert.ok(upgradeCost(c, 29) < upgradeCost(c, 1) * Math.pow(1.245, 28) * 0.29);
+  assert.ok(upgradeCost(c, 29) < upgradeCost(c, 1) / B.upgrades.earlyCost * Math.pow(1.245, 28) * 0.29);
   const initialAtk = stats().atk;
   S.cards[c[0]].level = 10;
   invalidateRoster();
@@ -336,6 +336,9 @@ test("University growth is stronger and cheaper; promoted cycles remain affordab
   assert.ok(Math.abs(upgradeCost(c, 29) - upgradeCost(natural, 29) * 0.25) <= 1);
   assert.ok(Math.abs(upgradeShards(c, 30) - upgradeShards(natural, 30) * 0.25) <= 1);
   assert.equal(cardIncome(c, 3, 30), cardIncome(natural, 3, 30));
+  assert.ok(cardAtk(natural, 3, 10) > cardAtk(natural, 3, 1) * Math.pow(1.21, 9) * 1.8);
+  assert.ok(cardHP(natural, 3, 15) > cardHP(natural, 3, 1) * Math.pow(1.19, 14) * 2.5);
+  assert.ok(upgradeCost(natural, 1) <= Math.ceil(750 * 0.6));
 });
 
 // 3. CONTRACT DEPT TESTS
@@ -711,11 +714,9 @@ test("Uncapped exponential coin stats, buffed relics, and buffed dungeon payouts
   assert.equal(relics.promotion.cap, 150);
   assert.equal(relics.industry.cap, 160);
   assert.equal(relics.contract.cap, 250);
-  S.maxStage = 35; // rank 30
-  S.hero.relic = "main";
-  const bMain = bonuses(S);
-  S.hero.relic = null;
   const bNone = bonuses(S);
+  S.maxStage = 35; // rank 30
+  const bMain = bonuses(S);
   assert.ok(bMain.attack / bNone.attack > 1.5, "main relic at floor 35 should give >50% ATK");
 
   // Buffed dungeon coin payouts + research relic bonus, while university income stays untouched
@@ -726,22 +727,36 @@ test("Uncapped exponential coin stats, buffed relics, and buffed dungeon payouts
   const dRes30 = dungeon(30, "research");
   assert.equal(dMain1.xp, undefined, "dungeon must no longer award XP");
   assert.ok(dRes30.coin > 20000, `expected buffed Stage 30 research coin > 20K, got ${dRes30.coin}`);
-  S.side.research.maxStage = 35; // rank 30 research relic
-  S.hero.relic = "research";
+  S.side.research.maxStage = 35;
+  S.side.promotion.maxStage = 35;
+  S.side.industry.maxStage = 35;
+  S.side.contract.maxStage = 35;
+  const all = bonuses(S);
   assert.ok(dungeonCoin(dRes30) > dRes30.coin * 1.35, "research relic must buff dungeon coin payout");
-  S.hero.relic = null;
+  assert.equal(all.attack, bMain.attack, "main relic remains active alongside all others");
+  assert.ok(all.health > bNone.health && all.critRating > bNone.critRating && all.multiplier > bNone.multiplier);
+  assert.equal(changeHero(S, "relic", "main"), false);
+  for (const mode of ["research","promotion","industry","contract"]) S.side[mode].maxStage = 1;
+  S.maxStage = 1;
   assert.equal(dungeonCoin(dRes30), dRes30.coin);
 
   // Old save with XP & refund (and only legacy 3 stats) shouldn't break validate()
   const legacy = validate({ coins: 5000, xp: 999999, cards: { [cEpic[0]]: { level: 5, copies: 1, promotions: 0, contract: null } }, equip: [cEpic[0]], hero: { job: "arcane", ranks: { might: 25, vigor: 10, focus: 5 } } });
   assert.equal(legacy.hero.ranks.might, 25, "high ranks preserved on load");
   assert.equal(legacy.hero.ranks.haste, 0, "new stats default to 0 on legacy load");
-  assert.equal(legacy.hero.ranks.timing, 0);
-  assert.equal(legacy.hero.ranks.ultimate, 0);
+  assert.equal(legacy.hero.ranks.timing, undefined);
+  assert.equal(legacy.hero.ranks.ultimate, undefined);
   assert.equal(legacy.hero.ranks.guard, 0);
   assert.equal(legacy.hero.ranks.greed, 0);
+  const old = {...snapshot(), version:3, coins:100, hero:{job:"blade",relic:"main",ranks:{timing:2,ultimate:1,might:3}}};
+  const migrated = validate(old);
+  assert.equal(migrated.coins, 100 + 1600 + Math.round(1600*1.44) + 2200);
+  assert.equal(migrated.hero.ranks.might,3);
+  assert.equal(migrated.hero.relic,undefined);
+  assert.equal(validate({...migrated,discovered:[...migrated.discovered]}).coins,migrated.coins);
+  assert.equal(migrated.version,4);
 
-  // Verify all 5 new stats (haste, timing, ultimate, guard, greed)
+  // Verify remaining automatic stats (haste, guard, greed)
   replaceSave(makeNew());
   S.coins = 1e14;
   S.cards = { [cEpic[0]]: { level: 10, copies: 1, promotions: 0, contract: null } };
@@ -749,15 +764,15 @@ test("Uncapped exponential coin stats, buffed relics, and buffed dungeon payouts
   invalidateRoster();
   const baseInc = stats().inc;
   const baseCoin = dungeonCoin(dRes30);
-  for (const key of ["haste", "timing", "ultimate", "guard", "greed"]) {
+  for (const key of ["haste", "guard", "greed"]) {
     assert.equal(changeHero(S, "talent5", key), true, `buy 5 ranks of ${key}`);
   }
   invalidateRoster();
   const bNew = bonuses(S);
   const stNew = stats();
   assert.equal(stNew.attackSpeed, 1.4, "5 haste ranks = 1.4x attack speed");
-  assert.equal(bNew.timingMult, 1.5, "5 timing ranks = 1.5x timing attack multiplier");
-  assert.equal(bNew.ultimateMult, 1.75, "5 ultimate ranks = 1.75x ultimate multiplier");
+  assert.equal(changeHero(S, "talent", "timing"), false);
+  assert.equal(changeHero(S, "talent", "ultimate"), false);
   assert.equal(bNew.armor, 30, "5 guard ranks = 30 armor");
   assert.equal(bNew.damageReduction, Number((30 / 130).toFixed(4)), "damageReduction uses armor/(armor+100)");
   S.hero.ranks.guard = 10000;

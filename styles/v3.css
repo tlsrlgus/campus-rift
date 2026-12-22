@@ -459,3 +459,11 @@
 .csat-rays,.csat-card,.csat-cell,.csat-stamp,.csat-particles i,.reveal-card,.emblem-ring,.csat-cta-ready{animation:none !important;transition:none !important}
 .reveal-card{opacity:1;transform:none}
 }
+
+/* Prevent native browser selection and dragging in game controls and artwork. */
+html, body, body * { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+img, svg { -webkit-user-drag: none; }
+.relic-passive { cursor: default; }
+.relic-passive.unlocked { border-color: #51b99b; }
+.relic-passive.locked { opacity: .55; }

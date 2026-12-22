@@ -433,50 +433,16 @@ body {
 .relics .choice:disabled small:last-child {
   color: var(--muted);
 }
-#page-battle .skills {
-  padding: 16px 20px 0;
-  margin: 0;
-  gap: 14px;
-  grid-template-columns: 1fr 30%;
-}
-#strike,
-#special {
-  min-height: 72px;
-  border: 1px solid #9986fd;
-  background: linear-gradient(110deg, #5545b3, #354ba6);
-  box-shadow:
-    inset 0 2px #ffffff20,
-    0 4px #100e23;
-  border-radius: 12px;
-}
-#strike:disabled {
-  background: #343656;
-  color: #d0cfea;
-  border-color: #54567d;
-}
-#timing {
-  background: #121833;
-}
-#special {
-  color: #ffeecc;
-  border-color: #816556;
-}
-#special:disabled {
-  color: #e3d8c0;
-  background: #342d40;
-}
-#special:before {
-  background: #654654;
-}
-#special:enabled:before {
-  background: linear-gradient(125deg, #e78a31, #a73a35);
-}
-#special:enabled {
-  border-color: #ffdb81;
-}
-#charge {
-  color: inherit;
-}
+
+
+
+
+
+
+
+
+
+
 #page-battle .battle-log {
   margin: 12px 8px 0;
   text-align: center;
@@ -744,19 +710,11 @@ body {
   #arena .vs {
     margin-bottom: 84px;
   }
-  #page-battle .skills {
-    gap: 8px;
-    padding: 10px 10px 0;
-  }
+
   #page-battle .battle-log {
     font-size: 0.8125rem;
   }
-  #strike,
-  #special {
-    min-height: 64px;
-    padding: 8px;
-    font-size: 0.875rem;
-  }
+
   .talents {
     grid-template-columns: 1fr;
   }
@@ -844,13 +802,8 @@ body {
   .team-strip {
     padding-inline: 8px;
   }
-  #strike,
-  #special {
-    padding-inline: 5px;
-  }
-  #skillHint {
-    font-size: 0.6875rem;
-  }
+
+
   #arena .fighter-label {
     font-size: 0.8125rem;
   }
@@ -876,13 +829,8 @@ body {
   #arena .fighter-label {
     margin-top: 8px;
   }
-  #page-battle .skills {
-    padding-top: 12px;
-  }
-  #strike,
-  #special {
-    min-height: 64px;
-  }
+
+
   #page-battle .battle-log {
     margin-top: 8px;
     padding-bottom: 10px;
@@ -904,14 +852,8 @@ body {
   #arena .combatants {
     padding: 20px 4% 8px;
   }
-  #page-battle .skills {
-    padding: 8px 6px 0;
-  }
-  #strike,
-  #special {
-    min-height: 54px;
-    padding-block: 4px;
-  }
+
+
   #arena .fighter-label {
     margin-top: 2px;
   }

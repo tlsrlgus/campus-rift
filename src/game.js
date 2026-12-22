@@ -1,6 +1,6 @@
 import {
   playCardPop,
-  playCombat,
+  playRaidStart,
   playCsatClimax,
   playCsatFlip,
   playCsatTension,
@@ -35,8 +35,7 @@ import {
   incomingDamage,
   resetEncounter,
   showHit,
-  skillAttack,
-  syncSkills,
+  syncCombat,
 } from "./combat.js";
 import { setScene, scenePreview } from "./scenes.js";
 import {
@@ -431,7 +430,6 @@ function teamBanner() {
   const captain = deck[0];
   $("crest").innerHTML = captain ? logo(captain) : "";
   $("heroLogo").className = "avatar " + S.hero.job;
-  $("ultimate").textContent = jobs[S.hero.job].skill;
   if (!captain) return "<b>메뉴 → 학과 도감에서 학과를 장착하세요.</b>";
   const supporting = new Map(deck.map((card) => [school(card)[0], card]));
   supporting.delete(school(captain)[0]);
@@ -491,7 +489,7 @@ function openInfoModal(topic) {
       title: "대학 강화 · 승급 가이드",
       body: `<div class="help-card">
         <h3>구간별 강화 필요 재화 (목표 레벨 기준)</h3>
-        <p>일반 학과는 레벨당 공격력 <b>+21%</b> · 체력 <b>+19%</b> 성장. 승급한 학과는 이전 최대 능력치를 계승하고, 다음 티어 최대치까지 <b>연구비·강화석 75% 할인</b>으로 강화합니다.</p>
+        <p>일반 학과는 Lv.2~15에서 레벨당 공격력 <b>+30%</b> · 체력 <b>+28%</b> 성장. Lv.16~30은 완만하게 성장하며 최종 능력치는 유지됩니다. 초반 연구비는 최대 40% 추가 할인됩니다. 승급한 학과는 이전 최대 능력치를 계승하고, 다음 티어 최대치까지 <b>연구비·강화석 75% 할인</b>으로 강화합니다.</p>
         <table class="help-table">
           <thead><tr><th>강화 목표</th><th>연구비</th><th>강화석</th><th>중복 카드</th></tr></thead>
           <tbody>
@@ -667,9 +665,7 @@ function openStatSheet() {
   const b = bonuses(S);
   const rb = permanent(S.rebirth.totalPoints);
   const { name, count, percent: synPct } = a.team;
-  const relicId = S.hero.relic;
-  const relicLabel = relicId ? `${relics[relicId].name} Lv.${relicRank(S, relicId)}` : "미장착";
-  const ultMult = Number(((S.hero.job === "arcane" ? 3 : 2) * a.ultimateMult).toFixed(2));
+  const relicLabel = Object.keys(relics).filter(id => relicRank(S,id)>0).length + " / 5 자동 적용";
   const row = (label, value) => `<div class="ss-row"><span>${label}</span><b>${value}</b></div>`;
   currentModal = { type: "statSheet" };
   showModal(
@@ -687,14 +683,11 @@ function openStatSheet() {
         </div>
       </div>
       <div class="help-card">
-        <h3>치명 · 스킬 배율</h3>
+        <h3>치명타</h3>
         <div class="stat-sheet-grid">
           ${row("치명 지수", b.critRating.toFixed(1))}
           ${row("치명타 확률", `${a.critical.toFixed(2)}%`)}
           ${row("치명타 피해", `×${a.multiplier.toFixed(2)}`)}
-          ${row("타이밍 공격 배율", `×${a.timingMult.toFixed(2)}`)}
-          ${row("필살기 배율", `×${ultMult.toFixed(2)}`)}
-          ${row("직업 필살기", jobs[S.hero.job].skill)}
         </div>
         <p class="footnote" style="margin-top:6px">치명타 확률 = 치명 지수 ÷ (치명 지수 + 100)</p>
       </div>
@@ -704,7 +697,7 @@ function openStatSheet() {
           ${row("방어력", b.armor.toFixed(1))}
           ${row("받는 피해 감소", `-${(a.damageReduction * 100).toFixed(2)}%`)}
           ${row("던전 연구비 보너스", `+${Math.round((a.dungeonCoinMult - 1) * 100)}%`)}
-          ${row("장착 유물", relicLabel)}
+          ${row("적용 유물", relicLabel)}
         </div>
         <p class="footnote" style="margin-top:6px">피해 감소 = 방어력 ÷ (방어력 + 100)</p>
       </div>
@@ -752,7 +745,7 @@ function syncBattle(full = false) {
     "STAGE " + String(p.stage).padStart(2, "0") + (d.boss ? " · BOSS" : "");
   $("enemyName").textContent = d.name;
   setScene(S.mode, p.stage, d);
-  syncSkills(
+  syncCombat(
     S.running &&
       currentPage === "battle" &&
       !!(S.equip.length + S.contractEquip.length),
@@ -789,20 +782,17 @@ function selectMode(id) {
   syncSoundUI();
 render();
 }
-function combat(kind) {
+function combat() {
   if (!S.equip.length && !S.contractEquip.length) return;
   const a = stats(),
     d = dungeon(),
     p = activeProgress();
-  const attack = kind ? skillAttack(kind, S.hero.job, a) : null;
-  if (kind && !attack) return;
-  if (attack) playCombat(kind, attack.burst);
   const critical = Math.random() * 100 < a.critical;
   const damage = Math.round(
-    a.atk * (attack?.factor ?? 1) * (critical ? a.multiplier : 1),
+    a.atk * (critical ? a.multiplier : 1),
   );
   S.enemyHP = Math.max(0, S.enemyHP - damage);
-  showHit(damage, attack, S.enemyHP <= 0, critical, S.hero.job);
+  showHit(damage, S.enemyHP <= 0, critical, S.hero.job);
   const won = S.enemyHP <= 0;
   if (won) {
     let cleared = p.stage,
@@ -815,7 +805,7 @@ function combat(kind) {
     const grew = rank > previousRank;
     if (S.recovery > 0) S.recovery--;
     if (!S.recovery) p.stage = Math.min(p.maxStage, cleared + 1);
-    resetEncounter(true);
+    resetEncounter();
     resetHP();
     $("battleLog").textContent =
       MMAP.get(S.mode).name +
@@ -841,7 +831,7 @@ function combat(kind) {
       renderStudent();
     if (currentPage === "industry") renderIndustry();
     if (currentPage === "campus") renderFacilities();
-  } else if (!attack) {
+  } else {
     S.playerHP = Math.max(0, S.playerHP - incomingDamage(d, a.damageReduction));
     if (S.playerHP <= 0) {
       resetEncounter();
@@ -2252,7 +2242,7 @@ document.addEventListener("click", (e) => {
         toast("보스 밴 선택과 최소 1장 이상 학과 픽을 완료하세요.", true);
         break;
       }
-      playCombat("special", true);
+      playRaidStart();
       showRaid();
       window.scrollTo(0, 0);
       break;
@@ -2300,10 +2290,6 @@ document.addEventListener("click", (e) => {
  if(!persist()){replaceSave(old);return toast("저장 실패 · 환생 취소",true)}
  closeModal();resetEncounter();combatClock=0;tickTime=m();setPage("battle");toast("환생 완료 · 누적 "+S.rebirth.totalPoints+"점");break;
  }
-    case "strike":
-    case "special":
-      combat(b.dataset.action);
-      break;
     case "statSheet":
       playTap();
       openStatSheet();
@@ -2320,8 +2306,7 @@ document.addEventListener("click", (e) => {
       break;
     case "job":
     case "talent":
-    case "talent5":
-    case "relic": {
+    case "talent5": {
       const oldHealth = stats().hp;
       if (!changeHero(S, b.dataset.action, id)) break;
       if (b.dataset.action === "talent" || b.dataset.action === "talent5") playUpgrade();
@@ -2464,26 +2449,14 @@ $("modalBack").addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal();
-  if (
-    currentPage !== "battle" ||
-    $("modalBack").classList.contains("open") ||
-    e.ctrlKey ||
-    e.altKey ||
-    e.metaKey ||
-    e.target.closest("input,select,textarea,[contenteditable]")
-  )
-    return;
-  if (
-    e.code === "Space" &&
-    e.target.matches("button:focus-visible") &&
-    e.target.id !== "strike"
-  )
-    return;
-  if (e.code === "Space" || e.code === "KeyQ") {
-    e.preventDefault();
-    if (!e.repeat) combat(e.code === "Space" ? "strike" : "special");
-  }
 });
+for (const event of ["dragstart", "dragover", "drop", "selectstart"]) {
+  document.addEventListener(event, e => {
+    // Keep text editing and search fields usable; never start native drag/drop.
+    if (event === "selectstart" && e.target.closest?.("input,textarea,[contenteditable=true]")) return;
+    e.preventDefault();
+  });
+}
 for (let id of ["search", "tierFilter","fieldFilter", "sort"])
   $(id).addEventListener(id === "search" ? "input" : "change", () => {
     cpage = 1;
