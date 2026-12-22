@@ -593,9 +593,9 @@ test("QC 100 world universities (#100->#1), fearless cumulative ban/pick, HP car
   S.cslots = 1;
   S.contractEquip = [c0[0]];
   S.slots = 8;
-  S.lab = 20;
+  S.lab = 10;
   S.xp = 5e7;
-  S.rebirth.totalPoints = 500;
+  S.rebirth.totalPoints = 0;
   for (let i = 1; i <= 20; i++) {
     const c = POOLS[1][i];
     S.cards[c[0]] = { level: 30, copies: 1, promotions: 0, contract: null };
