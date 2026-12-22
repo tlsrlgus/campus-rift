@@ -1,11 +1,56 @@
 .icon-sparkles{--icon:url(../assets/icons/sparkles.svg)}
 .icon-play{--icon:url(../assets/icons/play.svg)}
 .resource.power .icon{color:#ff8e72}
-.talents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
-.talent{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.talent > div{flex:1;min-width:150px}
-.talent-actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}
-.talent-actions .btn{min-height:36px;padding:6px 10px;font-size:.78rem;font-variant-numeric:tabular-nums}
+
+/* === UX/UI Hierarchy, Progressive Disclosure & Whitespace System === */
+.screen-title{margin:8px 0 12px}
+.screen-title .topsub{display:none !important}
+.content .resource-strip{display:none}
+.content:has(#page-campus.active, #page-industry.active) .resource-strip{display:grid;margin:4px 0 14px}
+
+.ux-folds{display:grid;gap:10px;margin-top:12px}
+.ux-fold{border-radius:14px;background:rgba(20,24,44,.78);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.ux-fold > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;cursor:pointer;list-style:none;font-size:.9rem;font-weight:700;color:#eef2ff;user-select:none}
+.ux-fold > summary::-webkit-details-marker{display:none}
+.ux-fold > summary > span{display:inline-flex;align-items:center;gap:7px}
+.ux-fold > summary > small{color:#96a3c6;font-size:.78rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ux-fold > summary > small::after{content:"▾";font-size:.76rem;color:#7f8db5;transition:transform .16s ease}
+.ux-fold[open] > summary{border-bottom:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+.ux-fold[open] > summary > small::after{transform:rotate(180deg)}
+.ux-fold-body{padding:12px 14px}
+
+/* Restrained surface depth & clean spacing */
+.panel,.empty-state,.toolbar{background:#161a2e;border:1px solid rgba(255,255,255,.07);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.banner-head-row .clock-pill{margin-left:auto}
+.team-strip{background:linear-gradient(105deg,#1d2138,#14172b);border:1px solid rgba(255,255,255,.08);min-height:66px;padding:10px 14px}
+.team-extra{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 5px;border-radius:99px;background:rgba(255,255,255,.1);color:#cdd6f2;font-size:.7rem;font-weight:700}
+.team-power{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.team-syn-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:rgba(122,102,231,.16);border:1px solid rgba(154,142,216,.28);color:#e4e0ff;font-size:.75rem;font-weight:700;white-space:nowrap}
+
+/* Student stats: single clean action per card + x1/x5 toggle */
+.step-toggle{display:inline-flex;gap:3px;padding:3px;border-radius:10px;background:rgba(11,14,26,.85);border:1px solid rgba(255,255,255,.08)}
+.step-toggle button{min-width:42px;min-height:30px;padding:4px 10px;border-radius:7px;border:none;background:transparent;color:#96a3c6;font-size:.78rem;font-weight:800;cursor:pointer;transition:all .14s ease}
+.step-toggle button.active{background:#7a66e7;color:#fff;box-shadow:0 2px 8px rgba(122,102,231,.35)}
+.talents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:9px}
+.talent{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:13px;background:#1a1f36;border:1px solid rgba(255,255,255,.07)}
+.talent > div{flex:1;min-width:0}
+.talent-head{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.talent-head b{font-size:.9rem;color:#f4f6ff}
+.talent-bonus{font-size:.74rem;font-weight:700;color:#78e4a5;font-variant-numeric:tabular-nums}
+.talent small{display:block;color:#96a3c6;font-size:.74rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talent-buy{min-height:38px;min-width:96px;padding:6px 11px;font-size:.8rem;font-weight:800;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
+
+/* Streamlined glanceable university cards */
+.card-item{padding:11px 10px !important;gap:7px !important;background:#1a1f36 !important;border:1px solid rgba(255,255,255,.07) !important}
+.card-item .card-top{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%}
+.card-item .card-top .tier{font-size:.66rem;padding:2px 6px}
+.card-item .card-top .badge-equipped,.card-item .card-top .badge-pickup,.card-item .card-top .badge-ready{position:static;margin:0;font-size:.62rem;padding:2px 5px}
+.card-item .cardfoot{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:#9aa7cc;width:100%;margin-top:auto;padding-top:4px;border-top:1px solid rgba(255,255,255,.05);font-variant-numeric:tabular-nums}
+.card-item .cardfoot b{color:#eef2ff}
+.equip-slot .equip-body{flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:transparent;border:none;color:inherit;text-align:left;padding:0;cursor:pointer}
+.equip-slot .equip-body .info{min-width:0;flex:1}
+.equip-slot .equip-unequip{flex-shrink:0;min-height:28px;padding:3px 8px;font-size:.7rem;color:#a8b3d6}
+.menu-grid button{min-height:58px;font-size:.9rem;font-weight:700;background:#1b2038;border:1px solid rgba(255,255,255,.07)}
 .menu-grid button:last-child{grid-column:auto}
 .title-with-info{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .info-btn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid rgba(186,200,242,.38);background:rgba(98,116,184,.22);color:#d8e3ff;font-size:.76rem;font-weight:800;font-style:italic;font-family:Georgia,serif;line-height:1;cursor:pointer;flex-shrink:0;transition:all .15s ease;vertical-align:middle}
@@ -382,8 +427,9 @@
 .qc-quick-row{grid-template-columns:1fr 1fr}
 .qc-preview-strip{grid-template-columns:1fr 1fr}
 .compact-deck{grid-template-columns:1fr 1fr;gap:6px}
-.compact-deck .equip-slot{flex-direction:column;align-items:flex-start;padding:8px}
-.compact-deck .equip-slot .info{width:100%}
+.compact-deck .equip-slot{align-items:center;padding:9px}
+.compact-deck .equip-slot .equip-body{width:100%}
+.compact-deck .equip-slot .equip-unequip{align-self:flex-end}
 .modal{border-radius:20px 20px 0 0;padding:0 14px calc(18px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){

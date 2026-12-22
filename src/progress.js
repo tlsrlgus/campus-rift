@@ -269,21 +269,20 @@ export function raidList(s,bandFilter="all"){
    <div><small>회차 최고 돌파</small><b>${runBest?"#"+runBest:"-"}</b></div>
    <div><small>보유 학과 풀</small><b>${fmt(ownedTotal)}개</b></div>
   </div>
-  <div class="qc-tag-row">
-   <span class="pill">총 100개 대학 연속 토벌</span>
-   <span class="pill">체력 무회복 유지</span>
-   <span class="pill">피어리스 누적 밴</span>
-  </div>
-  <button class="btn primary qc-start-btn" data-action="startQc" ${lock?"disabled":""}>${lock||"QC #100부터 100개 대학 연속 원정 시작 ⚔"}</button>
+  <button class="btn primary qc-start-btn" data-action="startQc" ${lock?"disabled":""}>${lock||"QC #100부터 원정 시작 ⚔"}</button>
  </div>
- <div class="panel legacy">
-  <h3>6대 구간 정복 보상 (총 100개 대학)</h3>
-  <div class="qc-milestone-grid">${milestonesHtml}</div>
- </div>
- <div class="panel legacy">
-  <div class="section-title first"><h3>출전 세계 대학 100선</h3><small>#100 리즈대 → #1 MIT</small></div>
-  <div class="qc-band-tabs">${bandTabs.map(([k,label])=>`<button type="button" data-qc-band="${k}" class="${k===activeBand[0]?"active":""}">${label}</button>`).join("")}</div>
-  <div class="qc-roster-grid qc-roster-scroll">${rosterHtml}</div>
+ <div class="ux-folds">
+  <details class="ux-fold">
+   <summary><span>6대 구간 정복 보상</span><small>총 100개 대학</small></summary>
+   <div class="ux-fold-body"><div class="qc-milestone-grid">${milestonesHtml}</div></div>
+  </details>
+  <details class="ux-fold" ${bandFilter!=="all"?"open":""}>
+   <summary><span>출전 세계 대학 100선</span><small>#100 리즈대 → #1 MIT</small></summary>
+   <div class="ux-fold-body">
+    <div class="qc-band-tabs">${bandTabs.map(([k,label])=>`<button type="button" data-qc-band="${k}" class="${k===activeBand[0]?"active":""}">${label}</button>`).join("")}</div>
+    <div class="qc-roster-grid qc-roster-scroll">${rosterHtml}</div>
+   </div>
+  </details>
  </div>`;
 }
 

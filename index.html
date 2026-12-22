@@ -138,7 +138,6 @@
             </div>
           </section>
           <section class="page" id="page-hero">
-            <div class="team-strip" id="studentTeam"></div>
             <div id="heroPanel"></div>
           </section>
           <section id="page-rebirth" class="page"></section><section id="page-raid" class="page"></section>
@@ -150,6 +149,7 @@
                   <div class="banner-head-row">
                     <span class="eyebrow" id="bannerEyebrow">상시 모집</span>
                     <span class="pill" id="bannerCostBadge">기본 비용</span>
+                    <span class="clock-pill" id="countdown" title="한국 시간 자정 자동 갱신">00:00:00</span>
                   </div>
                   <h2 id="bannerTitle"></h2>
                   <div id="target" class="target-summary"></div>
@@ -159,13 +159,6 @@
                   <span class="emblem-tag" id="emblemTag">오늘의 픽업</span>
                   <b class="emblem-name" id="emblemName">대학 픽업</b>
                 </button>
-              </div>
-              <div class="rotation-strip">
-                <div class="rotation-targets" id="pickup"></div>
-                <div class="rotation-clock">
-                  <span id="nextRefresh"></span>
-                  <span class="clock-pill" id="countdown">00:00:00</span>
-                </div>
               </div>
               <div class="pity-box">
                 <div class="pity-top">
@@ -188,24 +181,28 @@
                 </button>
               </div>
             </div>
-            <div class="recruit-grid">
-              <div class="panel padded">
-                <div class="section-title first">
-                  <h2 class="title-with-info">등급별 등장 확률 <button type="button" class="info-btn" data-info="recruit" aria-label="뽑기·픽업 상세 설명">i</button></h2>
-                  <span class="pill">합계 100%</span>
+            <div class="ux-folds">
+              <details class="ux-fold">
+                <summary>
+                  <span>등급별 등장 확률 <button type="button" class="info-btn" data-info="recruit" aria-label="뽑기·픽업 상세 설명">i</button></span>
+                  <small>합계 100%</small>
+                </summary>
+                <div class="ux-fold-body">
+                  <div id="oddsList" class="odds-grid"></div>
+                  <p class="footnote" style="margin-top: 10px">
+                    초회 300회 50% 할인 · 이후 누진 인상(환생 초기화) · 천장 독립 유지
+                  </p>
                 </div>
-                <div id="oddsList" class="odds-grid"></div>
-                <p class="footnote" style="margin-top: 8px">
-                  초회 300회 50% 할인 · 이후 단계 인상(환생 초기화) · 중복 +1/+2장 · 천장 독립 유지
-                </p>
-              </div>
-              <div class="panel padded">
-                <div class="section-title first">
-                  <h2>최근 모집 기록</h2>
+              </details>
+              <details class="ux-fold">
+                <summary>
+                  <span>최근 모집 기록</span>
                   <small id="totalDraws">0회</small>
+                </summary>
+                <div class="ux-fold-body">
+                  <div id="recentList" class="last-list"></div>
                 </div>
-                <div id="recentList" class="last-list"></div>
-              </div>
+              </details>
             </div>
           </section>
           <section id="page-collection" class="page">
@@ -298,16 +295,6 @@
                 <span class="pill">최종 장비</span>
               </div>
               <div id="industrySummary" class="support-grid industry-kpis"></div>
-              <details class="compact-help">
-                <summary>계약학과 설립 조건 보기</summary>
-                <div class="industry-explainer">
-                  <div class="industry-step"><b>1. 기업 Lv.20</b><small>메인 15층 · 산업 소재</small></div>
-                  <div class="industry-step"><b>2. 미스틱 Lv.30</b><small>원본·승급 동일 자격</small></div>
-                  <div class="industry-step"><b>3. 계약 전환</b><small>메인 30층 · 계약 인장</small></div>
-                  <div class="industry-step"><b>4. 전용 슬롯</b><small>메디컬급 최대 8칸</small></div>
-                </div>
-                <small class="footnote">가상 산학 설정 · 기업당 1개 계약학과 설립 가능</small>
-              </details>
             </div>
             <div class="sub-tabs two" id="industryTabs">
               <button type="button" data-industry-tab="companies" class="active">기업 육성</button>

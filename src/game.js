@@ -112,6 +112,8 @@ const pageInfo = {
   settings: ["설정", "저장 데이터와 게임 정보"],
 };
 let currentPage = "battle";
+let heroTab = "stats";
+let statStep = 1;
 let campusTab = "deck";
 let industryTab = "companies";
 let rebirthTab = "rebirth";
@@ -300,7 +302,7 @@ function header() {
   for (let k of ["stones", "materials", "seals","shards"])
     $(k).textContent = short(S[k]);
   if (currentPage === "hero") {
-    for (const button of document.querySelectorAll("#studentPanel button[data-cost]")) {
+    for (const button of document.querySelectorAll("#heroPanel button[data-cost]")) {
       button.disabled = S.coins < Number(button.dataset.cost);
     }
   }
@@ -317,6 +319,13 @@ function cardTile(c, opts = {}) {
     t = opts.baseDraw ? c[3] : grade(c),
     lv = opts.baseDraw ? 1 : o?.level || 1,
     contractReady = !opts.baseDraw && o && !o.contract && t === 1 && o.level === 30;
+  const statusPill = opts.isTarget
+    ? '<span class="badge-pickup">PICKUP</span>'
+    : contractReady
+      ? '<span class="badge-ready">계약</span>'
+      : eq && !opts.baseDraw
+        ? '<span class="badge-equipped">장착</span>'
+        : "";
   return (
     '<button type="button" class="card-item ' +
     (!o ? "unowned" : "") +
@@ -329,13 +338,11 @@ function cardTile(c, opts = {}) {
     (opts.i || 0) +
     '" data-card="' +
     esc(c[0]) +
-    '"><span class="tier">' +
+    '"><div class="card-top"><span class="tier">' +
     TIERS[t] +
-    (!opts.baseDraw && o?.promotions && t !== 9 ? " (원본 " + TIERS[c[3]] + ")" : "") +
     "</span>" +
-    (opts.isTarget ? '<span class="badge-pickup">PICKUP</span>' : "") +
-    (eq && !opts.baseDraw ? '<span class="badge-equipped">장착</span>' : "") +
-    (contractReady ? '<span class="badge-ready">계약 가능</span>' : "") +
+    statusPill +
+    "</div>" +
     logo(c) +
     '<div><div class="schoolname">' +
     esc(school(c)[0]) +
@@ -344,18 +351,14 @@ function cardTile(c, opts = {}) {
     '</div></div><div class="cardfoot"><span>' +
     (opts.baseDraw
       ? opts.dupe
-        ? "중복 +" + (opts.gained || 1) + "장"
-        : "신규 모집"
+        ? "+" + (opts.gained || 1) + "장"
+        : "신규"
       : o
-        ? "Lv." + o.level + " · 여분 " + Math.max(0, o.copies - 1) + "장"
+        ? "Lv." + o.level
         : "미보유") +
-    "</span><span>" +
-    esc(t === 9 ? CMAP.get(o.contract)?.name : c[4]) +
-    '</span></div><div class="statrow"><span>⚔ <b>' +
+    "</span><span>⚔ <b>" +
     short(cardAtk(c, t, lv)) +
-    "</b></span><span>◈ " +
-    short(cardIncome(c, t, lv)) +
-    "/초</span></div></button>"
+    "</b></span></div></button>"
   );
 }
 function equipHtml(contract = false) {
@@ -364,7 +367,7 @@ function equipHtml(contract = false) {
     slots = contract ? S.cslots : S.slots;
   if (contract && !slots)
     return (
-      '<div class="empty-state wide">기업을 육성하고 미스틱 Lv.30 학과를 계약학과로 바꾸면 첫 슬롯이 열립니다. ' +
+      '<div class="empty-state wide">기업 육성 + 미스틱 Lv.30으로 첫 계약 슬롯이 열립니다. ' +
       btn("goIndustry", "산학협력으로", false, "", "", "primary sm") +
       "</div>"
     );
@@ -391,6 +394,8 @@ function equipHtml(contract = false) {
       (contract ? "contract-card" : "") +
       '" style="--tc:' +
       COLORS[t] +
+      '"><button type="button" class="equip-body" data-card="' +
+      esc(c[0]) +
       '">' +
       logo(c) +
       '<div class="info"><div class="tier">' +
@@ -405,13 +410,9 @@ function equipHtml(contract = false) {
       esc(c[2]) +
       '</div><div class="cardstats">⚔ ' +
       short(cardAtk(c)) +
-      " · ◈ " +
-      short(cardIncome(c)) +
-      '/초</div><div class="tiny-btns"><button class="btn sm" data-card="' +
-      c[0] +
-      '">상세</button>' +
-      btn("unequip", "해제", false, c[0], "", "sm ghost") +
-      "</div></div></div>";
+      "</div></div></button>" +
+      btn("unequip", "해제", false, c[0], "", "sm ghost equip-unequip") +
+      "</div>";
   }
   return out;
 }
@@ -434,13 +435,20 @@ function teamBanner() {
   if (!captain) return "<b>메뉴 → 학과 도감에서 학과를 장착하세요.</b>";
   const supporting = new Map(deck.map((card) => [school(card)[0], card]));
   supporting.delete(school(captain)[0]);
-  const schools = Array.from(supporting.values(), (card) => logo(card)).join(
-    "",
-  );
-  const alliance = stats().alliance;
+  const others = Array.from(supporting.values());
+  const schools =
+    others
+      .slice(0, 4)
+      .map((card) => logo(card))
+      .join("") +
+    (others.length > 4 ? `<span class="team-extra">+${others.length - 4}</span>` : "");
+  const { name, count, percent } = stats().team;
+  const pill = percent
+    ? `${esc(name)} ${count}학과 +${percent}%`
+    : titles(S).at(-1) || "시너지 안내";
   return `<div class="campus-lead">${logo(captain)}<div><b>${esc(school(captain)[0])}</b><small>${esc(captain[2])}</small></div></div>
     ${schools ? `<div class="team-logos" aria-label="출전 대학">${schools}</div>` : ""}
-    <div class="team-power"><small>${alliance ? esc(stats().team.name)+" "+stats().team.count+"학과 +"+alliance+"%" : titles(S).at(-1)||"전투력"} <button type="button" class="info-btn" data-info="synergy" aria-label="시너지 설명">i</button></small><b>⚔ ${short(stats().power)}</b></div>`;
+    <div class="team-power"><span class="team-syn-pill">${pill} <button type="button" class="info-btn" data-info="synergy" aria-label="시너지 설명">i</button></span></div>`;
 }
 
 function openInfoModal(topic) {
@@ -698,24 +706,12 @@ function syncBattle(full = false) {
   $("playerHp").textContent = short(S.playerHP) + " / " + short(a.hp);
   $("enemyHp").textContent = short(S.enemyHP) + " / " + short(d.hp);
   $("playerName").textContent =
-    jobs[S.hero.job].name +
-    " · ATK " +
-    short(a.atk) +
-    " · " +
-    a.attackSpeed.toFixed(2) +
-    "/s";
-  if(!full && currentPage==="battle"){
- const value=$("battleTeam").querySelector(".team-power b");if(value)value.textContent="⚔ "+short(a.power);
- }
+    jobs[S.hero.job].name + " · " + a.attackSpeed.toFixed(2) + "/s";
  if (full) {
     const qc=bestQcRank(S);
     const frameClass="team-strip"+(qc?" qc-frame-"+qc.rank:"");
     $("battleTeam").className=frameClass;
     $("battleTeam").innerHTML = teamBanner();
-    if (currentPage === "hero") {
-      $("studentTeam").className=frameClass;
-      $("studentTeam").innerHTML = $("battleTeam").innerHTML;
-    }
   }
 }
 function selectMode(id) {
@@ -1716,10 +1712,6 @@ function renderRecruit() {
     pity = S.summons[channel];
   cycleDay = cycle.day;
   $("countdown").textContent = countdown(now);
-  $("nextRefresh").textContent = cycle.nextRefresh;
-  $("pickup").innerHTML =
-    `<button type="button" class="pickup-chip" data-banner="university">대학 · ${esc(cycle.university.title)}</button>` +
-    `<button type="button" class="pickup-chip field" data-banner="field">계열 · ${esc(cycle.field.title)}</button>`;
   const hero = $("recruitHero");
   const themeKey = b.odds === B.medical ? "medical" : channel;
   hero.dataset.channel = themeKey;
@@ -2017,7 +2009,7 @@ function refreshModal() {
   }
 }
 function renderStudent() {
-  $("heroPanel").innerHTML = heroPanel(S, stats());
+  $("heroPanel").innerHTML = heroPanel(S, stats(), heroTab, statStep);
 }
 function render() {
   if (currentPage === "hero") renderStudent();
@@ -2079,7 +2071,7 @@ document.addEventListener("click", (e) => {
   let b = e.target.closest("button");
   if (!b || b.disabled) return;
   if(expedition&&expedition.phase==="combat"&&!["retreat","qcToggleSpeed","toggleSound"].includes(b.dataset.action))return;
-  if(b.dataset.info){playTap();openInfoModal(b.dataset.info);return}
+  if(b.dataset.info){e.preventDefault();playTap();openInfoModal(b.dataset.info);return}
  if(b.dataset.banner){playTap();channel=b.dataset.banner;renderRecruit();return}
  if (b.dataset.page) {
     playTap();
@@ -2091,6 +2083,18 @@ document.addEventListener("click", (e) => {
     playTap();
     qcBand = b.dataset.qcBand;
     showRaid();
+    return;
+  }
+  if (b.dataset.heroTab) {
+    playTap();
+    heroTab = b.dataset.heroTab;
+    renderStudent();
+    return;
+  }
+  if (b.dataset.statStep) {
+    playTap();
+    statStep = Number(b.dataset.statStep) === 5 ? 5 : 1;
+    renderStudent();
     return;
   }
   if (b.dataset.campusTab) {

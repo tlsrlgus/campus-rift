@@ -213,37 +213,49 @@ export function changeHero(state, action, id) {
   return true;
 }
 
-export function heroPanel(state, stats) {
+export function heroPanel(state, stats, tab = "stats", step = 1) {
   const { job, ranks, relic } = state.hero;
   const b = bonuses(state);
   const choice = (action, id, label, desc, art, selected, disabled = false) =>
     `<button class="choice" data-action="${action}" data-id="${id}" aria-pressed="${selected}" ${disabled ? "disabled" : ""}>
        ${art}<b>${label}</b><small>${desc}</small></button>`;
   const icon = (name) => `<i class="icon icon-${name}" aria-hidden="true"></i>`;
-  const effectText = (id) => {
+  const bonusLabel = (id) => {
     const r = ranks[id] || 0;
     switch (id) {
       case "might":
-        return `현재 +${(r * 6).toLocaleString("ko-KR")}%`;
+        return `+${(r * 6).toLocaleString("ko-KR")}%`;
       case "vigor":
-        return `현재 +${(r * 10).toLocaleString("ko-KR")}%`;
+        return `+${(r * 10).toLocaleString("ko-KR")}%`;
       case "focus":
-        return `현재 치명 +${(r * 1.5).toFixed(1)}%p · 치피 +${(r * 5).toLocaleString("ko-KR")}%p`;
+        return `치명 +${(r * 1.5).toFixed(1)}%p · 치피 +${(r * 5).toLocaleString("ko-KR")}%p`;
       case "haste":
-        return `현재 ${b.attackSpeed.toFixed(2)}회/초 (+${(r * 8).toLocaleString("ko-KR")}%)`;
+        return `${b.attackSpeed.toFixed(2)}/s`;
       case "timing":
-        return `현재 ×${b.timingMult.toFixed(2)} (+${(r * 10).toLocaleString("ko-KR")}%)`;
+        return `×${b.timingMult.toFixed(2)}`;
       case "ultimate":
-        return `현재 ×${((job === "arcane" ? 3 : 2) * b.ultimateMult).toFixed(2)} (+${(r * 15).toLocaleString("ko-KR")}%)`;
+        return `×${((job === "arcane" ? 3 : 2) * b.ultimateMult).toFixed(2)}`;
       case "guard":
-        return `현재 피해 -${(b.damageReduction * 100).toFixed(1)}%`;
+        return `피해 -${(b.damageReduction * 100).toFixed(1)}%`;
       case "greed":
-        return `현재 던전 코인 +${(r * 8).toLocaleString("ko-KR")}%`;
+        return `+${(r * 8).toLocaleString("ko-KR")}%`;
       default:
         return "";
     }
   };
-  return `<div class="section-title first"><h2>대표 학생 직업</h2><small>공격력 ${stats.atk.toLocaleString("ko-KR")} · 체력 ${stats.hp.toLocaleString("ko-KR")} · 공속 ${stats.attackSpeed.toFixed(2)}/s · 치명 ${stats.critical}%</small></div>
+  const tabs = `<div class="sub-tabs" role="tablist">
+    <button type="button" data-hero-tab="stats" class="${tab === "stats" ? "active" : ""}">능력치 (8)</button>
+    <button type="button" data-hero-tab="jobs" class="${tab === "jobs" ? "active" : ""}">직업 (3)</button>
+    <button type="button" data-hero-tab="relics" class="${tab === "relics" ? "active" : ""}">유물 (5)</button>
+  </div>`;
+  if (tab === "jobs") {
+    return `${tabs}
+    <div class="section-title first"><div><h2>대표 학생 직업</h2><small>전투 중 언제든 자유롭게 변경</small></div></div>
+    <div class="qc-kpis" style="margin-bottom:12px">
+      <div><small>공격력</small><b>${short(stats.atk)}</b></div>
+      <div><small>체력</small><b>${short(stats.hp)}</b></div>
+      <div><small>공속 · 치명</small><b>${stats.attackSpeed.toFixed(2)}/s · ${stats.critical}%</b></div>
+    </div>
     <div class="job-list">${Object.entries(jobs)
       .map(([id, j]) =>
         choice(
@@ -255,20 +267,11 @@ export function heroPanel(state, stats) {
           id === job,
         ),
       )
-      .join("")}</div>
-    <div class="section-title"><div><h2>학생 능력치 강화</h2><small>연구비로 상한 없이 영구 강화 · 단계별 가격 지수 상승 (환생 시 초기화)</small></div></div>
-    <div class="talents">${Object.entries(talents)
-      .map(([id, t]) => {
-        const c1 = statCost(id, ranks[id]);
-        const c5 = statBulkCost(id, ranks[id], 5);
-        return `<div class="talent">${icon(t.icon)}<div><b>${t.name} Lv.${ranks[id]}</b><small>${t.perk} · ${effectText(id)}</small></div>
-    <div class="talent-actions">
-      <button class="btn sm primary" data-action="talent" data-id="${id}" data-cost="${c1}" aria-label="${t.name} 1단계 강화" ${state.coins < c1 ? "disabled" : ""}>+1 · ◈ ${short(c1)}</button>
-      <button class="btn sm" data-action="talent5" data-id="${id}" data-cost="${c5}" aria-label="${t.name} 5단계 강화" ${state.coins < c5 ? "disabled" : ""}>+5 · ◈ ${short(c5)}</button>
-    </div></div>`;
-      })
-      .join("")}</div>
-    <div class="section-title"><h2>보스 유물</h2><small>5층 보스 획득 · 새 층 돌파마다 자동 성장</small></div>
+      .join("")}</div>`;
+  }
+  if (tab === "relics") {
+    return `${tabs}
+    <div class="section-title first"><div><h2>보스 유물</h2><small>5층 보스 획득 · 돌파마다 자동 성장 (1개 장착)</small></div></div>
     <div class="relics">${MODES.map(({ id, name }) => {
       const item = relics[id];
       const rank = relicRank(state, id);
@@ -281,9 +284,28 @@ export function heroPanel(state, stats) {
         id,
         item.name,
         `${item.stat} ${rank ? "+" + relicEffect(id, rank) : ""}<span class="next-rank">${next}</span>`,
-        `${icon(item.icon)}<small>${name}</small><span class="relic-rank">${rank ? "Lv." + rank : "미획득"}${relic === id ? " · 장착 중" : ""}</span>`,
+        `${icon(item.icon)}<small>${name}</small><span class="relic-rank">${rank ? "Lv." + rank : "미획득"}${relic === id ? " · 장착" : ""}</span>`,
         relic === id,
         !rank,
       );
     }).join("")}</div>`;
+  }
+  const bulk = step === 5;
+  return `${tabs}
+    <div class="section-title first">
+      <div><h2>능력치 강화</h2><small>상한 없음 · 연구비 지수 상승</small></div>
+      <div class="step-toggle" role="group" aria-label="강화 단위">
+        <button type="button" data-stat-step="1" class="${!bulk ? "active" : ""}">×1</button>
+        <button type="button" data-stat-step="5" class="${bulk ? "active" : ""}">×5</button>
+      </div>
+    </div>
+    <div class="talents">${Object.entries(talents)
+      .map(([id, t]) => {
+        const r = ranks[id] || 0;
+        const cost = bulk ? statBulkCost(id, r, 5) : statCost(id, r);
+        const action = bulk ? "talent5" : "talent";
+        return `<div class="talent">${icon(t.icon)}<div><div class="talent-head"><b>${t.name} Lv.${r}</b><span class="talent-bonus">${bonusLabel(id)}</span></div><small>${t.perk}</small></div>
+      <button class="btn sm primary talent-buy" data-action="${action}" data-id="${id}" data-cost="${cost}" aria-label="${t.name} ${bulk ? "5단계" : "1단계"} 강화" ${state.coins < cost ? "disabled" : ""}>${bulk ? "+5 · " : ""}◈ ${short(cost)}</button></div>`;
+      })
+      .join("")}</div>`;
 }
