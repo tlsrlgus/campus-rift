@@ -165,7 +165,9 @@ export function dungeon(stage = activeProgress().stage, mode = S.mode) {
     ),
     resource: z.resource,
     quantity: z.resource
-      ? Math.min(8,1+Math.floor(stage/30)) * (boss?2:1)
+      ? (z.resource === "shards"
+          ? 5 * Math.min(12, 1 + Math.floor(stage / 15))
+          : Math.min(8, 1 + Math.floor(stage / 30))) * (boss ? 2 : 1)
       : 0,
   };
 }

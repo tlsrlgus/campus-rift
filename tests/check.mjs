@@ -211,6 +211,29 @@ test("Independent pity per banner persists across date changes and never drops c
 });
 
 // 2. UPGRADE & PROMOTION TESTS
+test("Main dungeon shard farming buff scales with floors and boss kills, without changing other resources", () => {
+  replaceSave(makeNew());
+  assert.equal(dungeon(1, "main").quantity, 5);
+  assert.equal(dungeon(5, "main").quantity, 10);
+  assert.equal(dungeon(30, "main").quantity, 30);
+  assert.equal(dungeon(60, "main").quantity, 50);
+  assert.equal(dungeon(166, "main").quantity, 60);
+  assert.equal(dungeon(240, "main").quantity, 120);
+  assert.equal(dungeon(30, "research").quantity, 0);
+  for (const mode of ["promotion", "industry", "contract"]) {
+    assert.equal(dungeon(1, mode).quantity, 1);
+    assert.equal(dungeon(30, mode).quantity, 4);
+    assert.equal(dungeon(240, mode).quantity, 16);
+  }
+  const d = dungeon(30, "main");
+  const initial = S.shards;
+  const gathered = S.daily.gathered;
+  giveWin(d, 3, "main");
+  assert.equal(S.shards - initial, 90);
+  assert.equal(S.daily.gathered - gathered, 90);
+});
+
+
 test("Upgrade shards (Lv.11+/21+), no mandatory card-copy gate, NO battle drops, optional duplicate coin-waiver", () => {
   replaceSave(makeNew());
   const normalCard = POOLS[8][0];
